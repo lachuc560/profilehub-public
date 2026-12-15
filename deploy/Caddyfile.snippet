@@ -1,0 +1,9 @@
+# Mở UFW cho Caddy-in-Docker truy cập cổng nội bộ của antidetect-gateway:
+#   sudo ufw allow in from 172.18.0.0/16 to 172.18.0.1 port 18080 proto tcp
+#
+# Thêm block này vào Caddyfile trên VPS rồi reload Caddy:
+antidetect.example.com {
+    reverse_proxy http://172.18.0.1:18080 {
+        flush_interval -1
+    }
+}

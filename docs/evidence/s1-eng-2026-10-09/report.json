@@ -1,0 +1,1073 @@
+{
+  "label": "DEV · TEST-SITE · MOCK coordinator/store · not production",
+  "generated_at": "2026-10-10T00:08:56+0700",
+  "duration_s": 122.4,
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "docker": "29.4.1 arm64"
+  },
+  "network": {
+    "runtime": "phslice-int (--internal)",
+    "site": "phslice-site on phslice-ext only",
+    "proxy": {
+      "phslice-ext": "172.26.0.3",
+      "phslice-int": "172.25.0.2"
+    }
+  },
+  "runtime_container": {
+    "user": "10001",
+    "read_only_rootfs": true,
+    "tmpfs": [
+      "/run/ph (0700)",
+      "/tmp"
+    ],
+    "security_opt": [
+      "no-new-privileges",
+      "seccomp=runtime/seccomp/browser-userns.json"
+    ],
+    "memory_limit": "3g",
+    "published_ports": []
+  },
+  "engines": {
+    "camoufox": {
+      "engine": "camoufox",
+      "target_os": "windows",
+      "image": "ph-runtime-camoufox:dev-arm64",
+      "platform": "linux/arm64",
+      "steps": {
+        "open1": {
+          "ok": true,
+          "event": "READY",
+          "payload": {
+            "engine": "camoufox",
+            "build": "camoufox@156.0.1-beta.36+a1",
+            "identity_checksum": "de5e400efe008f0bc2c79ca5f7c78803a86f932ccac0bfaef14a83327f5e331c",
+            "restored_tabs": 0,
+            "proxy": "http://phslice:***@phslice-proxy:3128",
+            "diagnostics": {
+              "engine": "camoufox",
+              "build": "camoufox@156.0.1-beta.36+a1",
+              "config_keys": 46,
+              "prefs": 11,
+              "identity_checksum": "de5e400efe008f0bc2c79ca5f7c78803a86f932ccac0bfaef14a83327f5e331c",
+              "proxy": "http://phslice:***@phslice-proxy:3128"
+            }
+          },
+          "seconds": 3.1
+        },
+        "observe1": {
+          "status": 200
+        },
+        "write": {
+          "navigate_status": 200,
+          "title": "written",
+          "site_hits": [
+            {
+              "peer": "172.26.0.3",
+              "path": "/write"
+            }
+          ],
+          "via_proxy_only": true
+        },
+        "overlay": {
+          "status": 200,
+          "cookie_names": [
+            "ph_persist",
+            "ph_sess"
+          ],
+          "origins": [
+            "http://phslice-site:8000"
+          ],
+          "has_indexeddb": true
+        },
+        "close1": {
+          "status": 200,
+          "result": {
+            "reason": "requested",
+            "clean": true,
+            "browser_exited": true,
+            "leftover_processes": 0,
+            "lock_files": [
+              "lock"
+            ],
+            "detail": ""
+          },
+          "exit_code": 0
+        },
+        "pack": {
+          "ok": true,
+          "manifest": {
+            "engine": "camoufox",
+            "build": "camoufox@156.0.1-beta.36+a1",
+            "format": "camoufox-profile/v1",
+            "files": 52,
+            "bytes": 13716140,
+            "content_sha256": "aa0fc9af7955c951b193bdc9cd114756b36d27d3de527b31208ca791c99356e3",
+            "clean_close": {
+              "closed_at": 1791565626.0315664,
+              "engine": "camoufox",
+              "build": "camoufox@156.0.1-beta.36+a1",
+              "identity_checksum": "de5e400efe008f0bc2c79ca5f7c78803a86f932ccac0bfaef14a83327f5e331c",
+              "runtime_id": "phslice-camoufox-rt1"
+            }
+          }
+        },
+        "seal": {
+          "snapshot_id": "146e86d4-7006-4506-a33e-433b2708f009",
+          "plaintext_bytes": 13834240,
+          "ciphertext_sha256": "814ac5c4b0c5ef46a90d48e8fefd65765fa95d0ad52598d1e066d9308669d86b"
+        },
+        "restore": {
+          "ok": true,
+          "manifest": {
+            "build": "camoufox@156.0.1-beta.36+a1",
+            "bytes": 13716140,
+            "clean_close": {
+              "build": "camoufox@156.0.1-beta.36+a1",
+              "closed_at": 1791565626.0315664,
+              "engine": "camoufox",
+              "identity_checksum": "de5e400efe008f0bc2c79ca5f7c78803a86f932ccac0bfaef14a83327f5e331c",
+              "runtime_id": "phslice-camoufox-rt1"
+            },
+            "content_sha256": "aa0fc9af7955c951b193bdc9cd114756b36d27d3de527b31208ca791c99356e3",
+            "engine": "camoufox",
+            "files": 52,
+            "format": "camoufox-profile/v1"
+          }
+        },
+        "open2": {
+          "ok": true,
+          "event": "READY",
+          "payload": {
+            "engine": "camoufox",
+            "build": "camoufox@156.0.1-beta.36+a1",
+            "identity_checksum": "de5e400efe008f0bc2c79ca5f7c78803a86f932ccac0bfaef14a83327f5e331c",
+            "restored_tabs": 1,
+            "proxy": "socks5://phslice:***@phslice-proxy:1080",
+            "diagnostics": {
+              "engine": "camoufox",
+              "build": "camoufox@156.0.1-beta.36+a1",
+              "config_keys": 46,
+              "prefs": 11,
+              "identity_checksum": "de5e400efe008f0bc2c79ca5f7c78803a86f932ccac0bfaef14a83327f5e331c",
+              "proxy": "socks5://phslice:***@phslice-proxy:1080 via loopback bridge"
+            }
+          },
+          "seconds": 2.9
+        },
+        "read": {
+          "persistent_cookie": true,
+          "session_cookie_present": true,
+          "localStorage": true,
+          "indexedDB": true,
+          "via_proxy_only": true,
+          "site_hits": [
+            {
+              "peer": "172.26.0.3",
+              "path": "/read",
+              "cookie_names": [
+                "ph_persist",
+                "ph_sess"
+              ]
+            }
+          ]
+        },
+        "close2": {
+          "status": 200,
+          "result": {
+            "reason": "requested",
+            "clean": true,
+            "browser_exited": true,
+            "leftover_processes": 0,
+            "lock_files": [
+              "lock"
+            ],
+            "detail": ""
+          },
+          "exit_code": 0
+        }
+      },
+      "negative": {
+        "wrong_proxy_password": {
+          "launch": "READY",
+          "navigate_status": 422,
+          "navigate_error": "Page.goto: NS_ERROR_PROXY_CONNECTION_REFUSED",
+          "site_hits": 0,
+          "proxy_rejections": 2
+        },
+        "hard_kill_then_pack": {
+          "launch": "READY",
+          "pack_refused": true,
+          "reason": {
+            "error": "no clean-close marker: the runtime did not close cleanly (recovery path)"
+          }
+        },
+        "browser_crash_then_pack": {
+          "launch": "READY",
+          "runner_exit_code": 4,
+          "runner_reported": {
+            "reason": "browser_closed",
+            "clean": false,
+            "browser_exited": true,
+            "leftover_processes": 0,
+            "lock_files": [
+              "lock"
+            ],
+            "detail": ""
+          },
+          "pack_refused": true,
+          "reason": {
+            "error": "no clean-close marker: the runtime did not close cleanly (recovery path)"
+          }
+        },
+        "damaged_identity": {
+          "event": "LAUNCH_FAILED",
+          "code": "identity_invalid",
+          "exit_code": 2
+        },
+        "identity_drift": {
+          "event": "LAUNCH_FAILED",
+          "code": "identity_drift",
+          "message": "launch config differs from the pinned identity: fonts"
+        }
+      },
+      "image_id": "sha256:c06d86bedb34bb56dbce714db462e098693b1377cac60cbd8008b18c18cbdda1",
+      "identity_checksum": "de5e400efe008f0bc2c79ca5f7c78803a86f932ccac0bfaef14a83327f5e331c",
+      "observed1": {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0",
+        "appVersion": "5.0 (Windows)",
+        "platform": "Win32",
+        "oscpu": "Windows NT 10.0; Win64; x64",
+        "hardwareConcurrency": 12,
+        "language": "en-US",
+        "languages": "en-US,en",
+        "webdriver": false,
+        "doNotTrack": "unspecified",
+        "maxTouchPoints": 0,
+        "pdfViewerEnabled": true,
+        "timezone": "America/New_York",
+        "intlLocale": "en-US",
+        "tzOffsetJan": 300,
+        "tzOffsetJul": 240,
+        "screen": "2560x1440x2560x1400x24x24",
+        "devicePixelRatio": 1,
+        "outer": "2560x1400",
+        "inner": "2560x1315",
+        "historyLength": 1,
+        "rtcPeerConnection": "undefined",
+        "webgl1": {
+          "available": true,
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar",
+          "paramsHash": "e91b8726",
+          "precisionHash": "d61d43e5",
+          "extensionsHash": "3f23bb17",
+          "extensionCount": 27
+        },
+        "webgl2": {
+          "available": true,
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar",
+          "paramsHash": "227d9e1f",
+          "precisionHash": "d61d43e5",
+          "extensionsHash": "ceeb7107",
+          "extensionCount": 14
+        },
+        "fonts": {
+          "present": [
+            "Arial",
+            "Arial Black",
+            "Calibri",
+            "Cambria",
+            "Candara",
+            "Consolas",
+            "Constantia",
+            "Corbel",
+            "Courier New",
+            "Ebrima",
+            "Franklin Gothic Medium",
+            "Gabriola",
+            "Georgia",
+            "Impact",
+            "Lucida Console",
+            "Lucida Sans Unicode",
+            "Malgun Gothic",
+            "Microsoft Sans Serif",
+            "MS Gothic",
+            "Palatino Linotype",
+            "Segoe UI",
+            "Segoe Print",
+            "SimSun",
+            "Sylfaen",
+            "Tahoma",
+            "Times New Roman",
+            "Trebuchet MS",
+            "Verdana",
+            "Helvetica"
+          ],
+          "hash": "b900516a",
+          "count": 29
+        },
+        "canvasHash": "c3bf78ed",
+        "audioSum": "75.8091439856",
+        "audioSampleRate": 44100,
+        "context": {
+          "href": "http://127.0.0.1:40281/probe",
+          "origin": "http://127.0.0.1:40281",
+          "isSecureContext": true,
+          "topLevel": true
+        },
+        "geolocationPermission": "granted",
+        "geolocation": {
+          "outcome": "position",
+          "latitude": 40.7128,
+          "longitude": -74.006,
+          "accuracy": 50,
+          "altitude": null,
+          "altitudeAccuracy": null,
+          "heading": null,
+          "speed": null
+        },
+        "outerAfter1s": "2560x1400",
+        "httpHeaders": {
+          "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0",
+          "acceptLanguage": "en-US,en;q=0.9",
+          "acceptEncoding": "gzip, deflate, br, zstd"
+        }
+      },
+      "expected_vs_actual": [
+        {
+          "field": "ua",
+          "expected": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0",
+          "actual": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0",
+          "match": true
+        },
+        {
+          "field": "platform",
+          "expected": "Win32",
+          "actual": "Win32",
+          "match": true
+        },
+        {
+          "field": "oscpu",
+          "expected": "Windows NT 10.0; Win64; x64",
+          "actual": "Windows NT 10.0; Win64; x64",
+          "match": true
+        },
+        {
+          "field": "hardwareConcurrency",
+          "expected": 12,
+          "actual": 12,
+          "match": true
+        },
+        {
+          "field": "timezone",
+          "expected": "America/New_York",
+          "actual": "America/New_York",
+          "match": true
+        },
+        {
+          "field": "screen.width",
+          "expected": 2560,
+          "actual": 2560,
+          "match": true
+        },
+        {
+          "field": "screen.height",
+          "expected": 1440,
+          "actual": 1440,
+          "match": true
+        },
+        {
+          "field": "webgl.vendor",
+          "expected": "Google Inc. (Intel)",
+          "actual": "Google Inc. (Intel)",
+          "match": true
+        },
+        {
+          "field": "webgl.renderer",
+          "expected": "ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar",
+          "actual": "ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar",
+          "match": true
+        },
+        {
+          "field": "geolocation",
+          "expected": {
+            "latitude": 40.7128,
+            "longitude": -74.006,
+            "accuracy": 50.0
+          },
+          "actual": {
+            "latitude": 40.7128,
+            "longitude": -74.006,
+            "outcome": "position"
+          },
+          "match": true
+        },
+        {
+          "field": "ua(http)=ua(navigator)",
+          "expected": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0",
+          "actual": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0",
+          "match": true
+        }
+      ],
+      "memory_run1": "629MiB / 3GiB",
+      "observed2": {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0",
+        "appVersion": "5.0 (Windows)",
+        "platform": "Win32",
+        "oscpu": "Windows NT 10.0; Win64; x64",
+        "hardwareConcurrency": 12,
+        "language": "en-US",
+        "languages": "en-US,en",
+        "webdriver": false,
+        "doNotTrack": "unspecified",
+        "maxTouchPoints": 0,
+        "pdfViewerEnabled": true,
+        "timezone": "America/New_York",
+        "intlLocale": "en-US",
+        "tzOffsetJan": 300,
+        "tzOffsetJul": 240,
+        "screen": "2560x1440x2560x1400x24x24",
+        "devicePixelRatio": 1,
+        "outer": "2560x1400",
+        "inner": "2560x1315",
+        "historyLength": 1,
+        "rtcPeerConnection": "undefined",
+        "webgl1": {
+          "available": true,
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar",
+          "paramsHash": "e91b8726",
+          "precisionHash": "d61d43e5",
+          "extensionsHash": "3f23bb17",
+          "extensionCount": 27
+        },
+        "webgl2": {
+          "available": true,
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar",
+          "paramsHash": "227d9e1f",
+          "precisionHash": "d61d43e5",
+          "extensionsHash": "ceeb7107",
+          "extensionCount": 14
+        },
+        "fonts": {
+          "present": [
+            "Arial",
+            "Arial Black",
+            "Calibri",
+            "Cambria",
+            "Candara",
+            "Consolas",
+            "Constantia",
+            "Corbel",
+            "Courier New",
+            "Ebrima",
+            "Franklin Gothic Medium",
+            "Gabriola",
+            "Georgia",
+            "Impact",
+            "Lucida Console",
+            "Lucida Sans Unicode",
+            "Malgun Gothic",
+            "Microsoft Sans Serif",
+            "MS Gothic",
+            "Palatino Linotype",
+            "Segoe UI",
+            "Segoe Print",
+            "SimSun",
+            "Sylfaen",
+            "Tahoma",
+            "Times New Roman",
+            "Trebuchet MS",
+            "Verdana",
+            "Helvetica"
+          ],
+          "hash": "b900516a",
+          "count": 29
+        },
+        "canvasHash": "aa235f4b",
+        "audioSum": "75.8091439856",
+        "audioSampleRate": 44100,
+        "context": {
+          "href": "http://127.0.0.1:41315/probe",
+          "origin": "http://127.0.0.1:41315",
+          "isSecureContext": true,
+          "topLevel": true
+        },
+        "geolocationPermission": "granted",
+        "geolocation": {
+          "outcome": "position",
+          "latitude": 40.7128,
+          "longitude": -74.006,
+          "accuracy": 50,
+          "altitude": null,
+          "altitudeAccuracy": null,
+          "heading": null,
+          "speed": null
+        },
+        "outerAfter1s": "2560x1400",
+        "httpHeaders": {
+          "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0",
+          "acceptLanguage": "en-US,en;q=0.9",
+          "acceptEncoding": "gzip, deflate, br, zstd"
+        }
+      },
+      "stable_fields": {
+        "ua": true,
+        "platform": true,
+        "oscpu": true,
+        "hardwareConcurrency": true,
+        "language": true,
+        "languages": true,
+        "timezone": true,
+        "tzOffsetJan": true,
+        "tzOffsetJul": true,
+        "screen": true,
+        "devicePixelRatio": true,
+        "webdriver": true,
+        "maxTouchPoints": true,
+        "fonts": true,
+        "webgl1": true,
+        "webgl2": true,
+        "audioSum": true,
+        "audioSampleRate": true,
+        "httpHeaders": true,
+        "geolocation": true,
+        "rtcPeerConnection": true
+      },
+      "canvas_same": false,
+      "memory_run2": "653MiB / 3GiB",
+      "observations": 4,
+      "unstable_committed": [],
+      "canvas_distinct_values": 4,
+      "fonts_detected": [
+        "Arial",
+        "Arial Black",
+        "Calibri",
+        "Cambria",
+        "Candara",
+        "Consolas",
+        "Constantia",
+        "Corbel",
+        "Courier New",
+        "Ebrima",
+        "Franklin Gothic Medium",
+        "Gabriola",
+        "Georgia",
+        "Impact",
+        "Lucida Console",
+        "Lucida Sans Unicode",
+        "Malgun Gothic",
+        "Microsoft Sans Serif",
+        "MS Gothic",
+        "Palatino Linotype",
+        "Segoe UI",
+        "Segoe Print",
+        "SimSun",
+        "Sylfaen",
+        "Tahoma",
+        "Times New Roman",
+        "Trebuchet MS",
+        "Verdana",
+        "Helvetica"
+      ]
+    },
+    "fingerprint_chromium": {
+      "engine": "fingerprint_chromium",
+      "target_os": "windows",
+      "image": "ph-runtime-fpchromium:dev-amd64",
+      "platform": "linux/amd64",
+      "steps": {
+        "open1": {
+          "ok": true,
+          "event": "READY",
+          "payload": {
+            "engine": "fingerprint_chromium",
+            "build": "fingerprint_chromium@148.0.7778.215+a1",
+            "identity_checksum": "431007744334c6e85823fb6c980325baff28a90dddee94c6315dcf5e7bb81c9c",
+            "restored_tabs": 0,
+            "proxy": "http://phslice:***@phslice-proxy:3128",
+            "diagnostics": {
+              "engine": "fingerprint_chromium",
+              "build": "fingerprint_chromium@148.0.7778.215+a1",
+              "warnings": [
+                "windows persona on linux: the host's Linux fonts are visible; install Windows fonts"
+              ]
+            }
+          },
+          "seconds": 4.9
+        },
+        "observe1": {
+          "status": 200
+        },
+        "write": {
+          "navigate_status": 200,
+          "title": "written",
+          "site_hits": [
+            {
+              "peer": "172.26.0.3",
+              "path": "/write"
+            }
+          ],
+          "via_proxy_only": true
+        },
+        "overlay": {
+          "status": 200,
+          "cookie_names": [
+            "ph_persist",
+            "ph_sess"
+          ],
+          "origins": [
+            "http://phslice-site:8000"
+          ],
+          "has_indexeddb": true
+        },
+        "close1": {
+          "status": 200,
+          "result": {
+            "reason": "requested",
+            "clean": true,
+            "browser_exited": true,
+            "leftover_processes": 0,
+            "lock_files": [],
+            "detail": ""
+          },
+          "exit_code": 0
+        },
+        "pack": {
+          "ok": true,
+          "manifest": {
+            "engine": "fingerprint_chromium",
+            "build": "fingerprint_chromium@148.0.7778.215+a1",
+            "format": "chromium-user-data/v1",
+            "files": 141,
+            "bytes": 1015203,
+            "content_sha256": "da34e18d9f836a2e0180f4189c20938d2488af3d66ff3fb709c9dd069fab6565",
+            "clean_close": {
+              "closed_at": 1791565682.6129174,
+              "engine": "fingerprint_chromium",
+              "build": "fingerprint_chromium@148.0.7778.215+a1",
+              "identity_checksum": "431007744334c6e85823fb6c980325baff28a90dddee94c6315dcf5e7bb81c9c",
+              "runtime_id": "phslice-fingerprint_chromium-rt1"
+            }
+          }
+        },
+        "seal": {
+          "snapshot_id": "ab7e6b0f-4c34-4efc-a915-97f277c9b67f",
+          "plaintext_bytes": 1331200,
+          "ciphertext_sha256": "3e4248ea2a865e15fc6b5aef44be81a1ae0edcb6f1325f3baf6351d8e3d1a806"
+        },
+        "restore": {
+          "ok": true,
+          "manifest": {
+            "build": "fingerprint_chromium@148.0.7778.215+a1",
+            "bytes": 1015203,
+            "clean_close": {
+              "build": "fingerprint_chromium@148.0.7778.215+a1",
+              "closed_at": 1791565682.6129174,
+              "engine": "fingerprint_chromium",
+              "identity_checksum": "431007744334c6e85823fb6c980325baff28a90dddee94c6315dcf5e7bb81c9c",
+              "runtime_id": "phslice-fingerprint_chromium-rt1"
+            },
+            "content_sha256": "da34e18d9f836a2e0180f4189c20938d2488af3d66ff3fb709c9dd069fab6565",
+            "engine": "fingerprint_chromium",
+            "files": 141,
+            "format": "chromium-user-data/v1"
+          }
+        },
+        "open2": {
+          "ok": true,
+          "event": "READY",
+          "payload": {
+            "engine": "fingerprint_chromium",
+            "build": "fingerprint_chromium@148.0.7778.215+a1",
+            "identity_checksum": "431007744334c6e85823fb6c980325baff28a90dddee94c6315dcf5e7bb81c9c",
+            "restored_tabs": 1,
+            "proxy": "socks5://phslice:***@phslice-proxy:1080",
+            "diagnostics": {
+              "engine": "fingerprint_chromium",
+              "build": "fingerprint_chromium@148.0.7778.215+a1",
+              "warnings": [
+                "windows persona on linux: the host's Linux fonts are visible; install Windows fonts"
+              ]
+            }
+          },
+          "seconds": 5.0
+        },
+        "read": {
+          "persistent_cookie": true,
+          "session_cookie_present": true,
+          "localStorage": true,
+          "indexedDB": true,
+          "via_proxy_only": true,
+          "site_hits": [
+            {
+              "peer": "172.26.0.3",
+              "path": "/read",
+              "cookie_names": [
+                "ph_persist",
+                "ph_sess"
+              ]
+            }
+          ]
+        },
+        "close2": {
+          "status": 200,
+          "result": {
+            "reason": "requested",
+            "clean": true,
+            "browser_exited": true,
+            "leftover_processes": 0,
+            "lock_files": [],
+            "detail": ""
+          },
+          "exit_code": 0
+        }
+      },
+      "negative": {
+        "wrong_proxy_password": {
+          "launch": "READY",
+          "navigate_status": 422,
+          "navigate_error": "Page.goto: net::ERR_INVALID_AUTH_CREDENTIALS at http://phslice-site:8000/write?v=wrongpass",
+          "site_hits": 0,
+          "proxy_rejections": 1
+        },
+        "hard_kill_then_pack": {
+          "launch": "READY",
+          "pack_refused": true,
+          "reason": {
+            "error": "no clean-close marker: the runtime did not close cleanly (recovery path)"
+          }
+        },
+        "browser_crash_then_pack": {
+          "launch": "READY",
+          "runner_exit_code": 4,
+          "runner_reported": {
+            "reason": "browser_closed",
+            "clean": false,
+            "browser_exited": true,
+            "leftover_processes": 0,
+            "lock_files": [
+              "SingletonLock",
+              "SingletonSocket",
+              "SingletonCookie"
+            ],
+            "detail": ""
+          },
+          "pack_refused": true,
+          "reason": {
+            "error": "no clean-close marker: the runtime did not close cleanly (recovery path)"
+          }
+        },
+        "damaged_identity": {
+          "event": "LAUNCH_FAILED",
+          "code": "identity_invalid",
+          "exit_code": 2
+        }
+      },
+      "image_id": "sha256:b8629f805c55a6bf7205133747d18d597094cfa5131accc4d94c8cb23e34aecb",
+      "identity_checksum": "431007744334c6e85823fb6c980325baff28a90dddee94c6315dcf5e7bb81c9c",
+      "observed1": {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "appVersion": "5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "platform": "Win32",
+        "hardwareConcurrency": 8,
+        "language": "en-US",
+        "languages": "en-US,en",
+        "webdriver": false,
+        "doNotTrack": null,
+        "maxTouchPoints": 0,
+        "pdfViewerEnabled": true,
+        "timezone": "America/New_York",
+        "intlLocale": "en-US",
+        "tzOffsetJan": 300,
+        "tzOffsetJul": 240,
+        "screen": "1366x768x1366x768x24x24",
+        "devicePixelRatio": 1,
+        "outer": "0x0",
+        "inner": "1050x627",
+        "historyLength": 2,
+        "rtcPeerConnection": "function",
+        "webgl1": {
+          "available": true,
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "paramsHash": "3d119051",
+          "precisionHash": "72e9ebc5",
+          "extensionsHash": "e5093f11",
+          "extensionCount": 35
+        },
+        "webgl2": {
+          "available": true,
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "paramsHash": "7754c243",
+          "precisionHash": "72e9ebc5",
+          "extensionsHash": "52509ce2",
+          "extensionCount": 29
+        },
+        "fonts": {
+          "present": [
+            "Arial",
+            "Candara",
+            "Constantia",
+            "Courier New",
+            "Ebrima",
+            "Lucida Console",
+            "Malgun Gothic",
+            "MS Gothic",
+            "Palatino Linotype",
+            "SimSun",
+            "Sylfaen",
+            "Tahoma",
+            "Times New Roman",
+            "Helvetica"
+          ],
+          "hash": "62fe3b87",
+          "count": 14
+        },
+        "canvasHash": "b5e903c9",
+        "audioSum": "172.6722975767",
+        "audioSampleRate": 44100,
+        "context": {
+          "href": "http://127.0.0.1:43731/probe",
+          "origin": "http://127.0.0.1:43731",
+          "isSecureContext": true,
+          "topLevel": true
+        },
+        "geolocationPermission": "granted",
+        "geolocation": {
+          "outcome": "position",
+          "latitude": 40.7128,
+          "longitude": -74.006,
+          "accuracy": 50,
+          "altitude": null,
+          "altitudeAccuracy": null,
+          "heading": null,
+          "speed": null
+        },
+        "outerAfter1s": "1050x748",
+        "httpHeaders": {
+          "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+          "acceptLanguage": "en-US,en;q=0.9",
+          "acceptEncoding": "gzip, deflate, br, zstd"
+        }
+      },
+      "expected_vs_actual": [
+        {
+          "field": "platform",
+          "expected": "Win32",
+          "actual": "Win32",
+          "match": true
+        },
+        {
+          "field": "hardwareConcurrency",
+          "expected": 8,
+          "actual": 8,
+          "match": true
+        },
+        {
+          "field": "timezone",
+          "expected": "America/New_York",
+          "actual": "America/New_York",
+          "match": true
+        },
+        {
+          "field": "language",
+          "expected": "en-US",
+          "actual": "en-US",
+          "match": true
+        },
+        {
+          "field": "screen.width",
+          "expected": 1366,
+          "actual": 1366,
+          "match": true
+        },
+        {
+          "field": "screen.height",
+          "expected": 768,
+          "actual": 768,
+          "match": true
+        },
+        {
+          "field": "geolocation",
+          "expected": {
+            "latitude": 40.7128,
+            "longitude": -74.006,
+            "accuracy": 50.0
+          },
+          "actual": {
+            "latitude": 40.7128,
+            "longitude": -74.006,
+            "outcome": "position"
+          },
+          "match": true
+        },
+        {
+          "field": "ua(http)=ua(navigator)",
+          "expected": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+          "actual": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+          "match": true
+        }
+      ],
+      "memory_run1": "645.7MiB / 3GiB",
+      "observed2": {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "appVersion": "5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+        "platform": "Win32",
+        "hardwareConcurrency": 8,
+        "language": "en-US",
+        "languages": "en-US,en",
+        "webdriver": false,
+        "doNotTrack": null,
+        "maxTouchPoints": 0,
+        "pdfViewerEnabled": true,
+        "timezone": "America/New_York",
+        "intlLocale": "en-US",
+        "tzOffsetJan": 300,
+        "tzOffsetJul": 240,
+        "screen": "1366x768x1366x768x24x24",
+        "devicePixelRatio": 1,
+        "outer": "1050x748",
+        "inner": "1050x627",
+        "historyLength": 2,
+        "rtcPeerConnection": "function",
+        "webgl1": {
+          "available": true,
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "paramsHash": "3d119051",
+          "precisionHash": "72e9ebc5",
+          "extensionsHash": "e5093f11",
+          "extensionCount": 35
+        },
+        "webgl2": {
+          "available": true,
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "paramsHash": "7754c243",
+          "precisionHash": "72e9ebc5",
+          "extensionsHash": "52509ce2",
+          "extensionCount": 29
+        },
+        "fonts": {
+          "present": [
+            "Arial",
+            "Candara",
+            "Constantia",
+            "Courier New",
+            "Ebrima",
+            "Lucida Console",
+            "Malgun Gothic",
+            "MS Gothic",
+            "Palatino Linotype",
+            "SimSun",
+            "Sylfaen",
+            "Tahoma",
+            "Times New Roman",
+            "Helvetica"
+          ],
+          "hash": "62fe3b87",
+          "count": 14
+        },
+        "canvasHash": "b5e903c9",
+        "audioSum": "172.6722975767",
+        "audioSampleRate": 44100,
+        "context": {
+          "href": "http://127.0.0.1:37217/probe",
+          "origin": "http://127.0.0.1:37217",
+          "isSecureContext": true,
+          "topLevel": true
+        },
+        "geolocationPermission": "granted",
+        "geolocation": {
+          "outcome": "position",
+          "latitude": 40.7128,
+          "longitude": -74.006,
+          "accuracy": 50,
+          "altitude": null,
+          "altitudeAccuracy": null,
+          "heading": null,
+          "speed": null
+        },
+        "outerAfter1s": "1050x748",
+        "httpHeaders": {
+          "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+          "acceptLanguage": "en-US,en;q=0.9",
+          "acceptEncoding": "gzip, deflate, br, zstd"
+        }
+      },
+      "stable_fields": {
+        "ua": true,
+        "platform": true,
+        "hardwareConcurrency": true,
+        "language": true,
+        "languages": true,
+        "timezone": true,
+        "tzOffsetJan": true,
+        "tzOffsetJul": true,
+        "screen": true,
+        "devicePixelRatio": true,
+        "webdriver": true,
+        "maxTouchPoints": true,
+        "fonts": true,
+        "webgl1": true,
+        "webgl2": true,
+        "audioSum": true,
+        "audioSampleRate": true,
+        "httpHeaders": true,
+        "geolocation": true,
+        "rtcPeerConnection": true
+      },
+      "canvas_same": true,
+      "memory_run2": "656.4MiB / 3GiB",
+      "observations": 4,
+      "unstable_committed": [],
+      "canvas_distinct_values": 1,
+      "fonts_detected": [
+        "Arial",
+        "Candara",
+        "Constantia",
+        "Courier New",
+        "Ebrima",
+        "Lucida Console",
+        "Malgun Gothic",
+        "MS Gothic",
+        "Palatino Linotype",
+        "SimSun",
+        "Sylfaen",
+        "Tahoma",
+        "Times New Roman",
+        "Helvetica"
+      ]
+    }
+  },
+  "dead_proxy": {
+    "camoufox": {
+      "launch": "READY",
+      "navigate_status": 422,
+      "navigate_error": "Page.goto: NS_ERROR_UNKNOWN_PROXY_HOST",
+      "site_hits": 0
+    },
+    "fingerprint_chromium": {
+      "launch": "READY",
+      "navigate_status": 200,
+      "navigate_error": "",
+      "site_hits": 0
+    }
+  },
+  "cross_engine_restore": {
+    "camoufox_snapshot_into_fingerprint_chromium_refused": true,
+    "reason": {
+      "error": "snapshot is camoufox/camoufox-profile/v1, runtime is fingerprint_chromium/chromium-user-data/v1"
+    }
+  },
+  "builds": {
+    "camoufox": "camoufox@156.0.1-beta.36+a1",
+    "fingerprint_chromium": "fingerprint_chromium@148.0.7778.215+a1"
+  }
+}

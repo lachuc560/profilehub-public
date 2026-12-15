@@ -1,0 +1,1282 @@
+{
+  "label": "DEV · TEST-SITE · real coordinator + S3 (SeaweedFS) + agent + runtime containers",
+  "engine": "camoufox",
+  "build": "camoufox@156.0.1-beta.36+a1",
+  "image": "ph-runtime-camoufox:dev-arm64",
+  "image_id": "sha256:7b40636e3ad66a34548305d394980cbdcaf5f413c00abb84820ee0f3c937c9e9",
+  "image_source_sha256": "f6147bb437175604d16368329e5f148d765b22edb6b69b81fd00c5e25852594c",
+  "generated_at": "2026-10-10T13:44:28+0700",
+  "duration_s": 82.9,
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "parameters": {
+    "ttl_s": 30,
+    "margin_s": 8.0,
+    "renew_every_s": 10.0,
+    "store": "SeaweedFS S3 (DEV stand-in for R2), conditional create, read-back sha256"
+  },
+  "network": {
+    "phslice-site": {
+      "phslice-ext": "172.26.0.2"
+    },
+    "phslice-proxy": {
+      "phslice-ext": "172.26.0.3",
+      "phslice-int": "172.25.0.2"
+    }
+  },
+  "steps": [
+    {
+      "step": "r0_initial_empty_committed",
+      "ok": true,
+      "t": 4.3,
+      "rev": 0
+    },
+    {
+      "step": "runtime_a_started_from_r0",
+      "ok": true,
+      "t": 8.8,
+      "restore": {
+        "head": 0,
+        "full_rev": 0,
+        "full_format": "initial-empty/v1",
+        "overlay": false,
+        "unpacked": "empty profile (r0)"
+      },
+      "networks_at_started": [
+        "phs-isolated"
+      ],
+      "preflight": {
+        "ok": true,
+        "probe": "http://phslice-site:8000/_egress",
+        "scope": "dev_fixture",
+        "egress_in": [
+          "172.26.0.3"
+        ],
+        "egress_not_in": [],
+        "status": 200,
+        "egress_ip": "172.26.0.3",
+        "ms": 55
+      }
+    },
+    {
+      "step": "overlay_checkpoint_r1",
+      "ok": true,
+      "t": 11.7,
+      "rev": 1
+    },
+    {
+      "step": "runtime_a_has_updates_deletion_extra_db_second_origin_and_sw",
+      "ok": true,
+      "t": 21.3,
+      "dump": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "indexedDB": {
+          "a": "2",
+          "c": "1",
+          "d": "2"
+        },
+        "databases": [
+          "phkv",
+          "phold"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_o2": "1"
+        },
+        "indexedDB": {
+          "o2": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_loopback": {
+        "cookies": {},
+        "localStorage": {
+          "ph_lb": "1"
+        },
+        "indexedDB": {
+          "lb": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": 1
+      }
+    },
+    {
+      "step": "clean_close_full_r2_with_bound_receipt",
+      "ok": true,
+      "t": 23.9,
+      "rev": 2,
+      "data_state": "final_committed",
+      "close": {
+        "reason": "requested",
+        "clean": true,
+        "browser_exited": true,
+        "leftover_processes": 0,
+        "killed_leftovers": 0,
+        "lock_files": [
+          "lock"
+        ],
+        "detail": "",
+        "startup_settled": true
+      },
+      "pack": {
+        "files": 67,
+        "bytes": 13942822,
+        "content_sha256": "cb2a2acf3f567ecf85824579ee81c250a1e21524f361bca87c60be2308b2b356"
+      },
+      "receipt_keys": [
+        "boot_id",
+        "build",
+        "clean",
+        "closed_at",
+        "engine",
+        "fencing_token",
+        "identity_checksum",
+        "profile_id",
+        "reason",
+        "receipt_version",
+        "runtime_id"
+      ]
+    },
+    {
+      "step": "stop_proof_then_ready",
+      "ok": true,
+      "t": 24.0,
+      "state": "ready",
+      "withheld": null
+    },
+    {
+      "step": "pack_refuses_another_runs_receipt",
+      "ok": true,
+      "t": 24.6,
+      "error": "clean-close receipt does not belong to this close: runtime_id differs"
+    },
+    {
+      "step": "tampered_object_refused",
+      "ok": true,
+      "t": 24.8,
+      "reason": "downloaded object does not match the committed digest"
+    },
+    {
+      "step": "identity_mismatch_refused",
+      "ok": true,
+      "t": 25.8,
+      "reason": "inner manifest identity differs from the profile"
+    },
+    {
+      "step": "runtime_b_started_from_full_r2_on_new_volume",
+      "ok": true,
+      "t": 30.9,
+      "restore": {
+        "head": 2,
+        "full_rev": 2,
+        "full_format": "camoufox-profile/v1",
+        "overlay": false,
+        "unpacked": {
+          "files": 67,
+          "bytes": 13942822,
+          "content_sha256": "cb2a2acf3f567ecf85824579ee81c250a1e21524f361bca87c60be2308b2b356"
+        }
+      }
+    },
+    {
+      "step": "handoff_restored_everything",
+      "ok": true,
+      "t": 35.8,
+      "dump": {
+        "cookies": {
+          "ph_a": "2",
+          "ph_c": "1",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "indexedDB": {
+          "a": "2",
+          "c": "1",
+          "d": "2"
+        },
+        "databases": [
+          "phkv",
+          "phold"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_a": "2",
+          "ph_c": "1",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_o2": "1"
+        },
+        "indexedDB": {
+          "o2": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_loopback": {
+        "cookies": {},
+        "localStorage": {
+          "ph_lb": "1"
+        },
+        "indexedDB": {
+          "lb": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": 1
+      }
+    },
+    {
+      "step": "overlay_checkpoint_r3_after_deleting_a_database_and_an_origin",
+      "ok": true,
+      "t": 43.5,
+      "rev": 3,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {
+          "ph_e": "3",
+          "ph_c": "3",
+          "ph_d": "2"
+        },
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {},
+        "indexedDB": {},
+        "databases": [],
+        "service_workers": -1
+      }
+    },
+    {
+      "step": "crash_after_checkpoint_is_recovery_required",
+      "ok": true,
+      "t": 50.2,
+      "state": "recovery_required",
+      "withheld": null
+    },
+    {
+      "step": "no_start_while_unresolved",
+      "ok": true,
+      "t": 50.2,
+      "refused": "not_ready"
+    },
+    {
+      "step": "admin_accepts_head_r3",
+      "ok": true,
+      "t": 50.2,
+      "state": "ready"
+    },
+    {
+      "step": "runtime_c_started_from_full_plus_overlay_behind_the_network_gate",
+      "ok": true,
+      "t": 57.0,
+      "restore": {
+        "head": 3,
+        "full_rev": 2,
+        "full_format": "camoufox-profile/v1",
+        "overlay": true,
+        "unpacked": {
+          "files": 67,
+          "bytes": 13942822,
+          "content_sha256": "cb2a2acf3f567ecf85824579ee81c250a1e21524f361bca87c60be2308b2b356"
+        },
+        "overlay_summary": {
+          "cookies": 3,
+          "origins": [
+            "http://phslice-site:8000",
+            "http://127.0.0.1:18765"
+          ]
+        }
+      },
+      "overlay_applied": {
+        "cookies": 3,
+        "origins": [
+          "http://127.0.0.1:18765",
+          "http://phslice-site:8000"
+        ],
+        "cleared": [],
+        "verified": true,
+        "service_worker_bypass": "launch option only",
+        "storage_reset": 9,
+        "apply_launch": "service_workers=block"
+      },
+      "networks_at_started": [
+        "phs-isolated"
+      ],
+      "site_requests_before_gate": [],
+      "site_requests_gate_to_ready": [
+        {
+          "path": "/_egress",
+          "peer": "172.26.0.3"
+        }
+      ],
+      "preflight": {
+        "ok": true,
+        "probe": "http://phslice-site:8000/_egress",
+        "scope": "dev_fixture",
+        "egress_in": [
+          "172.26.0.3"
+        ],
+        "egress_not_in": [],
+        "status": 200,
+        "egress_ip": "172.26.0.3",
+        "ms": 64
+      }
+    },
+    {
+      "step": "overlay_restored_exactly_the_checkpoint_including_deleted_database_and_origin",
+      "ok": true,
+      "t": 59.8,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {
+          "ph_e": "3",
+          "ph_c": "3",
+          "ph_d": "2"
+        },
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {},
+        "indexedDB": {},
+        "databases": [],
+        "service_workers": -1
+      }
+    },
+    {
+      "step": "service_worker_from_the_full_is_kept_and_its_origin_restored",
+      "ok": true,
+      "t": 61.7,
+      "dump_loopback": {
+        "cookies": {},
+        "localStorage": {
+          "ph_lb": "2"
+        },
+        "indexedDB": {
+          "lb": "2"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": 1
+      }
+    },
+    {
+      "step": "blocked_idb_helper_probe_fails_closed",
+      "ok": true,
+      "t": 67.5,
+      "origin": "http://phslice-site:8001",
+      "outcome": "rejected:delete phhold: blocked",
+      "database_still_present": true,
+      "cleanup": "dropdb-done"
+    },
+    {
+      "step": "sandbox_diagnostics_recorded",
+      "ok": true,
+      "t": 68.0,
+      "summary": {
+        "processes": 8,
+        "own_user_namespace": 6,
+        "extra_seccomp_filters": 6,
+        "no_new_privs": 8,
+        "zero_capabilities": 8,
+        "capabilities_in_own_user_namespace": 0,
+        "capabilities_in_runner_user_namespace": 0,
+        "apparmor": [
+          "none"
+        ]
+      },
+      "runner": {
+        "status": {
+          "Name": "python",
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "CapPrm": "0000000000000000",
+          "CapEff": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1"
+        },
+        "ns": {
+          "user": "user:[4026531837]",
+          "pid": "pid:[4026534862]",
+          "net": "net:[4026534864]",
+          "mnt": "mnt:[4026534859]",
+          "ipc": "ipc:[4026534861]"
+        },
+        "apparmor": null
+      },
+      "processes": [
+        {
+          "pid": 329,
+          "type": "main",
+          "apparmor": null,
+          "uid_map": null,
+          "own_user_namespace": false,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "args": [
+            "/opt/camoufox/camoufox-bin",
+            "-no-remote",
+            "-wait-for-browser",
+            "-foreground",
+            "-profile",
+            "/run/ph/profile",
+            "-juggler-pipe",
+            "about:blank"
+          ]
+        },
+        {
+          "pid": 430,
+          "type": "contentproc:forkserver",
+          "apparmor": null,
+          "uid_map": null,
+          "own_user_namespace": false,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "args": [
+            "/opt/camoufox/camoufox-bin",
+            "-contentproc",
+            "-ipcHandle",
+            "0",
+            "-signalPipe",
+            "1",
+            "-initialChannelId",
+            "{648dfde4-3fb4-41f6-b92e-8f18d2ceaf4c}",
+            "-parentPid",
+            "329",
+            "-greomni",
+            "/opt/camoufox/omni.ja",
+            "-appomni",
+            "/opt/camoufox/browser/omni.ja",
+            "-appDir",
+            "/opt/camoufox/browser",
+            "1",
+            "forkserver"
+          ]
+        },
+        {
+          "pid": 434,
+          "type": "contentproc:socket",
+          "apparmor": null,
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "2",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/camoufox/camoufox-bin",
+            "-contentproc",
+            "-parentBuildID",
+            "20261006020743",
+            "-prefsHandle",
+            "0:29472",
+            "-prefMapHandle",
+            "1:297762",
+            "-sandboxReporter",
+            "2",
+            "-chrootClient",
+            "3",
+            "-ipcHandle",
+            "4",
+            "-initialChannelId",
+            "{00571036-8cfa-402f-97a9-f1f5dfcdc4a8}",
+            "-parentPid",
+            "329",
+            "-appDir",
+            "/opt/camoufox/browser",
+            "2",
+            "socket"
+          ]
+        },
+        {
+          "pid": 461,
+          "type": "contentproc:tab",
+          "apparmor": null,
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "2",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/camoufox/camoufox-bin",
+            "-contentproc",
+            "-isForBrowser",
+            "-prefsHandle",
+            "0:29662",
+            "-prefMapHandle",
+            "1:297762",
+            "-jsInitHandle",
+            "2:162620",
+            "-parentBuildID",
+            "20261006020743",
+            "-sandboxReporter",
+            "3",
+            "-chrootClient",
+            "4",
+            "-ipcHandle",
+            "5",
+            "-initialChannelId",
+            "{91814873-3911-4da0-b768-af4af08c78cc}",
+            "-parentPid",
+            "329",
+            "-greomni",
+            "/opt/camoufox/omni.ja",
+            "-appomni",
+            "/opt/camoufox/browser/omni.ja",
+            "-appDir",
+            "/opt/camoufox/browser",
+            "3",
+            "tab"
+          ]
+        },
+        {
+          "pid": 470,
+          "type": "contentproc:rdd",
+          "apparmor": null,
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "2",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/camoufox/camoufox-bin",
+            "-contentproc",
+            "-parentBuildID",
+            "20261006020743",
+            "-prefsHandle",
+            "0:29662",
+            "-prefMapHandle",
+            "1:297762",
+            "-sandboxReporter",
+            "2",
+            "-chrootClient",
+            "3",
+            "-ipcHandle",
+            "4",
+            "-initialChannelId",
+            "{ff65689f-1633-4f82-8fab-fbed8ca3600f}",
+            "-parentPid",
+            "329",
+            "-appDir",
+            "/opt/camoufox/browser",
+            "4",
+            "rdd"
+          ]
+        },
+        {
+          "pid": 509,
+          "type": "contentproc:tab",
+          "apparmor": null,
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "2",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/camoufox/camoufox-bin",
+            "-contentproc",
+            "-isForBrowser",
+            "-prefsHandle",
+            "0:29570",
+            "-prefMapHandle",
+            "1:297762",
+            "-jsInitHandle",
+            "2:162620",
+            "-parentBuildID",
+            "20261006020743",
+            "-sandboxReporter",
+            "3",
+            "-chrootClient",
+            "4",
+            "-ipcHandle",
+            "5",
+            "-initialChannelId",
+            "{1f15d5f3-9c48-471f-b563-3ed3dde1e991}",
+            "-parentPid",
+            "329",
+            "-greomni",
+            "/opt/camoufox/omni.ja",
+            "-appomni",
+            "/opt/camoufox/browser/omni.ja",
+            "-appDir",
+            "/opt/camoufox/browser",
+            "5",
+            "tab"
+          ]
+        },
+        {
+          "pid": 547,
+          "type": "contentproc:utility",
+          "apparmor": null,
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "2",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/camoufox/camoufox-bin",
+            "-contentproc",
+            "-parentBuildID",
+            "20261006020743",
+            "-sandboxingKind",
+            "0",
+            "-prefsHandle",
+            "0:29812",
+            "-prefMapHandle",
+            "1:297762",
+            "-sandboxReporter",
+            "2",
+            "-chrootClient",
+            "3",
+            "-ipcHandle",
+            "4",
+            "-initialChannelId",
+            "{82e89929-2403-4a2d-8ee0-ff348b54c270}",
+            "-parentPid",
+            "329",
+            "-appDir",
+            "/opt/camoufox/browser",
+            "6",
+            "utility"
+          ]
+        },
+        {
+          "pid": 569,
+          "type": "contentproc:tab",
+          "apparmor": null,
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "2",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/camoufox/camoufox-bin",
+            "-contentproc",
+            "-isForBrowser",
+            "-prefsHandle",
+            "0:28008",
+            "-prefMapHandle",
+            "1:297762",
+            "-jsInitHandle",
+            "2:162620",
+            "-parentBuildID",
+            "20261006020743",
+            "-sandboxReporter",
+            "3",
+            "-chrootClient",
+            "4",
+            "-ipcHandle",
+            "5",
+            "-initialChannelId",
+            "{493861f3-c660-4ede-9fbb-9f416191dc5b}",
+            "-parentPid",
+            "329",
+            "-greomni",
+            "/opt/camoufox/omni.ja",
+            "-appomni",
+            "/opt/camoufox/browser/omni.ja",
+            "-appDir",
+            "/opt/camoufox/browser",
+            "7",
+            "tab"
+          ]
+        }
+      ],
+      "chrome_sandbox_page": null
+    },
+    {
+      "step": "clean_close_full_r4",
+      "ok": true,
+      "t": 71.9,
+      "rev": 4,
+      "close": {
+        "reason": "requested",
+        "clean": true,
+        "browser_exited": true,
+        "leftover_processes": 0,
+        "killed_leftovers": 0,
+        "lock_files": [
+          "lock"
+        ],
+        "detail": "",
+        "startup_settled": true
+      },
+      "pack": {
+        "files": 62,
+        "bytes": 13839820,
+        "content_sha256": "840784aa89fb45467ce57954c2ec59786d3982b1662e52eaeeb3cd445863b817"
+      },
+      "receipt_keys": [
+        "boot_id",
+        "build",
+        "clean",
+        "closed_at",
+        "engine",
+        "fencing_token",
+        "identity_checksum",
+        "profile_id",
+        "reason",
+        "receipt_version",
+        "runtime_id"
+      ]
+    },
+    {
+      "step": "ready_after_r4",
+      "ok": true,
+      "t": 72.0,
+      "state": "ready"
+    },
+    {
+      "step": "runtime_d_started_from_full_r4",
+      "ok": true,
+      "t": 77.2,
+      "restore": {
+        "head": 4,
+        "full_rev": 4,
+        "full_format": "camoufox-profile/v1",
+        "overlay": false,
+        "unpacked": {
+          "files": 62,
+          "bytes": 13839820,
+          "content_sha256": "840784aa89fb45467ce57954c2ec59786d3982b1662e52eaeeb3cd445863b817"
+        }
+      }
+    },
+    {
+      "step": "full_r4_kept_the_restored_checkpoint_state",
+      "ok": true,
+      "t": 80.0,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {
+          "ph_e": "3",
+          "ph_c": "3",
+          "ph_d": "2"
+        },
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {},
+        "indexedDB": {},
+        "databases": [],
+        "service_workers": -1
+      }
+    },
+    {
+      "step": "final_state_ready",
+      "ok": true,
+      "t": 82.5,
+      "rev": 5,
+      "state": "ready"
+    },
+    {
+      "step": "quarantine_empty",
+      "ok": true,
+      "t": 82.5
+    }
+  ],
+  "revisions": [
+    {
+      "rev": 0,
+      "kind": "initial",
+      "format": "initial-empty/v1",
+      "base_full_rev": null,
+      "size": 16,
+      "has_receipt": false,
+      "ciphertext_sha256": "d2061dd2bc3e9859fedad98ecf9ba5a9b5457742ee4959b7c7f56a8dd9d43d0a"
+    },
+    {
+      "rev": 1,
+      "kind": "checkpoint",
+      "format": "storage-state/v1",
+      "base_full_rev": 0,
+      "size": 907,
+      "has_receipt": false,
+      "ciphertext_sha256": "85c5f4e554e8b5c05e2eb2a835fc6e4c3f387a4dcbf7472d7f44ccd35563530b"
+    },
+    {
+      "rev": 2,
+      "kind": "close",
+      "format": "camoufox-profile/v1",
+      "base_full_rev": null,
+      "size": 14110736,
+      "has_receipt": true,
+      "ciphertext_sha256": "8a45dfd1155c5a4d86b0bf511236fc7118e366159a9853e5f190f956043d5ac1"
+    },
+    {
+      "rev": 3,
+      "kind": "checkpoint",
+      "format": "storage-state/v1",
+      "base_full_rev": 2,
+      "size": 1152,
+      "has_receipt": false,
+      "ciphertext_sha256": "b6ea3090270b98ccb08e3a7d59cc4a66ec759a6fb23a3c018b680e3efcd83f1c"
+    },
+    {
+      "rev": 4,
+      "kind": "close",
+      "format": "camoufox-profile/v1",
+      "base_full_rev": null,
+      "size": 13987856,
+      "has_receipt": true,
+      "ciphertext_sha256": "86648b7e5ca92382a75d9343ea41d19d68aa5e5216a7d9b5c1f9f6fdee44929e"
+    },
+    {
+      "rev": 5,
+      "kind": "close",
+      "format": "camoufox-profile/v1",
+      "base_full_rev": null,
+      "size": 13987856,
+      "has_receipt": true,
+      "ciphertext_sha256": "9e851552a6f3319ad9acce59106a38651f63d974e90e3d84597473356dab0157"
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "f3615612-ebca-44a1-a978-0dfcbb67a793",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 2,
+        "operation_id": "9db6a93c-4fb0-4ca6-bf7a-a25d96c11b41"
+      }
+    },
+    {
+      "id": "cc44e23e-d364-42b5-818c-bea8d369f307",
+      "state": "stopped",
+      "data_state": "accepted_loss",
+      "data_resolution": {
+        "by": "ea3e5a8a-a308-4931-b96a-5e30344cc22f",
+        "head": 3,
+        "note": "S1.3E: keep r3, lose changes after it"
+      }
+    },
+    {
+      "id": "35101c1c-93c3-45b5-9443-5785f79a9d18",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 4,
+        "operation_id": "51709e06-5f96-4c04-a9bc-a34b41c55f5a"
+      }
+    },
+    {
+      "id": "2c0ca26b-c8da-40e9-9cbb-b8b435d763c7",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 5,
+        "operation_id": "61baa677-be4d-4c1c-830c-727dddbab213"
+      }
+    }
+  ],
+  "dumps": {
+    "a_before_checkpoint": {
+      "cookies": {
+        "ph_a": "1",
+        "ph_b": "1",
+        "ph_c": "1"
+      },
+      "localStorage": {
+        "ph_c": "1",
+        "ph_a": "1",
+        "ph_b": "1"
+      },
+      "indexedDB": {
+        "a": "1",
+        "b": "1",
+        "c": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "a_before_close": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "indexedDB": {
+        "a": "2",
+        "c": "1",
+        "d": "2"
+      },
+      "databases": [
+        "phkv",
+        "phold"
+      ],
+      "service_workers": -1
+    },
+    "a2_before_close": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_o2": "1"
+      },
+      "indexedDB": {
+        "o2": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "alb_before_close": {
+      "cookies": {},
+      "localStorage": {
+        "ph_lb": "1"
+      },
+      "indexedDB": {
+        "lb": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": 1
+    },
+    "b_after_restore": {
+      "cookies": {
+        "ph_a": "2",
+        "ph_c": "1",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "indexedDB": {
+        "a": "2",
+        "c": "1",
+        "d": "2"
+      },
+      "databases": [
+        "phkv",
+        "phold"
+      ],
+      "service_workers": -1
+    },
+    "b2_after_restore": {
+      "cookies": {
+        "ph_a": "2",
+        "ph_c": "1",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_o2": "1"
+      },
+      "indexedDB": {
+        "o2": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "blb_after_restore": {
+      "cookies": {},
+      "localStorage": {
+        "ph_lb": "1"
+      },
+      "indexedDB": {
+        "lb": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": 1
+    },
+    "b_at_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_c": "3",
+        "ph_d": "2"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "b2_at_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {},
+      "databases": [],
+      "service_workers": -1
+    },
+    "b_lost_after_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_e": "3",
+        "ph_f": "4",
+        "ph_c": "4"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_c": "4",
+        "ph_f": "4",
+        "ph_d": "2"
+      },
+      "indexedDB": {
+        "c": "4",
+        "d": "2",
+        "e": "3",
+        "f": "4"
+      },
+      "databases": [
+        "phkv",
+        "phlost"
+      ],
+      "service_workers": -1
+    },
+    "c_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_c": "3",
+        "ph_d": "2"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "c2_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {},
+      "databases": [],
+      "service_workers": -1
+    },
+    "clb_after_restore": {
+      "cookies": {},
+      "localStorage": {
+        "ph_lb": "2"
+      },
+      "indexedDB": {
+        "lb": "2"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": 1
+    },
+    "c_before_close": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_c": "3",
+        "ph_d": "2"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "d_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_c": "3",
+        "ph_d": "2"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "d2_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {},
+      "databases": [],
+      "service_workers": -1
+    }
+  },
+  "quarantine_left": 0,
+  "quarantine_scan_errors": [],
+  "all_pass": true
+}

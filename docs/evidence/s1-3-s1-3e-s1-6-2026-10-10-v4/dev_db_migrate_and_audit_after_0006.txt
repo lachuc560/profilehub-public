@@ -1,0 +1,15 @@
+# V6-01: migrate DEV databases to head, then the read-only audit (2026-10-10T05:56:36Z)
+== profilehub: applied ['0004_review_v4_followup.sql', '0005_review_v5.sql', '0006_review_v6.sql']; runtimes 0, grant_tracked 0; audit rows 0
+== profilehub_s13e: applied ['0006_review_v6.sql']; runtimes 4, grant_tracked 0; audit rows 0
+== profilehub_s16: applied ['0006_review_v6.sql']; runtimes 18, grant_tracked 0; audit rows 2
+   runtime a07581ed-8e61-4221-83f4-852593d78647 started 2026-10-10 04:44:42.744424+00:00 resolved 2026-10-10 04:44:42.900966+00:00 profile_state ready
+   runtime 15cfb859-fdfe-4957-abbe-5ca618b05d9f started 2026-10-10 04:44:42.959548+00:00 resolved 2026-10-10 04:44:43.885693+00:00 profile_state ready
+== profilehub_s17: applied ['0005_review_v5.sql', '0006_review_v6.sql']; runtimes 4, grant_tracked 0; audit rows 0
+== CLI: python -m profilehub.cli audit-grant-history (DB profilehub)
+0 untracked runtime(s) resolved never_started on basis never_granted: review each one
+exit=0
+== CLI: python -m profilehub.cli audit-grant-history (DB profilehub_s16)
+runtime a07581ed-8e61-4221-83f4-852593d78647 profile 8467b816-d06d-4c5d-acd3-a46bcd796ef8 (s16-62369d) worker w-s16 started 2026-10-10 04:44:42.744424+00:00 resolved 2026-10-10 04:44:42.900966+00:00 profile_state ready
+runtime 15cfb859-fdfe-4957-abbe-5ca618b05d9f profile 8467b816-d06d-4c5d-acd3-a46bcd796ef8 (s16-62369d) worker w-s16 started 2026-10-10 04:44:42.959548+00:00 resolved 2026-10-10 04:44:43.885693+00:00 profile_state ready
+2 untracked runtime(s) resolved never_started on basis never_granted: review each one
+exit=1

@@ -1,0 +1,13 @@
+# Pinned browser builds for the runtime images (ADR-002). Each archive is
+# downloaded once into a host cache by runtime/build.sh and re-verified here
+# and inside the Dockerfile before it is unpacked.
+CAMOUFOX_BROWSER=156.0.1-beta.36
+CAMOUFOX_URL_BASE=https://github.com/daijro/camoufox/releases/download/v156.0.1-beta.36
+CAMOUFOX_SHA256_AMD64=72637885ee67c93466ad377831c647192f8f08fb5c6fd9279de1320b49dd2b53
+CAMOUFOX_SHA256_ARM64=8b5fd083721c807ee2a752265683482477105052fa0e21739388b527ae067c15
+# Stay on 148: 150.0.7871.186 crashed the renderer drawing emoji on a canvas in
+# 28 of 30 headed launches on Linux (148: 0 of 30, same test, 2026-10-11;
+# spikes/engine_checks/emoji_crash.py). Run that check before any upgrade.
+FPCHROMIUM_VERSION=148.0.7778.215
+FPCHROMIUM_URL=https://github.com/adryfish/fingerprint-chromium/releases/download/148.0.7778.215/ungoogled-chromium-148.0.7778.215-1-x86_64_linux.tar.xz
+FPCHROMIUM_SHA256_AMD64=70d239830332e5820aa34dfcb284161cac0429eee25da642830afe04bda717f4

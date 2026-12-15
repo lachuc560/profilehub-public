@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "Spike scripts; run with Node 22+: node spike_server.mjs <camofox-repo> <data-dir>"
+}

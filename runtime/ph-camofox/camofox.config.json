@@ -1,0 +1,12 @@
+{
+  "id": "camofox-browser",
+  "name": "Camofox Browser (ProfileHub managed)",
+  "version": "1.18.1-ph1",
+  "newPageTimeoutMs": 10000,
+  "interactive": { "mode": "off" },
+  "plugins": {
+    "youtube": { "enabled": false },
+    "persistence": { "enabled": true },
+    "vnc": { "enabled": false, "resolution": "1920x1080" }
+  }
+}

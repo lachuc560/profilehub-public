@@ -1,0 +1,3 @@
+ALTER TABLE worker
+    ADD COLUMN IF NOT EXISTS telemetry JSONB NOT NULL DEFAULT '{}'::jsonb,
+    ADD COLUMN IF NOT EXISTS telemetry_at TIMESTAMPTZ;

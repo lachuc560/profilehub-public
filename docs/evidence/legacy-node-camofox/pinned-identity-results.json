@@ -1,0 +1,192 @@
+{
+  "identityKeys": 44,
+  "seeds": {
+    "canvas": 208529028,
+    "audio": 170837308,
+    "fonts": 1202380417
+  },
+  "table": [
+    {
+      "field": "ua",
+      "values": [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0"
+      ],
+      "stable": true
+    },
+    {
+      "field": "httpUAfetch",
+      "values": [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0"
+      ],
+      "stable": true
+    },
+    {
+      "field": "acceptLang",
+      "values": [
+        "en-US,en;q=0.9",
+        "en-US,en;q=0.9",
+        "en-US,en;q=0.9"
+      ],
+      "stable": true
+    },
+    {
+      "field": "platform",
+      "values": [
+        "MacIntel",
+        "MacIntel",
+        "MacIntel"
+      ],
+      "stable": true
+    },
+    {
+      "field": "oscpu",
+      "values": [
+        "Intel Mac OS X 10.15",
+        "Intel Mac OS X 10.15",
+        "Intel Mac OS X 10.15"
+      ],
+      "stable": true
+    },
+    {
+      "field": "hc",
+      "values": [
+        8,
+        8,
+        8
+      ],
+      "stable": true
+    },
+    {
+      "field": "lang",
+      "values": [
+        "en-US",
+        "en-US",
+        "en-US"
+      ],
+      "stable": true
+    },
+    {
+      "field": "langs",
+      "values": [
+        "en-US,en",
+        "en-US,en",
+        "en-US,en"
+      ],
+      "stable": true
+    },
+    {
+      "field": "tz",
+      "values": [
+        "America/New_York",
+        "America/New_York",
+        "America/New_York"
+      ],
+      "stable": true
+    },
+    {
+      "field": "screen",
+      "values": [
+        "2816x1584x2816x1551x30",
+        "2816x1584x2816x1551x30",
+        "2816x1584x2816x1551x30"
+      ],
+      "stable": true
+    },
+    {
+      "field": "dpr",
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "stable": true
+    },
+    {
+      "field": "inner",
+      "values": [
+        "1423x1514",
+        "1423x1514",
+        "1423x1514"
+      ],
+      "stable": true
+    },
+    {
+      "field": "outer",
+      "values": [
+        "1423x1567",
+        "1423x1567",
+        "1423x1567"
+      ],
+      "stable": true
+    },
+    {
+      "field": "touch",
+      "values": [
+        0,
+        0,
+        0
+      ],
+      "stable": true
+    },
+    {
+      "field": "histLen",
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "stable": true
+    },
+    {
+      "field": "webglVendor",
+      "values": [
+        "Apple",
+        "Apple",
+        "Apple"
+      ],
+      "stable": true
+    },
+    {
+      "field": "webglRenderer",
+      "values": [
+        "Apple M1, or similar",
+        "Apple M1, or similar",
+        "Apple M1, or similar"
+      ],
+      "stable": true
+    },
+    {
+      "field": "canvasHash",
+      "values": [
+        "97df8bda",
+        "924d7c13",
+        "49aa8f4d"
+      ],
+      "stable": false
+    }
+  ],
+  "canvasDetail": [
+    {
+      "run": 1,
+      "first": "97df8bda",
+      "repeatSameTab": "97df8bda",
+      "otherContext": "637d8af9"
+    },
+    {
+      "run": 2,
+      "first": "924d7c13",
+      "repeatSameTab": "924d7c13",
+      "otherContext": "3d4f7b64"
+    },
+    {
+      "run": 3,
+      "first": "49aa8f4d",
+      "repeatSameTab": "49aa8f4d",
+      "otherContext": "511597f9"
+    }
+  ]
+}

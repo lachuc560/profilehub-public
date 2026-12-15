@@ -1,0 +1,2223 @@
+{
+ "static": {
+  "total": 220,
+  "rows": [
+   {
+    "name": "android-anyreal-note56-x",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.447",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x806",
+    "gpu": "Adreno (TM) 613",
+    "tz": "auto"
+   },
+   {
+    "name": "android-lenovo-tab-k10-gen-2",
+    "family": "android",
+    "fails": [
+     "ua: android persona without Android/Mobile",
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: 800x1280 outside android bounds",
+     "screen: phone aspect 0.625",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "800x1280",
+    "gpu": "Adreno (TM) 830",
+    "tz": "auto"
+   },
+   {
+    "name": "android-motorola-edge-40-neo",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "432x960",
+    "gpu": "ANGLE (ARM, Mali-G610 MC3, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-motorola-moto-g-power-2025",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.452",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "443x980",
+    "gpu": "Mali-G57",
+    "tz": "auto"
+   },
+   {
+    "name": "android-motorola-moto-g85-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "432x960",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 619, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-motorola-moto-g86-power-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "434x965",
+    "gpu": "ANGLE (ARM, Mali-G615 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-nothing-phone-4a",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "408x907",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 810, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-oneplus-nord-5",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.454",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "364x801",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 735, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-oneplus-nord-ce-2-lite-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.448",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x804",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 619, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-oneplus-nord-ce-3-lite-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "424x942",
+    "gpu": "Adreno (TM) 619",
+    "tz": "auto"
+   },
+   {
+    "name": "android-oneplus-nord2-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x800",
+    "gpu": "Mali-G77 MC9",
+    "tz": "auto"
+   },
+   {
+    "name": "android-oppo-a6-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.459",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x785",
+    "gpu": "ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-oppo-a78-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.447",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x806",
+    "gpu": "ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-oppo-f31-pro-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.457",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x788",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 720, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-oppo-reno-11",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.448",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x804",
+    "gpu": "ANGLE (ARM, Mali-G68 MC4, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-oppo-reno13-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.455",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x791",
+    "gpu": "ANGLE (ARM, Mali-G615 MC6, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-poco-m3-pro-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "393x873",
+    "gpu": "ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-poco-m4-pro",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "393x873",
+    "gpu": "ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-realme-12-pro-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.448",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x804",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 710, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-realme-14x-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.449",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x802",
+    "gpu": "Mali-G57",
+    "tz": "auto"
+   },
+   {
+    "name": "android-realme-15x-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.459",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x785",
+    "gpu": "ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-realme-c55",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x800",
+    "gpu": "ANGLE (ARM, Mali-G52 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-realme-c63",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x800",
+    "gpu": "ANGLE (ARM, Mali-G57, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-realme-narzo-30",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x800",
+    "gpu": "ANGLE (ARM, Mali-G76 MC4, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-realme-p4x-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x800",
+    "gpu": "ANGLE (ARM, Mali-G615 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-redmi-note-13-pro-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "407x904",
+    "gpu": "Adreno (TM) 725",
+    "tz": "auto"
+   },
+   {
+    "name": "android-redmi-note-9-pro-max",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "393x873",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 618, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-redmi-pad-2",
+    "family": "android",
+    "fails": [
+     "ua: android persona without Android/Mobile",
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: 711x1138 outside android bounds",
+     "screen: phone aspect 0.625",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "711x1138",
+    "gpu": "Mali-G57",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-a13",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.448",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "384x857",
+    "gpu": "ANGLE (ARM, Mali-G52, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-a16",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.462",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "384x832",
+    "gpu": "ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-a24",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.462",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "384x832",
+    "gpu": "Mali-G57",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-a35-5g-2",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.462",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "384x832",
+    "gpu": "ANGLE (ARM, Mali-G68, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-a35-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.462",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "384x832",
+    "gpu": "ANGLE (ARM, Mali-G68, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-a53-5g-uw",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.454",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "384x845",
+    "gpu": "Mali-G68",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-a54-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.462",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "384x832",
+    "gpu": "Mali-G68",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-f55-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "412x915",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 644, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-s24-ultra",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.462",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "412x892",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 750, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-tab-s10-fe-5g",
+    "family": "android",
+    "fails": [
+     "ua: android persona without Android/Mobile",
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: 823x1317 outside android bounds",
+     "screen: phone aspect 0.625",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "823x1317",
+    "gpu": "Adreno (TM) 750",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-tab-s10-lite",
+    "family": "android",
+    "fails": [
+     "ua: android persona without Android/Mobile",
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: 880x1408 outside android bounds",
+     "screen: phone aspect 0.625",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "880x1408",
+    "gpu": "Mali-G68",
+    "tz": "auto"
+   },
+   {
+    "name": "android-samsung-galaxy-z-fold4",
+    "family": "android",
+    "fails": [
+     "ua: android persona without Android/Mobile",
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: 690x829 outside android bounds",
+     "screen: phone aspect 0.832",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "690x829",
+    "gpu": "Adreno (TM) 730",
+    "tz": "auto"
+   },
+   {
+    "name": "android-uauu-u10-ru-2",
+    "family": "android",
+    "fails": [
+     "ua: android persona without Android/Mobile",
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: 686x1097 outside android bounds",
+     "screen: phone aspect 0.625",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "686x1097",
+    "gpu": "Mali-G52",
+    "tz": "auto"
+   },
+   {
+    "name": "android-uauu-u10-ru",
+    "family": "android",
+    "fails": [
+     "ua: android persona without Android/Mobile",
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: 686x1097 outside android bounds",
+     "screen: phone aspect 0.625",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "686x1097",
+    "gpu": "Mali-G52",
+    "tz": "auto"
+   },
+   {
+    "name": "android-vivo-i1927",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "360x800",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 650, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-vivo-iqoo-z6-lite-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.449",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "393x876",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 619, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-vivo-t2x-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.449",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "393x876",
+    "gpu": "ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-vivo-v2132",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.455",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "393x864",
+    "gpu": "ANGLE (ARM, Mali-G77 MC9, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-vivo-y19s-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.451",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "385x854",
+    "gpu": "ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-vivo-y200-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.45",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "393x873",
+    "gpu": "ANGLE (Qualcomm, Adreno (TM) 619, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-vivo-y22",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.448",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "385x860",
+    "gpu": "ANGLE (ARM, Mali-G52 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "android-vivo-y28-5g",
+    "family": "android",
+    "fails": [
+     "platform: Linux armv81 != Linux armv8l",
+     "screen: phone aspect 0.448",
+     "timezone: unknown 'auto'",
+     "locale: no languages"
+    ],
+    "screen": "385x860",
+    "gpu": "ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2)",
+    "tz": "auto"
+   },
+   {
+    "name": "linux-gt1030",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.3.224 (NVIDIA NVIDIA GeF",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-gtx1050",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.3.242 (NVIDIA NVIDIA GeF",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-hd",
+    "family": "linux",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Vulkan 1.2.238 (Intel(R) HD Graphi",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-hd2500",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Vulkan 1.2.246 (Intel(R) HD Graphi",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-hd4000",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Vulkan 1.2.238 (Intel(R) HD Graphi",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-hd4600",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Vulkan 1.2.238 (Intel(R) HD Graphi",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-hd520",
+    "family": "linux",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Vulkan 1.3.246 (Intel(R) HD Graphi",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-hd5600",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Vulkan 1.3.238 (Intel(R) HD Graphi",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-intel-00009a49",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Vulkan 1.3.238 (Intel(R) Xe Graphi",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-nvidia-0000174d",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.3.242 (NVIDIA NVIDIA GeF",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-rtx3060",
+    "family": "linux",
+    "fails": [],
+    "screen": "1808x1017",
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.3.242 (NVIDIA NVIDIA GeF",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-rx480",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, Vulkan 1.3.238 (AMD Radeon RX 480 Gr",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-uhd",
+    "family": "linux",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (Intel, Vulkan 1.3.238 (Intel(R) UHD Graph",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-uhd610",
+    "family": "linux",
+    "fails": [],
+    "screen": "2560x1080",
+    "gpu": "ANGLE (Intel, Vulkan 1.3.238 (Intel(R) UHD Graph",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-uhd620",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Vulkan 1.3.246 (Intel(R) UHD Graph",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-uhd630",
+    "family": "linux",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (Intel, Vulkan 1.3.238 (Intel(R) UHD Graph",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-uhd770",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Vulkan 1.3.238 (Intel(R) UHD Graph",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-unknown-amdcedardr",
+    "family": "linux",
+    "fails": [
+     "platform: Linux armv81 != Linux x86_64"
+    ],
+    "screen": "1366x768",
+    "gpu": "AMD CEDAR (DRM 2.49.0 / 4.9.194-primeos+, LLVM 7",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "linux-vega11",
+    "family": "linux",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, Vulkan 1.3.238 (AMD Radeon Vega 11 G",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m1-air13",
+    "family": "macos",
+    "fails": [],
+    "screen": "1280x800",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m1-imac24",
+    "family": "macos",
+    "fails": [],
+    "screen": "2240x1260",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m1-max-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m1-max-mbp16",
+    "family": "macos",
+    "fails": [],
+    "screen": "1728x1117",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m1-mbp13",
+    "family": "macos",
+    "fails": [],
+    "screen": "1280x800",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m1-pro-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m1-pro-mbp16",
+    "family": "macos",
+    "fails": [],
+    "screen": "1728x1117",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m2-air13",
+    "family": "macos",
+    "fails": [],
+    "screen": "1470x956",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m2-air15",
+    "family": "macos",
+    "fails": [],
+    "screen": "1680x1050",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m2-max-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Max",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m2-max-mbp16",
+    "family": "macos",
+    "fails": [],
+    "screen": "1728x1117",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Max",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m2-mbp13",
+    "family": "macos",
+    "fails": [],
+    "screen": "1280x800",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m2-pro-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m2-pro-mbp16",
+    "family": "macos",
+    "fails": [],
+    "screen": "1728x1117",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m3-air13",
+    "family": "macos",
+    "fails": [],
+    "screen": "1470x956",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m3-air15",
+    "family": "macos",
+    "fails": [],
+    "screen": "1680x1050",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m3-imac24",
+    "family": "macos",
+    "fails": [],
+    "screen": "2240x1260",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m3-max-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m3-max-mbp16",
+    "family": "macos",
+    "fails": [],
+    "screen": "1728x1117",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m3-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m3-pro-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m3-pro-mbp16",
+    "family": "macos",
+    "fails": [],
+    "screen": "1728x1117",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m4-air13",
+    "family": "macos",
+    "fails": [],
+    "screen": "1470x956",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m4-air15",
+    "family": "macos",
+    "fails": [],
+    "screen": "1680x1050",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m4-imac24",
+    "family": "macos",
+    "fails": [],
+    "screen": "2240x1260",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m4-max-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m4-max-mbp16",
+    "family": "macos",
+    "fails": [],
+    "screen": "1728x1117",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m4-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m4-pro-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m4-pro-mbp16",
+    "family": "macos",
+    "fails": [],
+    "screen": "1728x1117",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "mac-m5-mbp14",
+    "family": "macos",
+    "fails": [],
+    "screen": "1512x982",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Un",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-amd-00001114",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x960",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x0000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-amd-000015e7",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-amd-00001638",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Pro Graphics (0x00001",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-amd-00001681",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) 680M (0x00001681) Dir",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-arc",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gt1030",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GT 1030 (0x00001D0",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gt710",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GT 710 (0x0000128B",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gt720",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GT 720 (0x00001288",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gt730",
+    "family": "windows",
+    "fails": [],
+    "screen": "1280x720",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GT 730 (0x00001287",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx1050",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx1050ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx1060",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 3GB (0x00",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx1070",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1070 (0x00001B",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx1080",
+    "family": "windows",
+    "fails": [],
+    "screen": "5120x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1080 (0x00001B",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx1650",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx1650ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Ti (0x000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx1660",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 (0x000021",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx1660super",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER (0x",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx1660ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 Ti (0x000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-gtx750ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 750 Ti (0x0000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics Family (0x000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd4400",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1200",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 4400 (0x00000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd4600",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd500",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 500 (0x00005A",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd505",
+    "family": "windows",
+    "fails": [],
+    "screen": "1067x600",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 505 (0x00005A",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd520",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 520 (0x000019",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd530",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 530 (0x000019",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd5300",
+    "family": "windows",
+    "fails": [],
+    "screen": "1707x960",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 5300 (0x00001",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd5500",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 5500 (0x00001",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd6000",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 6000 (0x00001",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd610",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 610 (0x000059",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd615",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 615 (0x000059",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd620",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 620 (0x000059",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-hd630",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (Intel, Intel(R) HD Graphics 630 (0x000059",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-intel-000046d4",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (Intel, Intel(R) Graphics (0x000046D4) Dir",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-intel-00007d45",
+    "family": "windows",
+    "fails": [],
+    "screen": "1440x960",
+    "gpu": "ANGLE (Intel, Intel(R) Graphics (0x00007D45) Dir",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-intel-00007d55",
+    "family": "windows",
+    "fails": [],
+    "screen": "1280x800",
+    "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x0",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-intel-00007d67",
+    "family": "windows",
+    "fails": [],
+    "screen": "1707x1067",
+    "gpu": "ANGLE (Intel, Intel(R) Graphics (0x00007D67) Dir",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-intel-00007dd5",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (Intel, Intel(R) Graphics (0x00007DD5) Dir",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-intel-0000a7ab",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x960",
+    "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Dir",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-intel-0000a7ac",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AC) Dir",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-iris-plus",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Plus Graphics (0x",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-iris-xe",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-nvidia-00000fcd",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GT 755M (0x00000FC",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-nvidia-00002571",
+    "family": "windows",
+    "fails": [],
+    "screen": "2439x1524",
+    "gpu": "ANGLE (NVIDIA, NVIDIA RTX A2000 12GB (0x00002571",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-quadro-k1100m",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (NVIDIA, NVIDIA Quadro K1100M (0x00000FF6)",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-quadro-k620",
+    "family": "windows",
+    "fails": [],
+    "screen": "1680x1050",
+    "gpu": "ANGLE (NVIDIA, NVIDIA Quadro K620 (0x000013BB) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-quadro-p1000",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (NVIDIA, NVIDIA Quadro P1000 (0x00001CBB) ",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-quadro-p2000",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA Quadro P2000 (0x00001C30) ",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-quadro-p4000",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA Quadro P4000 (0x00001BB1) ",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-radeon-r4",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) R4 Graphics (0x000098",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-radeon-r5",
+    "family": "windows",
+    "fails": [],
+    "screen": "1600x900",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) R5 Graphics (0x000098",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-radeon-r7",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) R7 Graphics (0x000013",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-radeon-r7200",
+    "family": "windows",
+    "fails": [],
+    "screen": "1600x900",
+    "gpu": "ANGLE (AMD, AMD Radeon R7 200 Series (0x00006610",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-radeon-r7240",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (AMD, AMD Radeon R7 240 (0x00006611) Direc",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-radeon",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638)",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx2000",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA RTX 2000 Ada Generation (0",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx2060",
+    "family": "windows",
+    "fails": [],
+    "screen": "1680x1050",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 (0x00001F",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx2060super",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx2070",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2070 (0x00001F",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx2070super",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2070 SUPER (0x",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx2080",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2080 (0x00001E",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx3050",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 (0x000025",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx3060",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GP",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx3060ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx3070",
+    "family": "windows",
+    "fails": [],
+    "screen": "2048x1152",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 (0x000024",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx3070ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Ti (0x000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx3080",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x000022",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx3080ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "5120x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 Ti (0x000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx3090",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x000022",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx4050",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4050 Laptop GP",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx4060",
+    "family": "windows",
+    "fails": [],
+    "screen": "2048x1280",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GP",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx4060ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx4070",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x000027",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx4070super",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 SUPER (0x",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx4070ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "3440x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER ",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx4080",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1200",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 (0x000027",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx4080super",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 SUPER (0x",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx4090",
+    "family": "windows",
+    "fails": [],
+    "screen": "2195x1235",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x000026",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx5050",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5050 (0x00002D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx5060ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Ti (0x000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx5070",
+    "family": "windows",
+    "fails": [],
+    "screen": "2048x1152",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx5070ti",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx5080",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rtx5090",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx460",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, Radeon(TM) RX 460 Graphics (0x000067",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx480",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1080",
+    "gpu": "ANGLE (AMD, Radeon (TM) RX 480 Series (0x000067D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx550",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, Radeon RX550/550 Series (0x0000699F)",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx560",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) RX 560 Series (0x0000",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx5600xt",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 5600 XT (0x0000731F) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx570",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon (TM) RX 570 (0x000067DF) ",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx5700xt",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 5700 XT (0x0000731F) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx580",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, Radeon RX 580 Series (0x000067DF) Di",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx590",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (AMD, Radeon RX 590 Series (0x000067DF) Di",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx6400",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 6400 (0x0000743F) Dire",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx6600",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 6600 (0x000073FF) Dire",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx6600xt",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 6600 XT (0x000073FF) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx6700xt",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 6700 XT (0x000073DF) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx6750xt",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx6800xt",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 6800 XT (0x000073BF) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx7600xt",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 7600 XT (0x00007480) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx7700xt",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 7700 XT (0x0000747E) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx7800xt",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 7800 XT (0x0000747E) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-rx9060xt",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 9060 XT (0x00007590) D",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A78)",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd600",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 600 (0x00003",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd605",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd610",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 610 (0x00003",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd615",
+    "family": "windows",
+    "fails": [],
+    "screen": "1366x768",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 615 (0x00005",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd620",
+    "family": "windows",
+    "fails": [],
+    "screen": "1200x800",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd630",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00009",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd710",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 710 (0x00004",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd730",
+    "family": "windows",
+    "fails": [],
+    "screen": "1280x720",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 730 (0x00004",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd750",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 750 (0x00004",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-uhd770",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-vega10",
+    "family": "windows",
+    "fails": [],
+    "screen": "1600x900",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) RX Vega 10 Graphics (",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-vega11",
+    "family": "windows",
+    "fails": [],
+    "screen": "2560x1440",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) RX Vega 11 Graphics (",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-vega3",
+    "family": "windows",
+    "fails": [],
+    "screen": "1920x1080",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Vega 3 Graphics (0x00",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-vega6",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Vega 6 Graphics (0x00",
+    "tz": "Europe/Warsaw"
+   },
+   {
+    "name": "win-vega8",
+    "family": "windows",
+    "fails": [],
+    "screen": "1536x864",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x00",
+    "tz": "Europe/Warsaw"
+   }
+  ]
+ },
+ "live": {
+  "engine": "/tmp/shardx/engine/ShardX-Mac-arm64/ShardX.app/Contents/MacOS/ShardX",
+  "sampled": 8,
+  "rows": [
+   {
+    "name": "mac-m1-air13",
+    "family": "macos",
+    "seen": {
+     "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+     "platform": "MacIntel",
+     "cores": 8,
+     "dpr": 2,
+     "screen": [
+      1280,
+      800
+     ],
+     "tz": "Europe/Warsaw",
+     "lang": "pl-PL",
+     "gl": [
+      "Google Inc. (Apple)",
+      "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)"
+     ],
+     "gpu": false,
+     "audio": true
+    },
+    "creepjs": {
+     "lies": 0,
+     "trash": [
+      "WebGLRenderingContext.getParameter",
+      "WebGLRenderingContext.getParameter"
+     ],
+     "headless": []
+    }
+   },
+   {
+    "name": "mac-m1-imac24",
+    "family": "macos",
+    "seen": {
+     "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+     "platform": "MacIntel",
+     "cores": 8,
+     "dpr": 2,
+     "screen": [
+      2240,
+      1260
+     ],
+     "tz": "Europe/Warsaw",
+     "lang": "pl-PL",
+     "gl": [
+      "Google Inc. (Apple)",
+      "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)"
+     ],
+     "gpu": false,
+     "audio": true
+    },
+    "creepjs": {
+     "lies": 0,
+     "trash": [
+      "WebGLRenderingContext.getParameter",
+      "WebGLRenderingContext.getParameter"
+     ],
+     "headless": []
+    }
+   },
+   {
+    "name": "win-amd-00001114",
+    "family": "windows",
+    "seen": {
+     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+     "platform": "Win32",
+     "cores": 12,
+     "dpr": 1.25,
+     "screen": [
+      1536,
+      960
+     ],
+     "tz": "Europe/Warsaw",
+     "lang": "pl-PL",
+     "gl": [
+      "Google Inc. (AMD)",
+      "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001114) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+     ],
+     "gpu": false,
+     "audio": true
+    },
+    "creepjs": {
+     "lies": 0,
+     "trash": [],
+     "headless": []
+    }
+   },
+   {
+    "name": "win-amd-000015e7",
+    "family": "windows",
+    "seen": {
+     "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+     "platform": "Win32",
+     "cores": 12,
+     "dpr": 1.25,
+     "screen": [
+      1536,
+      864
+     ],
+     "tz": "Europe/Warsaw",
+     "lang": "pl-PL",
+     "gl": [
+      "Google Inc. (AMD)",
+      "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+     ],
+     "gpu": false,
+     "audio": true
+    },
+    "creepjs": {
+     "lies": 0,
+     "trash": [],
+     "headless": []
+    }
+   },
+   {
+    "name": "linux-gt1030",
+    "family": "linux",
+    "seen": {
+     "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+     "platform": "Linux x86_64",
+     "cores": 16,
+     "dpr": 1,
+     "screen": [
+      1920,
+      1080
+     ],
+     "tz": "Europe/Warsaw",
+     "lang": "pl-PL",
+     "gl": [
+      "Google Inc. (NVIDIA)",
+      "ANGLE (NVIDIA, Vulkan 1.3.224 (NVIDIA NVIDIA GeForce GT 1030 (0x00001D01)), NVIDIA)"
+     ],
+     "gpu": false,
+     "audio": true
+    },
+    "creepjs": {
+     "lies": 0,
+     "trash": [
+      "WebGLRenderingContext.getParameter",
+      "WebGLRenderingContext.getParameter"
+     ],
+     "headless": []
+    }
+   },
+   {
+    "name": "linux-gtx1050",
+    "family": "linux",
+    "seen": {
+     "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+     "platform": "Linux x86_64",
+     "cores": 8,
+     "dpr": 1,
+     "screen": [
+      1920,
+      1080
+     ],
+     "tz": "Europe/Warsaw",
+     "lang": "pl-PL",
+     "gl": [
+      "Google Inc. (NVIDIA)",
+      "ANGLE (NVIDIA, Vulkan 1.3.242 (NVIDIA NVIDIA GeForce GTX 1050 (0x00001C8D)), NVIDIA)"
+     ],
+     "gpu": false,
+     "audio": true
+    },
+    "creepjs": {
+     "lies": 0,
+     "trash": [
+      "WebGLRenderingContext.getParameter",
+      "WebGLRenderingContext.getParameter"
+     ],
+     "headless": []
+    }
+   },
+   {
+    "name": "android-anyreal-note56-x",
+    "family": "android",
+    "error": "Error: BrowserType.launch_persistent_context: Protocol error (Emulation.setDeviceMetricsOverride): Target does not support metr"
+   },
+   {
+    "name": "android-lenovo-tab-k10-gen-2",
+    "family": "android",
+    "error": "Error: BrowserType.launch_persistent_context: Protocol error (Emulation.setDeviceMetricsOverride): Target does not support metr"
+   }
+  ]
+ }
+}

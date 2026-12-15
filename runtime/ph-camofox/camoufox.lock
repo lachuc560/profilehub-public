@@ -1,0 +1,6 @@
+# Pinned Camoufox browser build for ph-camofox images. sha256 = archive downloaded from the
+# official daijro/camoufox GitHub release on 2026-10-09 and hashed locally.
+CAMOUFOX_VERSION=152.0.4
+CAMOUFOX_RELEASE=beta.30
+CAMOUFOX_SHA256_ARM64=60447260af8bebdb0ec3f2aa72f687b879e5598367303de2e3fdbc7a5be8c124
+CAMOUFOX_SHA256_AMD64=

@@ -1,0 +1,21 @@
+# V6-01 audit of DEV databases BEFORE migration 0006 (2026-10-10T05:56:12Z)
+# per DB: migrations applied, 0005 applied_at, runtimes total / started before 0005 / resolved never_started basis=never_granted (all, and started before 0005)
+== profilehub
+migrations: 0001_m1_core.sql,0002_vault.sql,0003_lifecycle.sql
+ERROR:  column "data_resolution" does not exist
+LINE 4: ...ever_granted_verdicts=' || count(*) FILTER (WHERE data_resol...
+                                                             ^
+== profilehub_s13e
+migrations: 0001_m1_core.sql,0002_vault.sql,0003_lifecycle.sql,0004_review_v4_followup.sql,0005_review_v5.sql
+runtimes=4 | before_0005=0 | never_granted_verdicts=0 | never_granted_verdicts_on_pre_0005_rows=0 | 0005_applied_at=2026-10-10 04:29:22.108743+00
+== profilehub_s16
+migrations: 0001_m1_core.sql,0002_vault.sql,0003_lifecycle.sql,0004_review_v4_followup.sql,0005_review_v5.sql
+runtimes=18 | before_0005=0 | never_granted_verdicts=2 | never_granted_verdicts_on_pre_0005_rows=0 | 0005_applied_at=2026-10-10 04:38:03.418516+00
+== profilehub_s17
+migrations: 0001_m1_core.sql,0002_vault.sql,0003_lifecycle.sql,0004_review_v4_followup.sql
+runtimes=4 | before_0005=0 | never_granted_verdicts=0 | never_granted_verdicts_on_pre_0005_rows=0 | 0005_applied_at=not applied
+== profilehub (schema at 0003: no data_state/data_resolution/first_granted_at yet)
+runtimes=0 | unconfirmed=0
+== profilehub_s16: the two never_granted verdicts (all started after 0005 was applied to this fresh spike DB)
+a07581ed-8e61-4221-83f4-852593d78647 | 2026-10-10 04:44:42.744424+00 | 2026-10-10 04:44:42.900966+00 | t
+15cfb859-fdfe-4957-abbe-5ca618b05d9f | 2026-10-10 04:44:42.959548+00 | 2026-10-10 04:44:43.885693+00 | t

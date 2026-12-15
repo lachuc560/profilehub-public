@@ -1,0 +1,131 @@
+name: Build ProfileHub Desktop Clients
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: "Default Control Plane server URL"
+        required: false
+        default: "https://profilehub.example.com"
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build web dashboard
+        working-directory: web
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile || npm ci || npm install
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist
+
+  build-windows:
+    needs: build-web
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist
+      - name: Build Windows Client
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python scripts/build_client_windows.py --server-url "${{ inputs.server_url || 'https://profilehub.example.com' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProfileHub-Client-windows-x64
+          path: build/ProfileHub-Client-windows-x64.zip
+
+  build-macos-arm64:
+    needs: build-web
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist
+      - name: Build macOS Apple Silicon DMG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/build_client_macos.py --arch arm64 --dmg --server-url "${{ inputs.server_url || 'https://profilehub.example.com' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProfileHub-Client-macos-arm64
+          path: build/ProfileHub-Client-macos-arm64.dmg
+      - name: Upload macOS Apple Silicon DMG to VPS
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VPS_SSH_KEY:-}" ] || [ -z "${VPS_HOST:-}" ] || [ -z "${VPS_USER:-}" ]; then
+            echo "VPS secrets not set, skipping upload"
+            exit 0
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          scp -i ~/.ssh/deploy_key build/ProfileHub-Client-macos-arm64.dmg "${VPS_USER}@${VPS_HOST}:/tmp/ProfileHub-Client-macos-arm64.dmg.tmp"
+          ssh -i ~/.ssh/deploy_key "${VPS_USER}@${VPS_HOST}" "sudo install -o 1000 -g 1000 -m 644 /tmp/ProfileHub-Client-macos-arm64.dmg.tmp /opt/antidetect/data/state/downloads/ProfileHub-Client-macos-arm64.dmg && rm -f /tmp/ProfileHub-Client-macos-arm64.dmg.tmp"
+
+  build-macos-x64:
+    needs: build-web
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist
+      - name: Build macOS Intel DMG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/build_client_macos.py --arch x86_64 --dmg --server-url "${{ inputs.server_url || 'https://profilehub.example.com' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProfileHub-Client-macos-x86_64
+          path: build/ProfileHub-Client-macos-x86_64.dmg
+      - name: Upload macOS Intel DMG to VPS
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VPS_SSH_KEY:-}" ] || [ -z "${VPS_HOST:-}" ] || [ -z "${VPS_USER:-}" ]; then
+            echo "VPS secrets not set, skipping upload"
+            exit 0
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          scp -i ~/.ssh/deploy_key build/ProfileHub-Client-macos-x86_64.dmg "${VPS_USER}@${VPS_HOST}:/tmp/ProfileHub-Client-macos-x86_64.dmg.tmp"
+          ssh -i ~/.ssh/deploy_key "${VPS_USER}@${VPS_HOST}" "sudo install -o 1000 -g 1000 -m 644 /tmp/ProfileHub-Client-macos-x86_64.dmg.tmp /opt/antidetect/data/state/downloads/ProfileHub-Client-macos-x86_64.dmg && rm -f /tmp/ProfileHub-Client-macos-x86_64.dmg.tmp"

@@ -1,0 +1,2061 @@
+{
+  "label": "DEV · TEST-SITE · real coordinator (Postgres) + real runtime containers + real agent processes",
+  "generated_at": "2026-10-10T11:44:56+0700",
+  "duration_s": 413.5,
+  "parameters": {
+    "ttl_s": 12,
+    "margin_s": 4.0,
+    "renew_every_s": 3.0,
+    "heartbeat_ms": 250,
+    "agent_clock": "monotonic (macOS host, DEV only)",
+    "runner_clock": "CLOCK_BOOTTIME (Docker VM), absolute grant deadlines",
+    "clock_map": {
+      "offset_s": -194951.084,
+      "rtt_s": 0.061,
+      "rule": "lower bound of the host->VM offset: runner deadlines err early"
+    },
+    "container_flags": "--cap-drop=ALL --read-only no-new-privileges seccomp=browser-userns internal network"
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "docker_boot_id": "1e9b1cea-97fb-4949-8f84-0ac3218c7054",
+    "site_clock_offset_s": -0.002
+  },
+  "image": "ph-runtime-fpchromium:dev-amd64",
+  "image_id": "sha256:c3b69a742babd2d317ab96edff5a0c5288d2f1d81943a0f647e1cbbcd1b52360",
+  "image_source_sha256": "05f51b0aef1760a32e0f4ad264c49d69e752102d27203d04fbf164866fa6a841",
+  "network": {
+    "phslice-site": {
+      "phslice-ext": "172.26.0.2"
+    },
+    "phslice-proxy": {
+      "phslice-ext": "172.26.0.3",
+      "phslice-int": "172.25.0.2"
+    }
+  },
+  "scenarios": {
+    "normal_renew_and_stop": {
+      "renewals": 9,
+      "grants_pushed": 9,
+      "state_after_stop": "recovery_required",
+      "withheld": null,
+      "pings": 76,
+      "pings_after_stop": 0,
+      "container_absent": true,
+      "networks_at_started": [
+        "phs-isolated"
+      ],
+      "preflight": {
+        "ok": true,
+        "status": 200,
+        "ms": 533
+      },
+      "sandbox": {
+        "summary": {
+          "processes": 10,
+          "own_user_namespace": 6,
+          "extra_seccomp_filters": 0,
+          "no_new_privs": 10,
+          "zero_capabilities": 9
+        },
+        "chrome_sandbox_page": "Sandbox Status\nLayer 1 Sandbox\tNamespace\nPID namespaces\tYes\nNetwork namespaces\tYes\nSeccomp-BPF sandbox\tNo\nSeccomp-BPF sandbox supports TSYNC\tNo\nPtrace Protection with Yama LSM (Broker)\tNo\nPtrace Protection with Yama LSM (Non-broker)\tNo\n\nYou are NOT adequately sandboxed."
+      },
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607089.63231,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607090.7126908,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 51566.853
+        },
+        {
+          "t": 1791607092.7153091,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607093.819613,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 51569.938
+        },
+        {
+          "t": 1791607095.804897,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607096.8871381,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 51573.026
+        },
+        {
+          "t": 1791607098.103035,
+          "event": "started",
+          "deadline_in": 5.6
+        },
+        {
+          "t": 1791607098.809546,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607099.9582489,
+          "event": "grant_pushed",
+          "seq": 5,
+          "worker_deadline": 51576.031
+        },
+        {
+          "t": 1791607101.906518,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607102.9188108,
+          "event": "grant_pushed",
+          "seq": 6,
+          "worker_deadline": 51579.128
+        },
+        {
+          "t": 1791607104.907915,
+          "event": "renewed",
+          "seq": 7,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607105.964414,
+          "event": "grant_pushed",
+          "seq": 7,
+          "worker_deadline": 51582.133
+        },
+        {
+          "t": 1791607107.9837692,
+          "event": "renewed",
+          "seq": 8,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607108.986378,
+          "event": "grant_pushed",
+          "seq": 8,
+          "worker_deadline": 51585.207
+        },
+        {
+          "t": 1791607111.078798,
+          "event": "renewed",
+          "seq": 9,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607112.119883,
+          "event": "grant_pushed",
+          "seq": 9,
+          "worker_deadline": 51588.302
+        },
+        {
+          "t": 1791607114.181391,
+          "event": "renewed",
+          "seq": 10,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607115.1636622,
+          "event": "grant_pushed",
+          "seq": 10,
+          "worker_deadline": 51591.402
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607088.5024052,
+          "event": "create_called",
+          "name": "ph-rt-3a032c68-865a-415b-b31a-e5ca8ce9590c"
+        },
+        {
+          "t": 1791607088.63594,
+          "event": "container_created",
+          "name": "ph-rt-3a032c68-865a-415b-b31a-e5ca8ce9590c"
+        },
+        {
+          "t": 1791607088.6372778,
+          "event": "start_called",
+          "name": "ph-rt-3a032c68-865a-415b-b31a-e5ca8ce9590c",
+          "grant_deadline": 51565.807
+        },
+        {
+          "t": 1791607090.712676,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 51566.853
+        },
+        {
+          "t": 1791607093.819595,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 51569.938
+        },
+        {
+          "t": 1791607094.403292,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607095.589516,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607096.887126,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 51573.026
+        },
+        {
+          "t": 1791607096.973697,
+          "event": "runner_ready",
+          "grant_remaining_s": 6.71,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 533
+          }
+        },
+        {
+          "t": 1791607098.102991,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791607099.9581618,
+          "event": "grant_pushed",
+          "seq": 5,
+          "deadline": 51576.031
+        },
+        {
+          "t": 1791607102.918796,
+          "event": "grant_pushed",
+          "seq": 6,
+          "deadline": 51579.128
+        },
+        {
+          "t": 1791607105.964389,
+          "event": "grant_pushed",
+          "seq": 7,
+          "deadline": 51582.133
+        },
+        {
+          "t": 1791607108.986367,
+          "event": "grant_pushed",
+          "seq": 8,
+          "deadline": 51585.207
+        },
+        {
+          "t": 1791607112.119871,
+          "event": "grant_pushed",
+          "seq": 9,
+          "deadline": 51588.302
+        },
+        {
+          "t": 1791607115.163649,
+          "event": "grant_pushed",
+          "seq": 10,
+          "deadline": 51591.402
+        }
+      ]
+    },
+    "partition_requests_lost": {
+      "cut_at": 1791607135.11903,
+      "fenced_after_cut_s": 7.38,
+      "last_ping_after_fence_s": -0.27,
+      "second_acquire_during_outage": "lease_held",
+      "state_during_outage": "recovery_required",
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607121.9902442,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607122.996309,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 51599.214
+        },
+        {
+          "t": 1791607125.082036,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607126.183554,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 51602.304
+        },
+        {
+          "t": 1791607128.1824908,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607129.268379,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 51605.406
+        },
+        {
+          "t": 1791607130.099094,
+          "event": "started",
+          "deadline_in": 5.98
+        },
+        {
+          "t": 1791607131.281294,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607132.277484,
+          "event": "grant_pushed",
+          "seq": 5,
+          "worker_deadline": 51608.503
+        },
+        {
+          "t": 1791607134.382954,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607135.385654,
+          "event": "grant_pushed",
+          "seq": 6,
+          "worker_deadline": 51611.607
+        },
+        {
+          "t": 1791607137.482508,
+          "event": "renew_lost",
+          "seq": 7
+        },
+        {
+          "t": 1791607140.583296,
+          "event": "renew_lost",
+          "seq": 8
+        },
+        {
+          "t": 1791607142.496525,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "killed",
+          "late_by_s": 0.218
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607120.866833,
+          "event": "create_called",
+          "name": "ph-rt-fd742493-54c7-42d6-ad1f-f76fe7f18b7d"
+        },
+        {
+          "t": 1791607121.009012,
+          "event": "container_created",
+          "name": "ph-rt-fd742493-54c7-42d6-ad1f-f76fe7f18b7d"
+        },
+        {
+          "t": 1791607121.010432,
+          "event": "start_called",
+          "name": "ph-rt-fd742493-54c7-42d6-ad1f-f76fe7f18b7d",
+          "grant_deadline": 51598.177
+        },
+        {
+          "t": 1791607122.996266,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 51599.214
+        },
+        {
+          "t": 1791607126.183518,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 51602.304
+        },
+        {
+          "t": 1791607126.458195,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607127.5936692,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607128.868799,
+          "event": "runner_ready",
+          "grant_remaining_s": 4.1,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 447
+          }
+        },
+        {
+          "t": 1791607129.268363,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 51605.406
+        },
+        {
+          "t": 1791607130.099067,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791607132.277448,
+          "event": "grant_pushed",
+          "seq": 5,
+          "deadline": 51608.503
+        },
+        {
+          "t": 1791607135.385642,
+          "event": "grant_pushed",
+          "seq": 6,
+          "deadline": 51611.607
+        }
+      ]
+    },
+    "agent_frozen_shim": {
+      "runner_deadman_fired": true,
+      "last_ping_after_runner_deadline_s": -0.14,
+      "second_acquire_during_freeze": "lease_held",
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607155.3385558,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607156.352465,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 51632.558
+        },
+        {
+          "t": 1791607158.422553,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607159.511287,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 51635.642
+        },
+        {
+          "t": 1791607161.507801,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607162.578644,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 51638.73
+        },
+        {
+          "t": 1791607163.3345091,
+          "event": "started",
+          "deadline_in": 6.07
+        },
+        {
+          "t": 1791607164.58571,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607165.588319,
+          "event": "grant_pushed",
+          "seq": 5,
+          "worker_deadline": 51641.808
+        },
+        {
+          "t": 1791607167.676298,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607168.635995,
+          "event": "grant_pushed",
+          "seq": 6,
+          "worker_deadline": 51644.9
+        },
+        {
+          "t": 1791607187.3859022,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "not_running",
+          "late_by_s": 11.812
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607154.207395,
+          "event": "create_called",
+          "name": "ph-rt-1fc2839c-7e2c-4ad9-92a8-359efd6b60cd"
+        },
+        {
+          "t": 1791607154.355274,
+          "event": "container_created",
+          "name": "ph-rt-1fc2839c-7e2c-4ad9-92a8-359efd6b60cd"
+        },
+        {
+          "t": 1791607154.356426,
+          "event": "start_called",
+          "name": "ph-rt-1fc2839c-7e2c-4ad9-92a8-359efd6b60cd",
+          "grant_deadline": 51631.514
+        },
+        {
+          "t": 1791607156.352452,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 51632.558
+        },
+        {
+          "t": 1791607159.511266,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 51635.642
+        },
+        {
+          "t": 1791607159.590765,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607160.775112,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607162.0939689,
+          "event": "runner_ready",
+          "grant_remaining_s": 4.21,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 487
+          }
+        },
+        {
+          "t": 1791607162.578631,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 51638.73
+        },
+        {
+          "t": 1791607163.334487,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791607165.588309,
+          "event": "grant_pushed",
+          "seq": 5,
+          "deadline": 51641.808
+        },
+        {
+          "t": 1791607168.635977,
+          "event": "grant_pushed",
+          "seq": 6,
+          "deadline": 51644.9
+        }
+      ]
+    },
+    "agent_sigstop_real": {
+      "stopped_at": 1791607204.122323,
+      "runner_deadman_fired": true,
+      "last_ping_after_runner_deadline_s": -0.16,
+      "second_acquire_while_stopped": "lease_held",
+      "state_while_stopped": "recovery_required",
+      "old_agent_fenced_after_sigcont": "deadline_passed",
+      "reconcile": {
+        "killed_previous_agent_group": false,
+        "removed": [
+          "ph-rt-589a0860-7cef-426b-9136-0847ed2a57d5"
+        ],
+        "proofs": {
+          "589a0860-7cef-426b-9136-0847ed2a57d5": "recovery_required"
+        },
+        "withheld": {}
+      },
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [],
+      "backend_events": []
+    },
+    "agent_sigkill_then_reconcile": {
+      "killed_at": 1791607239.734379,
+      "runner_deadman_fired": true,
+      "last_ping_after_runner_deadline_s": 0.09,
+      "second_acquire_before_reconcile": "lease_held",
+      "reconcile": {
+        "killed_previous_agent_group": false,
+        "removed": [
+          "ph-rt-8ee1bcfc-820a-40d2-98a8-46b07b3fbc61"
+        ],
+        "proofs": {
+          "8ee1bcfc-820a-40d2-98a8-46b07b3fbc61": "recovery_required"
+        },
+        "withheld": {}
+      },
+      "state_after_reconcile": "recovery_required",
+      "state_after_admin_accept": "ready",
+      "new_runtime_pings": 16,
+      "gap_between_runtimes_s": 18.05,
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607256.386345,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607257.7427,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 51733.609
+        },
+        {
+          "t": 1791607259.482393,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607260.4720051,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 51736.702
+        },
+        {
+          "t": 1791607262.549835,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607263.7167418,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 51739.77
+        },
+        {
+          "t": 1791607265.011544,
+          "event": "started",
+          "deadline_in": 5.43
+        },
+        {
+          "t": 1791607265.642136,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607266.598457,
+          "event": "grant_pushed",
+          "seq": 5,
+          "worker_deadline": 51742.863
+        },
+        {
+          "t": 1791607268.72828,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607269.862117,
+          "event": "grant_pushed",
+          "seq": 6,
+          "worker_deadline": 51745.948
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607255.262065,
+          "event": "create_called",
+          "name": "ph-rt-a39c3b3e-00fe-48d4-a06c-6e6e30ed82b2"
+        },
+        {
+          "t": 1791607255.4066298,
+          "event": "container_created",
+          "name": "ph-rt-a39c3b3e-00fe-48d4-a06c-6e6e30ed82b2"
+        },
+        {
+          "t": 1791607255.409339,
+          "event": "start_called",
+          "name": "ph-rt-a39c3b3e-00fe-48d4-a06c-6e6e30ed82b2",
+          "grant_deadline": 51732.57
+        },
+        {
+          "t": 1791607257.742679,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 51733.609
+        },
+        {
+          "t": 1791607260.471993,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 51736.702
+        },
+        {
+          "t": 1791607261.119335,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607262.322811,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607263.7167292,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 51739.77
+        },
+        {
+          "t": 1791607263.742521,
+          "event": "runner_ready",
+          "grant_remaining_s": 6.69,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 550
+          }
+        },
+        {
+          "t": 1791607265.011521,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791607266.598445,
+          "event": "grant_pushed",
+          "seq": 5,
+          "deadline": 51742.863
+        },
+        {
+          "t": 1791607269.8621042,
+          "event": "grant_pushed",
+          "seq": 6,
+          "deadline": 51745.948
+        }
+      ]
+    },
+    "ack_lost": {
+      "fault_at": 1791607286.117171,
+      "fenced_after_fault_s": 7.37,
+      "last_ping_after_fence_s": -0.29,
+      "coordinator_lease_meanwhile": {
+        "state": "active",
+        "renew_sequence": 8
+      },
+      "late_acks_ignored": 0,
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607273.0986161,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607274.252616,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 51750.315
+        },
+        {
+          "t": 1791607276.201471,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607277.260452,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 51753.414
+        },
+        {
+          "t": 1791607279.199769,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607280.2035651,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 51756.42
+        },
+        {
+          "t": 1791607281.092674,
+          "event": "started",
+          "deadline_in": 6.0
+        },
+        {
+          "t": 1791607282.2840111,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607283.351284,
+          "event": "grant_pushed",
+          "seq": 5,
+          "worker_deadline": 51759.499
+        },
+        {
+          "t": 1791607285.394471,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607286.3786838,
+          "event": "grant_pushed",
+          "seq": 6,
+          "worker_deadline": 51762.607
+        },
+        {
+          "t": 1791607288.4005032,
+          "event": "renew_lost",
+          "seq": 7
+        },
+        {
+          "t": 1791607291.500426,
+          "event": "renew_lost",
+          "seq": 8
+        },
+        {
+          "t": 1791607293.482825,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "killed",
+          "late_by_s": 0.199
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607271.9140701,
+          "event": "create_called",
+          "name": "ph-rt-34eb325e-056a-41f2-ae8e-67e3903ed408"
+        },
+        {
+          "t": 1791607272.035976,
+          "event": "container_created",
+          "name": "ph-rt-34eb325e-056a-41f2-ae8e-67e3903ed408"
+        },
+        {
+          "t": 1791607272.0372322,
+          "event": "start_called",
+          "name": "ph-rt-34eb325e-056a-41f2-ae8e-67e3903ed408",
+          "grant_deadline": 51749.221
+        },
+        {
+          "t": 1791607274.2526011,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 51750.315
+        },
+        {
+          "t": 1791607277.2604392,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 51753.414
+        },
+        {
+          "t": 1791607277.4870842,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607278.603693,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607279.8472161,
+          "event": "runner_ready",
+          "grant_remaining_s": 4.23,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 445
+          }
+        },
+        {
+          "t": 1791607280.203548,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 51756.42
+        },
+        {
+          "t": 1791607281.092646,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791607283.351265,
+          "event": "grant_pushed",
+          "seq": 5,
+          "deadline": 51759.499
+        },
+        {
+          "t": 1791607286.378675,
+          "event": "grant_pushed",
+          "seq": 6,
+          "deadline": 51762.607
+        }
+      ]
+    },
+    "ack_delayed_past_deadline": {
+      "fault_at": 1791607317.3967092,
+      "fenced_after_fault_s": 7.49,
+      "last_ping_after_fence_s": -0.39,
+      "coordinator_lease_meanwhile": {
+        "state": "expired",
+        "renew_sequence": 7
+      },
+      "late_acks_ignored": 0,
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607304.409739,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607305.4688299,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 51781.627
+        },
+        {
+          "t": 1791607307.495527,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607308.5718699,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 51784.711
+        },
+        {
+          "t": 1791607310.5610318,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607311.573308,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 51787.777
+        },
+        {
+          "t": 1791607312.378965,
+          "event": "started",
+          "deadline_in": 6.07
+        },
+        {
+          "t": 1791607313.650663,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607314.698986,
+          "event": "grant_pushed",
+          "seq": 5,
+          "worker_deadline": 51790.869
+        },
+        {
+          "t": 1791607316.7573912,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607317.7143521,
+          "event": "grant_pushed",
+          "seq": 6,
+          "worker_deadline": 51793.975
+        },
+        {
+          "t": 1791607324.8903801,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "killed",
+          "late_by_s": 0.241
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607303.238941,
+          "event": "create_called",
+          "name": "ph-rt-cbc5fc24-ea47-4d6e-a4b4-d9cbdba33132"
+        },
+        {
+          "t": 1791607303.3708649,
+          "event": "container_created",
+          "name": "ph-rt-cbc5fc24-ea47-4d6e-a4b4-d9cbdba33132"
+        },
+        {
+          "t": 1791607303.3719969,
+          "event": "start_called",
+          "name": "ph-rt-cbc5fc24-ea47-4d6e-a4b4-d9cbdba33132",
+          "grant_deadline": 51780.549
+        },
+        {
+          "t": 1791607305.468815,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 51781.627
+        },
+        {
+          "t": 1791607308.571855,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 51784.711
+        },
+        {
+          "t": 1791607308.828137,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607309.9637818,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607311.218692,
+          "event": "runner_ready",
+          "grant_remaining_s": 4.16,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 456
+          }
+        },
+        {
+          "t": 1791607311.573295,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 51787.777
+        },
+        {
+          "t": 1791607312.378945,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791607314.698972,
+          "event": "grant_pushed",
+          "seq": 5,
+          "deadline": 51790.869
+        },
+        {
+          "t": 1791607317.714339,
+          "event": "grant_pushed",
+          "seq": 6,
+          "deadline": 51793.975
+        }
+      ]
+    },
+    "container_paused_past_ttl": {
+      "paused_s": 16.0,
+      "runner_deadman_fired": false,
+      "agent_fenced_while_paused": "runner_grant_lapsed",
+      "pings_after_unpause": 0,
+      "last_ping_after_unpause_s": null,
+      "runner_deadline_before_pause_s": 4.17,
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607335.649377,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607336.632847,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 51812.864
+        },
+        {
+          "t": 1791607338.7450671,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607339.8096561,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 51815.953
+        },
+        {
+          "t": 1791607341.825519,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607342.919334,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 51819.035
+        },
+        {
+          "t": 1791607343.630223,
+          "event": "started",
+          "deadline_in": 6.09
+        },
+        {
+          "t": 1791607344.911992,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607345.898765,
+          "event": "grant_pushed",
+          "seq": 5,
+          "worker_deadline": 51822.121
+        },
+        {
+          "t": 1791607348.003274,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607351.1005461,
+          "event": "renewed",
+          "seq": 7,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607352.8999329,
+          "event": "grant_push_failed",
+          "seq": 6,
+          "worker_deadline": 51825.213
+        },
+        {
+          "t": 1791607353.0817611,
+          "event": "fenced",
+          "reason": "runner_grant_lapsed",
+          "kill": "killed",
+          "late_by_s": 0.28
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607334.4893372,
+          "event": "create_called",
+          "name": "ph-rt-e4bc9da9-d69a-4235-b27d-9fa74020d2d0"
+        },
+        {
+          "t": 1791607334.624555,
+          "event": "container_created",
+          "name": "ph-rt-e4bc9da9-d69a-4235-b27d-9fa74020d2d0"
+        },
+        {
+          "t": 1791607334.6268768,
+          "event": "start_called",
+          "name": "ph-rt-e4bc9da9-d69a-4235-b27d-9fa74020d2d0",
+          "grant_deadline": 51811.791
+        },
+        {
+          "t": 1791607336.632834,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 51812.864
+        },
+        {
+          "t": 1791607339.8096378,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 51815.953
+        },
+        {
+          "t": 1791607339.949056,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607341.1348748,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607342.400759,
+          "event": "runner_ready",
+          "grant_remaining_s": 4.22,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 444
+          }
+        },
+        {
+          "t": 1791607342.91932,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 51819.035
+        },
+        {
+          "t": 1791607343.6301959,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791607345.898753,
+          "event": "grant_pushed",
+          "seq": 5,
+          "deadline": 51822.121
+        },
+        {
+          "t": 1791607352.8999228,
+          "event": "grant_refused",
+          "seq": 6,
+          "deadline": 51825.213
+        }
+      ]
+    },
+    "host_suspend_shim_and_pause": {
+      "second_acquire_while_suspended": "lease_held",
+      "state_while_suspended": "recovery_required",
+      "pings_after_resume": 1,
+      "last_ping_after_resume_s": -0.01,
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607372.99936,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607374.1513972,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 51850.215
+        },
+        {
+          "t": 1791607376.072151,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607377.131118,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 51853.288
+        },
+        {
+          "t": 1791607379.1420312,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607380.195323,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 51856.355
+        },
+        {
+          "t": 1791607381.375938,
+          "event": "started",
+          "deadline_in": 5.66
+        },
+        {
+          "t": 1791607382.2499142,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607383.400613,
+          "event": "grant_pushed",
+          "seq": 5,
+          "worker_deadline": 51859.461
+        },
+        {
+          "t": 1791607385.317554,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607401.555385,
+          "event": "grant_push_failed",
+          "seq": 6,
+          "worker_deadline": 51862.531
+        },
+        {
+          "t": 1791607401.6901429,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "not_running",
+          "late_by_s": 8.479
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607371.840815,
+          "event": "create_called",
+          "name": "ph-rt-14f95fd7-d079-485b-b6c5-cd5b96c18cec"
+        },
+        {
+          "t": 1791607372.023183,
+          "event": "container_created",
+          "name": "ph-rt-14f95fd7-d079-485b-b6c5-cd5b96c18cec"
+        },
+        {
+          "t": 1791607372.024671,
+          "event": "start_called",
+          "name": "ph-rt-14f95fd7-d079-485b-b6c5-cd5b96c18cec",
+          "grant_deadline": 51849.142
+        },
+        {
+          "t": 1791607374.151378,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 51850.215
+        },
+        {
+          "t": 1791607377.131105,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 51853.288
+        },
+        {
+          "t": 1791607377.702657,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607378.83747,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607380.124408,
+          "event": "runner_ready",
+          "grant_remaining_s": 6.89,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 474
+          }
+        },
+        {
+          "t": 1791607380.1953018,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 51856.355
+        },
+        {
+          "t": 1791607381.375913,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791607383.4006028,
+          "event": "grant_pushed",
+          "seq": 5,
+          "deadline": 51859.461
+        },
+        {
+          "t": 1791607401.555376,
+          "event": "grant_refused",
+          "seq": 6,
+          "deadline": 51862.531
+        }
+      ]
+    },
+    "slow_start_longer_than_ttl": {
+      "start_delay_s": 14,
+      "renewals_during_start": 7,
+      "fenced": null,
+      "pings": 24,
+      "state_after_stop": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607408.725664,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607411.783947,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607414.850801,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607417.9174669,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607420.9909918,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607424.0246341,
+          "event": "renewed",
+          "seq": 7,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607425.124418,
+          "event": "grant_pushed",
+          "seq": 7,
+          "worker_deadline": 51901.238
+        },
+        {
+          "t": 1791607427.024341,
+          "event": "renewed",
+          "seq": 8,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607428.112583,
+          "event": "grant_pushed",
+          "seq": 8,
+          "worker_deadline": 51904.241
+        },
+        {
+          "t": 1791607430.1097238,
+          "event": "renewed",
+          "seq": 9,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607430.731101,
+          "event": "started",
+          "deadline_in": 7.27
+        },
+        {
+          "t": 1791607431.181783,
+          "event": "grant_pushed",
+          "seq": 9,
+          "worker_deadline": 51907.325
+        },
+        {
+          "t": 1791607433.178229,
+          "event": "renewed",
+          "seq": 10,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607434.141173,
+          "event": "grant_pushed",
+          "seq": 10,
+          "worker_deadline": 51910.396
+        },
+        {
+          "t": 1791607436.176992,
+          "event": "renewed",
+          "seq": 11,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607437.1706932,
+          "event": "grant_pushed",
+          "seq": 11,
+          "worker_deadline": 51913.4
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607407.584022,
+          "event": "create_called",
+          "name": "ph-rt-14dc8a1d-3f26-4d43-8858-d4f4aa669f15"
+        },
+        {
+          "t": 1791607421.584526,
+          "event": "slow_start_delay",
+          "s": 14
+        },
+        {
+          "t": 1791607421.7244642,
+          "event": "container_created",
+          "name": "ph-rt-14dc8a1d-3f26-4d43-8858-d4f4aa669f15"
+        },
+        {
+          "t": 1791607421.726589,
+          "event": "start_called",
+          "name": "ph-rt-14dc8a1d-3f26-4d43-8858-d4f4aa669f15",
+          "grant_deadline": 51898.207
+        },
+        {
+          "t": 1791607425.124406,
+          "event": "grant_pushed",
+          "seq": 7,
+          "deadline": 51901.238
+        },
+        {
+          "t": 1791607427.0980558,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607428.11256,
+          "event": "grant_pushed",
+          "seq": 8,
+          "deadline": 51904.241
+        },
+        {
+          "t": 1791607428.271887,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607429.508815,
+          "event": "runner_ready",
+          "grant_remaining_s": 5.4,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 454
+          }
+        },
+        {
+          "t": 1791607430.731074,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791607431.1817758,
+          "event": "grant_pushed",
+          "seq": 9,
+          "deadline": 51907.325
+        },
+        {
+          "t": 1791607434.141154,
+          "event": "grant_pushed",
+          "seq": 10,
+          "deadline": 51910.396
+        },
+        {
+          "t": 1791607437.17068,
+          "event": "grant_pushed",
+          "seq": 11,
+          "deadline": 51913.4
+        }
+      ]
+    },
+    "slow_start_with_partition": {
+      "fenced": "deadline_passed",
+      "container_started": false,
+      "pings": 0,
+      "evidence": {
+        "never_created": false,
+        "never_started": true
+      },
+      "state_after_proof": "ready",
+      "pass": true,
+      "final_state": "ready",
+      "agent_events": [
+        {
+          "t": 1791607440.6533718,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607443.701925,
+          "event": "renew_lost",
+          "seq": 3
+        },
+        {
+          "t": 1791607446.766419,
+          "event": "renew_lost",
+          "seq": 4
+        },
+        {
+          "t": 1791607448.593055,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "absent",
+          "late_by_s": 0.042
+        },
+        {
+          "t": 1791607453.703904,
+          "event": "removed_before_start",
+          "reason": "deadline_passed",
+          "outcome": "removed"
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607439.51249,
+          "event": "create_called",
+          "name": "ph-rt-0071aec5-2efb-4934-a54c-c0251355fa48"
+        },
+        {
+          "t": 1791607453.5161002,
+          "event": "slow_start_delay",
+          "s": 14
+        },
+        {
+          "t": 1791607453.651254,
+          "event": "container_created",
+          "name": "ph-rt-0071aec5-2efb-4934-a54c-c0251355fa48"
+        }
+      ]
+    },
+    "stop_during_create": {
+      "stop_waited_for_create_s": 5.31,
+      "proof_after_create_settled": true,
+      "container_started": false,
+      "pings": 0,
+      "container_absent": true,
+      "evidence": {
+        "never_created": false,
+        "never_started": true,
+        "remove_outcome": "removed"
+      },
+      "state_after_proof": "ready",
+      "pass": true,
+      "final_state": "ready",
+      "agent_events": [
+        {
+          "t": 1791607463.841855,
+          "event": "not_started",
+          "reason": "revoked"
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607457.7052329,
+          "event": "create_called",
+          "name": "ph-rt-8d56f706-c19d-413e-9574-cda6de7efc1b"
+        },
+        {
+          "t": 1791607463.707873,
+          "event": "slow_start_delay",
+          "s": 6.0
+        },
+        {
+          "t": 1791607463.840797,
+          "event": "container_created",
+          "name": "ph-rt-8d56f706-c19d-413e-9574-cda6de7efc1b"
+        }
+      ]
+    },
+    "stop_during_browser_start": {
+      "ready_before_stop": false,
+      "pings": 0,
+      "pings_after_proof": 0,
+      "container_absent": true,
+      "start_cli_exited": true,
+      "evidence": {
+        "never_created": false,
+        "never_started": false,
+        "remove_outcome": "removed"
+      },
+      "agent_events": [
+        {
+          "t": 1791607466.11169,
+          "event": "start_interrupted",
+          "reason": "revoked"
+        }
+      ],
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "backend_events": [
+        {
+          "t": 1791607464.943798,
+          "event": "create_called",
+          "name": "ph-rt-fa8d6562-85be-4ad1-afd1-046eca0028a3"
+        },
+        {
+          "t": 1791607465.101533,
+          "event": "container_created",
+          "name": "ph-rt-fa8d6562-85be-4ad1-afd1-046eca0028a3"
+        },
+        {
+          "t": 1791607465.1029959,
+          "event": "start_called",
+          "name": "ph-rt-fa8d6562-85be-4ad1-afd1-046eca0028a3",
+          "grant_deadline": 51942.249
+        },
+        {
+          "t": 1791607466.111671,
+          "event": "start_exited",
+          "code": 137
+        }
+      ]
+    },
+    "duplicate_start": {
+      "same_handle": true,
+      "containers": 1,
+      "state_after_stop": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607471.325898,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607472.39779,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 51948.547
+        },
+        {
+          "t": 1791607474.3778272,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607475.484164,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 51951.603
+        },
+        {
+          "t": 1791607477.4616,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607478.5527449,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 51954.676
+        },
+        {
+          "t": 1791607479.7533162,
+          "event": "started",
+          "deadline_in": 5.6
+        },
+        {
+          "t": 1791607479.772743,
+          "event": "duplicate_start_ignored"
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607470.165493,
+          "event": "create_called",
+          "name": "ph-rt-72b9bc66-3556-4c59-9322-e962da14ee16"
+        },
+        {
+          "t": 1791607470.289987,
+          "event": "container_created",
+          "name": "ph-rt-72b9bc66-3556-4c59-9322-e962da14ee16"
+        },
+        {
+          "t": 1791607470.2908921,
+          "event": "start_called",
+          "name": "ph-rt-72b9bc66-3556-4c59-9322-e962da14ee16",
+          "grant_deadline": 51947.477
+        },
+        {
+          "t": 1791607472.3977752,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 51948.547
+        },
+        {
+          "t": 1791607475.4841511,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 51951.603
+        },
+        {
+          "t": 1791607476.0402298,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607477.2181718,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607478.552733,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 51954.676
+        },
+        {
+          "t": 1791607478.568344,
+          "event": "runner_ready",
+          "grant_remaining_s": 6.77,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 493
+          }
+        },
+        {
+          "t": 1791607479.753292,
+          "event": "heartbeat_opened"
+        }
+      ]
+    },
+    "start_after_stop_proof": {
+      "state_after_proof": "ready",
+      "start_refused": [
+        "revoked"
+      ],
+      "containers_created": 0,
+      "fresh_acquire_after_proof": "GRANTED",
+      "pass": true,
+      "final_state": "starting",
+      "agent_events": [
+        {
+          "t": 1791607482.9269068,
+          "event": "start_refused",
+          "reason": "revoked"
+        }
+      ],
+      "backend_events": []
+    },
+    "docker_unavailable_no_proof": {
+      "first_stop_withheld": "docker_unknown",
+      "runtime_unconfirmed_meanwhile": true,
+      "second_acquire_meanwhile": "lease_held",
+      "second_stop_state": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791607485.1034508,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607486.107778,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 51962.324
+        },
+        {
+          "t": 1791607488.187724,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791607489.222649,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 51965.407
+        },
+        {
+          "t": 1791607491.237021,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607492.340987,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 51968.448
+        },
+        {
+          "t": 1791607493.0932438,
+          "event": "started",
+          "deadline_in": 6.03
+        },
+        {
+          "t": 1791607494.28055,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791607495.273258,
+          "event": "grant_pushed",
+          "seq": 5,
+          "worker_deadline": 51971.49
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791607483.9452128,
+          "event": "create_called",
+          "name": "ph-rt-80557747-3b4d-4196-b79b-dbcb7013e713"
+        },
+        {
+          "t": 1791607484.071511,
+          "event": "container_created",
+          "name": "ph-rt-80557747-3b4d-4196-b79b-dbcb7013e713"
+        },
+        {
+          "t": 1791607484.07275,
+          "event": "start_called",
+          "name": "ph-rt-80557747-3b4d-4196-b79b-dbcb7013e713",
+          "grant_deadline": 51961.247
+        },
+        {
+          "t": 1791607486.107766,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 51962.324
+        },
+        {
+          "t": 1791607489.222636,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 51965.407
+        },
+        {
+          "t": 1791607489.364275,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791607490.483968,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791607491.864886,
+          "event": "runner_ready",
+          "grant_remaining_s": 4.21,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "status": 200,
+            "ms": 452
+          }
+        },
+        {
+          "t": 1791607492.340968,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 51968.448
+        },
+        {
+          "t": 1791607493.093187,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791607495.273248,
+          "event": "grant_pushed",
+          "seq": 5,
+          "deadline": 51971.49
+        }
+      ]
+    }
+  },
+  "tick_errors": [],
+  "all_pass": true
+}

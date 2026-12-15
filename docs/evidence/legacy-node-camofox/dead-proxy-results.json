@@ -1,0 +1,22 @@
+{
+  "externalTab": {
+    "status": 500,
+    "body": {
+      "error": "page.goto: NS_ERROR_PROXY_CONNECTION_REFUSED\nCall log:\n  - navigating to \"https://example.com/\", waiting until \"commit\"\n",
+      "retryable": false
+    }
+  },
+  "localTab": {
+    "status": 200
+  },
+  "localProbeTz": "Asia/Ho_Chi_Minh",
+  "localProbeUA": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+  "logLines": [
+    "{\"ts\":\"2026-10-09T12:20:26.002Z\",\"level\":\"info\",\"msg\":\"proxy pool created\",\"mode\":\"round_robin\",\"host\":\"127.0.0.1\",\"ports\":[9],\"poolSize\":1,\"country\":null,\"state\":null,\"city\":null}",
+    "{\"ts\":\"2026-10-09T12:20:26.022Z\",\"level\":\"info\",\"msg\":\"launching camoufox\",\"hostOS\":\"macos\",\"attempt\":1,\"maxAttempts\":1,\"geoip\":true,\"proxyMode\":\"round_robin\",\"proxyServer\":\"http://127.0.0.1:9\",\"proxySession\":null,\"proxyPoolSize\":1,\"virtualDisplay\":false,\"interactiveMode\":\"off\"}",
+    "{\"ts\":\"2026-10-09T12:20:26.082Z\",\"level\":\"warn\",\"msg\":\"camoufox geoip setup failed; retrying launch options without geoip\",\"attempt\":1,\"proxyServer\":\"http://127.0.0.1:9\",\"proxySession\":null,\"error\":\"Failed to get a public proxy IP address from any API endpoint.\"}",
+    "{\"ts\":\"2026-10-09T12:20:27.017Z\",\"level\":\"info\",\"msg\":\"camoufox launched\",\"attempt\":1,\"maxAttempts\":1,\"virtualDisplay\":false,\"interactiveMode\":\"off\",\"proxyMode\":\"round_robin\",\"proxyServer\":\"http://127.0.0.1:9\",\"proxySession\":null}",
+    "{\"ts\":\"2026-10-09T12:20:27.018Z\",\"level\":\"info\",\"msg\":\"session proxy assigned\",\"userId\":\"P\",\"proxy\":\"http://127.0.0.1:9\"}",
+    "{\"ts\":\"2026-10-09T12:20:27.365Z\",\"level\":\"info\",\"msg\":\"session created\",\"userId\":\"P\",\"proxyMode\":\"round_robin\",\"proxyServer\":\"http://127.0.0.1:9\",\"proxySession\":null}"
+  ]
+}

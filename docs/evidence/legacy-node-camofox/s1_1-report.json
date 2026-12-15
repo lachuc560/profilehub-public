@@ -1,0 +1,2023 @@
+{
+  "manifest": {
+    "generatedAt": "2026-10-09T15:01:10.121Z",
+    "label": "TEST-SITE / DEV arm64 (S1a) — not production x86_64 qualification",
+    "image": "ph-camofox:dev",
+    "imageId": "sha256:6d547099d762b75a6fa6ef20a0cd6f218d4abb7f3d3ead8747d5cb44bba866a9",
+    "imageArch": "arm64",
+    "dockerServer": "29.4.1",
+    "upstreamBase": "39c82094013480b373df6600d44c7f036f58356e",
+    "patchFile": "evidence/patch-vs-upstream.diff",
+    "patchSha256": "7025b1701d2ec672d353f6a0bff1eddc46ab3771472175ea5806ff9d03a6acab",
+    "camoufoxLock": [
+      "CAMOUFOX_VERSION=152.0.4",
+      "CAMOUFOX_RELEASE=beta.30",
+      "CAMOUFOX_SHA256_ARM64=60447260af8bebdb0ec3f2aa72f687b879e5598367303de2e3fdbc7a5be8c124",
+      "CAMOUFOX_SHA256_AMD64="
+    ],
+    "container": [
+      "Linux 94c9fd6090ab 6.12.76-linuxkit #1 SMP Fri Apr 17 14:56:37 UTC 2026 aarch64 GNU/Linux",
+      "v22.23.3",
+      "{\"version\":\"152.0.4\",\"release\":\"beta.30\"}",
+      "0.11.5",
+      "1.62.1",
+      "libgl1-mesa-dri:arm64 25.0.7-2+deb13u1",
+      "xvfb 2:21.1.16-1.3+deb13u4"
+    ],
+    "hostTimezone": {
+      "date": "2026-10-09T22:01:10 +07 +0700",
+      "intl": "Asia/Saigon"
+    },
+    "geolocationExpectation": {
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "accuracy": 50,
+      "toleranceDeg": 0.0001
+    },
+    "origins": {
+      "network": "http://phs11-probe:18080/probe",
+      "loopback": "http://127.0.0.1:18080/probe"
+    },
+    "command": "node spikes/s1_1_identity/run.mjs (PH_OS=linux,windows,macos, PH_RUNS=3, PH_IMAGE=ph-camofox:dev)",
+    "nonSecretEnv": {
+      "CAMOFOX_MANAGED": "1",
+      "CAMOFOX_IDENTITY_FILE": "/etc/ph/identity.json",
+      "CAMOFOX_BIND_HOST": "0.0.0.0",
+      "keys": "CAMOFOX_ACCESS_KEY/CAMOFOX_API_KEY random per run, redacted from logs"
+    }
+  },
+  "identity": {
+    "linux": {
+      "identityFile": "identities/linux.json",
+      "identitySha256": "a76c7ea3e209c3916ff5f053c71cf2a21fe35b815a26cfaaa5bdb1e8e5bf3c14",
+      "table": [
+        {
+          "field": "appVersion",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "5.0 (X11)",
+            "5.0 (X11)",
+            "5.0 (X11)"
+          ]
+        },
+        {
+          "field": "audioSampleRate",
+          "stable": true,
+          "committed": true,
+          "values": [
+            44100,
+            44100,
+            44100
+          ]
+        },
+        {
+          "field": "audioSum",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "75.7960565009",
+            "75.7960565009",
+            "75.7960565009"
+          ]
+        },
+        {
+          "field": "canvasHash",
+          "stable": false,
+          "committed": false,
+          "values": [
+            "90efc740",
+            "78f15871",
+            "e91cd5cb"
+          ]
+        },
+        {
+          "field": "devicePixelRatio",
+          "stable": true,
+          "committed": true,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "field": "doNotTrack",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "unspecified",
+            "unspecified",
+            "unspecified"
+          ]
+        },
+        {
+          "field": "fonts.count",
+          "stable": true,
+          "committed": true,
+          "values": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "field": "fonts.hash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "bc7eac0f",
+            "bc7eac0f",
+            "bc7eac0f"
+          ]
+        },
+        {
+          "field": "fonts.present",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Courier New,Times New Roman",
+            "Courier New,Times New Roman",
+            "Courier New,Times New Roman"
+          ]
+        },
+        {
+          "field": "geolocation.code",
+          "stable": true,
+          "committed": false,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "field": "geolocation.message",
+          "stable": true,
+          "committed": false,
+          "values": [
+            "User denied geolocation prompt",
+            "User denied geolocation prompt",
+            "User denied geolocation prompt"
+          ]
+        },
+        {
+          "field": "geolocation.outcome",
+          "stable": true,
+          "committed": false,
+          "values": [
+            "error",
+            "error",
+            "error"
+          ]
+        },
+        {
+          "field": "geolocationPermission",
+          "stable": true,
+          "committed": false,
+          "values": [
+            "granted",
+            "granted",
+            "granted"
+          ]
+        },
+        {
+          "field": "hardwareConcurrency",
+          "stable": true,
+          "committed": true,
+          "values": [
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "field": "historyLength",
+          "stable": true,
+          "committed": true,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "field": "httpHeaders.acceptEncoding",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "gzip, deflate",
+            "gzip, deflate",
+            "gzip, deflate"
+          ]
+        },
+        {
+          "field": "httpHeaders.acceptLanguage",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9"
+          ]
+        },
+        {
+          "field": "httpHeaders.ua",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0"
+          ]
+        },
+        {
+          "field": "inner",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "1440x811",
+            "1440x811",
+            "1440x811"
+          ]
+        },
+        {
+          "field": "intlLocale",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en",
+            "en",
+            "en"
+          ]
+        },
+        {
+          "field": "language",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US",
+            "en-US",
+            "en-US"
+          ]
+        },
+        {
+          "field": "languages",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US,en",
+            "en-US,en",
+            "en-US,en"
+          ]
+        },
+        {
+          "field": "maxTouchPoints",
+          "stable": true,
+          "committed": true,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "field": "navigationAcceptLanguage",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9"
+          ]
+        },
+        {
+          "field": "navigationUA",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0"
+          ]
+        },
+        {
+          "field": "oscpu",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Linux x86_64",
+            "Linux x86_64",
+            "Linux x86_64"
+          ]
+        },
+        {
+          "field": "outer",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "1440x867",
+            "1440x867",
+            "1440x867"
+          ]
+        },
+        {
+          "field": "pdfViewerEnabled",
+          "stable": true,
+          "committed": true,
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "field": "platform",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Linux x86_64",
+            "Linux x86_64",
+            "Linux x86_64"
+          ]
+        },
+        {
+          "field": "rtcPeerConnection",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "undefined",
+            "undefined",
+            "undefined"
+          ]
+        },
+        {
+          "field": "screen",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "1440x900x1440x900x24x24",
+            "1440x900x1440x900x24x24",
+            "1440x900x1440x900x24x24"
+          ]
+        },
+        {
+          "field": "timezone",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "America/New_York",
+            "America/New_York",
+            "America/New_York"
+          ]
+        },
+        {
+          "field": "tzOffsetJan",
+          "stable": true,
+          "committed": true,
+          "values": [
+            300,
+            300,
+            300
+          ]
+        },
+        {
+          "field": "tzOffsetJul",
+          "stable": true,
+          "committed": true,
+          "values": [
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "field": "ua",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0"
+          ]
+        },
+        {
+          "field": "webdriver",
+          "stable": true,
+          "committed": true,
+          "values": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "field": "webgl1.available",
+          "stable": true,
+          "committed": true,
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "field": "webgl1.extensionCount",
+          "stable": true,
+          "committed": true,
+          "values": [
+            28,
+            28,
+            28
+          ]
+        },
+        {
+          "field": "webgl1.extensionsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "cc90472c",
+            "cc90472c",
+            "cc90472c"
+          ]
+        },
+        {
+          "field": "webgl1.paramsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "cbb87b35",
+            "cbb87b35",
+            "cbb87b35"
+          ]
+        },
+        {
+          "field": "webgl1.precisionHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "6e600c03",
+            "6e600c03",
+            "6e600c03"
+          ]
+        },
+        {
+          "field": "webgl1.renderer",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "NVIDIA GeForce GTX 980, or similar",
+            "NVIDIA GeForce GTX 980, or similar",
+            "NVIDIA GeForce GTX 980, or similar"
+          ]
+        },
+        {
+          "field": "webgl1.vendor",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "NVIDIA Corporation",
+            "NVIDIA Corporation",
+            "NVIDIA Corporation"
+          ]
+        },
+        {
+          "field": "webgl2.available",
+          "stable": true,
+          "committed": true,
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "field": "webgl2.extensionCount",
+          "stable": true,
+          "committed": true,
+          "values": [
+            15,
+            15,
+            15
+          ]
+        },
+        {
+          "field": "webgl2.extensionsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "302ad266",
+            "302ad266",
+            "302ad266"
+          ]
+        },
+        {
+          "field": "webgl2.paramsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "909e5692",
+            "909e5692",
+            "909e5692"
+          ]
+        },
+        {
+          "field": "webgl2.precisionHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "6e600c03",
+            "6e600c03",
+            "6e600c03"
+          ]
+        },
+        {
+          "field": "webgl2.renderer",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "NVIDIA GeForce GTX 980, or similar",
+            "NVIDIA GeForce GTX 980, or similar",
+            "NVIDIA GeForce GTX 980, or similar"
+          ]
+        },
+        {
+          "field": "webgl2.vendor",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "NVIDIA Corporation",
+            "NVIDIA Corporation",
+            "NVIDIA Corporation"
+          ]
+        }
+      ],
+      "committedUnstable": [],
+      "notCommittedUnstable": [
+        "canvasHash"
+      ],
+      "expectedMismatches": [],
+      "geolocation": [
+        {
+          "run": 1,
+          "network": {
+            "origin": "http://phs11-probe:18080",
+            "isSecureContext": false,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "error",
+            "code": 1,
+            "message": "User denied geolocation prompt",
+            "pass": false
+          },
+          "loopback": {
+            "origin": "http://127.0.0.1:18080",
+            "isSecureContext": true,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "position",
+            "expected": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "actual": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "deltaDeg": {
+              "latitude": 0,
+              "longitude": 0
+            },
+            "pass": true
+          }
+        },
+        {
+          "run": 2,
+          "network": {
+            "origin": "http://phs11-probe:18080",
+            "isSecureContext": false,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "error",
+            "code": 1,
+            "message": "User denied geolocation prompt",
+            "pass": false
+          },
+          "loopback": {
+            "origin": "http://127.0.0.1:18080",
+            "isSecureContext": true,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "position",
+            "expected": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "actual": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "deltaDeg": {
+              "latitude": 0,
+              "longitude": 0
+            },
+            "pass": true
+          }
+        },
+        {
+          "run": 3,
+          "network": {
+            "origin": "http://phs11-probe:18080",
+            "isSecureContext": false,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "error",
+            "code": 1,
+            "message": "User denied geolocation prompt",
+            "pass": false
+          },
+          "loopback": {
+            "origin": "http://127.0.0.1:18080",
+            "isSecureContext": true,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "position",
+            "expected": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "actual": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "deltaDeg": {
+              "latitude": 0,
+              "longitude": 0
+            },
+            "pass": true
+          }
+        }
+      ],
+      "runtimeTimezone": [
+        [
+          "2026-10-09T15:01:13 UTC +0000",
+          "TZ=unset",
+          "/usr/share/zoneinfo/Etc/UTC",
+          "UTC"
+        ],
+        [
+          "2026-10-09T15:01:20 UTC +0000",
+          "TZ=unset",
+          "/usr/share/zoneinfo/Etc/UTC",
+          "UTC"
+        ],
+        [
+          "2026-10-09T15:01:26 UTC +0000",
+          "TZ=unset",
+          "/usr/share/zoneinfo/Etc/UTC",
+          "UTC"
+        ]
+      ],
+      "memory": [
+        "442.9MiB / 7.75GiB",
+        "443.6MiB / 7.75GiB",
+        "446MiB / 7.75GiB"
+      ],
+      "geoipFallbackLogged": false,
+      "errors": []
+    },
+    "windows": {
+      "identityFile": "identities/windows.json",
+      "identitySha256": "8571edb3bc793e3ed02d8f22fe3a7969d3cf28fc0d5dd238e81c88888ecb77d2",
+      "table": [
+        {
+          "field": "appVersion",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "5.0 (Windows)",
+            "5.0 (Windows)",
+            "5.0 (Windows)"
+          ]
+        },
+        {
+          "field": "audioSampleRate",
+          "stable": true,
+          "committed": true,
+          "values": [
+            44100,
+            44100,
+            44100
+          ]
+        },
+        {
+          "field": "audioSum",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "75.8033245532",
+            "75.8033245532",
+            "75.8033245532"
+          ]
+        },
+        {
+          "field": "canvasHash",
+          "stable": false,
+          "committed": false,
+          "values": [
+            "2fe9b125",
+            "0e85bccd",
+            "ab1637d8"
+          ]
+        },
+        {
+          "field": "devicePixelRatio",
+          "stable": true,
+          "committed": true,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "field": "doNotTrack",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "unspecified",
+            "unspecified",
+            "unspecified"
+          ]
+        },
+        {
+          "field": "fonts.count",
+          "stable": true,
+          "committed": true,
+          "values": [
+            27,
+            27,
+            27
+          ]
+        },
+        {
+          "field": "fonts.hash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "11644d04",
+            "11644d04",
+            "11644d04"
+          ]
+        },
+        {
+          "field": "fonts.present",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Arial Black,Calibri,Cambria,Candara,Consolas,Constantia,Corbel,Courier New,Ebrima,Franklin Gothic Medium,Gabriola,Georgia,Impact,Lucida Console,Lucida Sans Unicode,Malgun Gothic,Microsoft Sans Serif,MS Gothic,Palatino Linotype,Segoe UI,Segoe Print,SimSun,Sylfaen,Tahoma,Times New Roman,Trebuchet MS,Verdana",
+            "Arial Black,Calibri,Cambria,Candara,Consolas,Constantia,Corbel,Courier New,Ebrima,Franklin Gothic Medium,Gabriola,Georgia,Impact,Lucida Console,Lucida Sans Unicode,Malgun Gothic,Microsoft Sans Serif,MS Gothic,Palatino Linotype,Segoe UI,Segoe Print,SimSun,Sylfaen,Tahoma,Times New Roman,Trebuchet MS,Verdana",
+            "Arial Black,Calibri,Cambria,Candara,Consolas,Constantia,Corbel,Courier New,Ebrima,Franklin Gothic Medium,Gabriola,Georgia,Impact,Lucida Console,Lucida Sans Unicode,Malgun Gothic,Microsoft Sans Serif,MS Gothic,Palatino Linotype,Segoe UI,Segoe Print,SimSun,Sylfaen,Tahoma,Times New Roman,Trebuchet MS,Verdana"
+          ]
+        },
+        {
+          "field": "geolocation.code",
+          "stable": true,
+          "committed": false,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "field": "geolocation.message",
+          "stable": true,
+          "committed": false,
+          "values": [
+            "User denied geolocation prompt",
+            "User denied geolocation prompt",
+            "User denied geolocation prompt"
+          ]
+        },
+        {
+          "field": "geolocation.outcome",
+          "stable": true,
+          "committed": false,
+          "values": [
+            "error",
+            "error",
+            "error"
+          ]
+        },
+        {
+          "field": "geolocationPermission",
+          "stable": true,
+          "committed": false,
+          "values": [
+            "granted",
+            "granted",
+            "granted"
+          ]
+        },
+        {
+          "field": "hardwareConcurrency",
+          "stable": true,
+          "committed": true,
+          "values": [
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "field": "historyLength",
+          "stable": true,
+          "committed": true,
+          "values": [
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "field": "httpHeaders.acceptEncoding",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "gzip, deflate",
+            "gzip, deflate",
+            "gzip, deflate"
+          ]
+        },
+        {
+          "field": "httpHeaders.acceptLanguage",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9"
+          ]
+        },
+        {
+          "field": "httpHeaders.ua",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0"
+          ]
+        },
+        {
+          "field": "inner",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "1280x989",
+            "1280x989",
+            "1280x989"
+          ]
+        },
+        {
+          "field": "intlLocale",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en",
+            "en",
+            "en"
+          ]
+        },
+        {
+          "field": "language",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US",
+            "en-US",
+            "en-US"
+          ]
+        },
+        {
+          "field": "languages",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US,en",
+            "en-US,en",
+            "en-US,en"
+          ]
+        },
+        {
+          "field": "maxTouchPoints",
+          "stable": true,
+          "committed": true,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "field": "navigationAcceptLanguage",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9"
+          ]
+        },
+        {
+          "field": "navigationUA",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0"
+          ]
+        },
+        {
+          "field": "oscpu",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Windows NT 10.0; Win64; x64",
+            "Windows NT 10.0; Win64; x64",
+            "Windows NT 10.0; Win64; x64"
+          ]
+        },
+        {
+          "field": "outer",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "1280x1040",
+            "1280x1040",
+            "1280x1040"
+          ]
+        },
+        {
+          "field": "pdfViewerEnabled",
+          "stable": true,
+          "committed": true,
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "field": "platform",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Win32",
+            "Win32",
+            "Win32"
+          ]
+        },
+        {
+          "field": "rtcPeerConnection",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "undefined",
+            "undefined",
+            "undefined"
+          ]
+        },
+        {
+          "field": "screen",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "3840x1080x3840x1032x24x24",
+            "3840x1080x3840x1032x24x24",
+            "3840x1080x3840x1032x24x24"
+          ]
+        },
+        {
+          "field": "timezone",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "America/New_York",
+            "America/New_York",
+            "America/New_York"
+          ]
+        },
+        {
+          "field": "tzOffsetJan",
+          "stable": true,
+          "committed": true,
+          "values": [
+            300,
+            300,
+            300
+          ]
+        },
+        {
+          "field": "tzOffsetJul",
+          "stable": true,
+          "committed": true,
+          "values": [
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "field": "ua",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0"
+          ]
+        },
+        {
+          "field": "webdriver",
+          "stable": true,
+          "committed": true,
+          "values": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "field": "webgl1.available",
+          "stable": true,
+          "committed": true,
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "field": "webgl1.extensionCount",
+          "stable": true,
+          "committed": true,
+          "values": [
+            27,
+            27,
+            27
+          ]
+        },
+        {
+          "field": "webgl1.extensionsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "3f23bb17",
+            "3f23bb17",
+            "3f23bb17"
+          ]
+        },
+        {
+          "field": "webgl1.paramsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "b02f9b53",
+            "b02f9b53",
+            "b02f9b53"
+          ]
+        },
+        {
+          "field": "webgl1.precisionHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "d61d43e5",
+            "d61d43e5",
+            "d61d43e5"
+          ]
+        },
+        {
+          "field": "webgl1.renderer",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
+            "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
+            "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+          ]
+        },
+        {
+          "field": "webgl1.vendor",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Google Inc. (NVIDIA)",
+            "Google Inc. (NVIDIA)",
+            "Google Inc. (NVIDIA)"
+          ]
+        },
+        {
+          "field": "webgl2.available",
+          "stable": true,
+          "committed": true,
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "field": "webgl2.extensionCount",
+          "stable": true,
+          "committed": true,
+          "values": [
+            14,
+            14,
+            14
+          ]
+        },
+        {
+          "field": "webgl2.extensionsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "ceeb7107",
+            "ceeb7107",
+            "ceeb7107"
+          ]
+        },
+        {
+          "field": "webgl2.paramsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "afdca312",
+            "afdca312",
+            "afdca312"
+          ]
+        },
+        {
+          "field": "webgl2.precisionHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "d61d43e5",
+            "d61d43e5",
+            "d61d43e5"
+          ]
+        },
+        {
+          "field": "webgl2.renderer",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
+            "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
+            "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+          ]
+        },
+        {
+          "field": "webgl2.vendor",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Google Inc. (NVIDIA)",
+            "Google Inc. (NVIDIA)",
+            "Google Inc. (NVIDIA)"
+          ]
+        }
+      ],
+      "committedUnstable": [],
+      "notCommittedUnstable": [
+        "canvasHash"
+      ],
+      "expectedMismatches": [],
+      "geolocation": [
+        {
+          "run": 1,
+          "network": {
+            "origin": "http://phs11-probe:18080",
+            "isSecureContext": false,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "error",
+            "code": 1,
+            "message": "User denied geolocation prompt",
+            "pass": false
+          },
+          "loopback": {
+            "origin": "http://127.0.0.1:18080",
+            "isSecureContext": true,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "position",
+            "expected": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "actual": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "deltaDeg": {
+              "latitude": 0,
+              "longitude": 0
+            },
+            "pass": true
+          }
+        },
+        {
+          "run": 2,
+          "network": {
+            "origin": "http://phs11-probe:18080",
+            "isSecureContext": false,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "error",
+            "code": 1,
+            "message": "User denied geolocation prompt",
+            "pass": false
+          },
+          "loopback": {
+            "origin": "http://127.0.0.1:18080",
+            "isSecureContext": true,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "position",
+            "expected": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "actual": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "deltaDeg": {
+              "latitude": 0,
+              "longitude": 0
+            },
+            "pass": true
+          }
+        },
+        {
+          "run": 3,
+          "network": {
+            "origin": "http://phs11-probe:18080",
+            "isSecureContext": false,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "error",
+            "code": 1,
+            "message": "User denied geolocation prompt",
+            "pass": false
+          },
+          "loopback": {
+            "origin": "http://127.0.0.1:18080",
+            "isSecureContext": true,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "position",
+            "expected": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "actual": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "deltaDeg": {
+              "latitude": 0,
+              "longitude": 0
+            },
+            "pass": true
+          }
+        }
+      ],
+      "runtimeTimezone": [
+        [
+          "2026-10-09T15:01:34 UTC +0000",
+          "TZ=unset",
+          "/usr/share/zoneinfo/Etc/UTC",
+          "UTC"
+        ],
+        [
+          "2026-10-09T15:01:42 UTC +0000",
+          "TZ=unset",
+          "/usr/share/zoneinfo/Etc/UTC",
+          "UTC"
+        ],
+        [
+          "2026-10-09T15:01:48 UTC +0000",
+          "TZ=unset",
+          "/usr/share/zoneinfo/Etc/UTC",
+          "UTC"
+        ]
+      ],
+      "memory": [
+        "445MiB / 7.75GiB",
+        "446MiB / 7.75GiB",
+        "450.5MiB / 7.75GiB"
+      ],
+      "geoipFallbackLogged": false,
+      "errors": []
+    },
+    "macos": {
+      "identityFile": "identities/macos.json",
+      "identitySha256": "f00cd9d4cd8d1f0ee6c20f7b9eaeb2d6349469c0a2fe5b373adf3df3d0774b3a",
+      "table": [
+        {
+          "field": "appVersion",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "5.0 (Macintosh)",
+            "5.0 (Macintosh)",
+            "5.0 (Macintosh)"
+          ]
+        },
+        {
+          "field": "audioSampleRate",
+          "stable": true,
+          "committed": true,
+          "values": [
+            44100,
+            44100,
+            44100
+          ]
+        },
+        {
+          "field": "audioSum",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "75.7943265912",
+            "75.7943265912",
+            "75.7943265912"
+          ]
+        },
+        {
+          "field": "canvasHash",
+          "stable": false,
+          "committed": false,
+          "values": [
+            "b331637e",
+            "7f9046bd",
+            "868cd2af"
+          ]
+        },
+        {
+          "field": "devicePixelRatio",
+          "stable": true,
+          "committed": true,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "field": "doNotTrack",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "unspecified",
+            "unspecified",
+            "unspecified"
+          ]
+        },
+        {
+          "field": "fonts.count",
+          "stable": true,
+          "committed": true,
+          "values": [
+            22,
+            22,
+            22
+          ]
+        },
+        {
+          "field": "fonts.hash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "78b61570",
+            "78b61570",
+            "78b61570"
+          ]
+        },
+        {
+          "field": "fonts.present",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Arial,Arial Black,Courier New,Georgia,Impact,Microsoft Sans Serif,Tahoma,Times New Roman,Trebuchet MS,Verdana,Helvetica,Helvetica Neue,Menlo,Monaco,Avenir,Futura,Geneva,Gill Sans,Lucida Grande,Optima,Apple Color Emoji,Apple SD Gothic Neo",
+            "Arial,Arial Black,Courier New,Georgia,Impact,Microsoft Sans Serif,Tahoma,Times New Roman,Trebuchet MS,Verdana,Helvetica,Helvetica Neue,Menlo,Monaco,Avenir,Futura,Geneva,Gill Sans,Lucida Grande,Optima,Apple Color Emoji,Apple SD Gothic Neo",
+            "Arial,Arial Black,Courier New,Georgia,Impact,Microsoft Sans Serif,Tahoma,Times New Roman,Trebuchet MS,Verdana,Helvetica,Helvetica Neue,Menlo,Monaco,Avenir,Futura,Geneva,Gill Sans,Lucida Grande,Optima,Apple Color Emoji,Apple SD Gothic Neo"
+          ]
+        },
+        {
+          "field": "geolocation.code",
+          "stable": true,
+          "committed": false,
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "field": "geolocation.message",
+          "stable": true,
+          "committed": false,
+          "values": [
+            "User denied geolocation prompt",
+            "User denied geolocation prompt",
+            "User denied geolocation prompt"
+          ]
+        },
+        {
+          "field": "geolocation.outcome",
+          "stable": true,
+          "committed": false,
+          "values": [
+            "error",
+            "error",
+            "error"
+          ]
+        },
+        {
+          "field": "geolocationPermission",
+          "stable": true,
+          "committed": false,
+          "values": [
+            "granted",
+            "granted",
+            "granted"
+          ]
+        },
+        {
+          "field": "hardwareConcurrency",
+          "stable": true,
+          "committed": true,
+          "values": [
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "field": "historyLength",
+          "stable": true,
+          "committed": true,
+          "values": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "field": "httpHeaders.acceptEncoding",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "gzip, deflate",
+            "gzip, deflate",
+            "gzip, deflate"
+          ]
+        },
+        {
+          "field": "httpHeaders.acceptLanguage",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9"
+          ]
+        },
+        {
+          "field": "httpHeaders.ua",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0"
+          ]
+        },
+        {
+          "field": "inner",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "1512x896",
+            "1512x896",
+            "1512x896"
+          ]
+        },
+        {
+          "field": "intlLocale",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en",
+            "en",
+            "en"
+          ]
+        },
+        {
+          "field": "language",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US",
+            "en-US",
+            "en-US"
+          ]
+        },
+        {
+          "field": "languages",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US,en",
+            "en-US,en",
+            "en-US,en"
+          ]
+        },
+        {
+          "field": "maxTouchPoints",
+          "stable": true,
+          "committed": true,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "field": "navigationAcceptLanguage",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9",
+            "en-US,en;q=0.9"
+          ]
+        },
+        {
+          "field": "navigationUA",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0"
+          ]
+        },
+        {
+          "field": "oscpu",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Intel Mac OS X 10.15",
+            "Intel Mac OS X 10.15",
+            "Intel Mac OS X 10.15"
+          ]
+        },
+        {
+          "field": "outer",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "1512x949",
+            "1512x949",
+            "1512x949"
+          ]
+        },
+        {
+          "field": "pdfViewerEnabled",
+          "stable": true,
+          "committed": true,
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "field": "platform",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "MacIntel",
+            "MacIntel",
+            "MacIntel"
+          ]
+        },
+        {
+          "field": "rtcPeerConnection",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "undefined",
+            "undefined",
+            "undefined"
+          ]
+        },
+        {
+          "field": "screen",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "1512x982x1512x949x30x30",
+            "1512x982x1512x949x30x30",
+            "1512x982x1512x949x30x30"
+          ]
+        },
+        {
+          "field": "timezone",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "America/New_York",
+            "America/New_York",
+            "America/New_York"
+          ]
+        },
+        {
+          "field": "tzOffsetJan",
+          "stable": true,
+          "committed": true,
+          "values": [
+            300,
+            300,
+            300
+          ]
+        },
+        {
+          "field": "tzOffsetJul",
+          "stable": true,
+          "committed": true,
+          "values": [
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "field": "ua",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0"
+          ]
+        },
+        {
+          "field": "webdriver",
+          "stable": true,
+          "committed": true,
+          "values": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "field": "webgl1.available",
+          "stable": true,
+          "committed": true,
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "field": "webgl1.extensionCount",
+          "stable": true,
+          "committed": true,
+          "values": [
+            27,
+            27,
+            27
+          ]
+        },
+        {
+          "field": "webgl1.extensionsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "bdcf1588",
+            "bdcf1588",
+            "bdcf1588"
+          ]
+        },
+        {
+          "field": "webgl1.paramsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "c7e33a18",
+            "c7e33a18",
+            "c7e33a18"
+          ]
+        },
+        {
+          "field": "webgl1.precisionHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "6e600c03",
+            "6e600c03",
+            "6e600c03"
+          ]
+        },
+        {
+          "field": "webgl1.renderer",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Apple M1, or similar",
+            "Apple M1, or similar",
+            "Apple M1, or similar"
+          ]
+        },
+        {
+          "field": "webgl1.vendor",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Apple",
+            "Apple",
+            "Apple"
+          ]
+        },
+        {
+          "field": "webgl2.available",
+          "stable": true,
+          "committed": true,
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "field": "webgl2.extensionCount",
+          "stable": true,
+          "committed": true,
+          "values": [
+            13,
+            13,
+            13
+          ]
+        },
+        {
+          "field": "webgl2.extensionsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "4cf3e2aa",
+            "4cf3e2aa",
+            "4cf3e2aa"
+          ]
+        },
+        {
+          "field": "webgl2.paramsHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "1893e41b",
+            "1893e41b",
+            "1893e41b"
+          ]
+        },
+        {
+          "field": "webgl2.precisionHash",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "6e600c03",
+            "6e600c03",
+            "6e600c03"
+          ]
+        },
+        {
+          "field": "webgl2.renderer",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Apple M1, or similar",
+            "Apple M1, or similar",
+            "Apple M1, or similar"
+          ]
+        },
+        {
+          "field": "webgl2.vendor",
+          "stable": true,
+          "committed": true,
+          "values": [
+            "Apple",
+            "Apple",
+            "Apple"
+          ]
+        }
+      ],
+      "committedUnstable": [],
+      "notCommittedUnstable": [
+        "canvasHash"
+      ],
+      "expectedMismatches": [],
+      "geolocation": [
+        {
+          "run": 1,
+          "network": {
+            "origin": "http://phs11-probe:18080",
+            "isSecureContext": false,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "error",
+            "code": 1,
+            "message": "User denied geolocation prompt",
+            "pass": false
+          },
+          "loopback": {
+            "origin": "http://127.0.0.1:18080",
+            "isSecureContext": true,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "position",
+            "expected": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "actual": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "deltaDeg": {
+              "latitude": 0,
+              "longitude": 0
+            },
+            "pass": true
+          }
+        },
+        {
+          "run": 2,
+          "network": {
+            "origin": "http://phs11-probe:18080",
+            "isSecureContext": false,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "error",
+            "code": 1,
+            "message": "User denied geolocation prompt",
+            "pass": false
+          },
+          "loopback": {
+            "origin": "http://127.0.0.1:18080",
+            "isSecureContext": true,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "position",
+            "expected": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "actual": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "deltaDeg": {
+              "latitude": 0,
+              "longitude": 0
+            },
+            "pass": true
+          }
+        },
+        {
+          "run": 3,
+          "network": {
+            "origin": "http://phs11-probe:18080",
+            "isSecureContext": false,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "error",
+            "code": 1,
+            "message": "User denied geolocation prompt",
+            "pass": false
+          },
+          "loopback": {
+            "origin": "http://127.0.0.1:18080",
+            "isSecureContext": true,
+            "topLevel": true,
+            "permission": "granted",
+            "outcome": "position",
+            "expected": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "actual": {
+              "latitude": 40.7128,
+              "longitude": -74.006,
+              "accuracy": 50
+            },
+            "deltaDeg": {
+              "latitude": 0,
+              "longitude": 0
+            },
+            "pass": true
+          }
+        }
+      ],
+      "runtimeTimezone": [
+        [
+          "2026-10-09T15:01:55 UTC +0000",
+          "TZ=unset",
+          "/usr/share/zoneinfo/Etc/UTC",
+          "UTC"
+        ],
+        [
+          "2026-10-09T15:02:03 UTC +0000",
+          "TZ=unset",
+          "/usr/share/zoneinfo/Etc/UTC",
+          "UTC"
+        ],
+        [
+          "2026-10-09T15:02:11 UTC +0000",
+          "TZ=unset",
+          "/usr/share/zoneinfo/Etc/UTC",
+          "UTC"
+        ]
+      ],
+      "memory": [
+        "487.9MiB / 7.75GiB",
+        "487.5MiB / 7.75GiB",
+        "470.5MiB / 7.75GiB"
+      ],
+      "geoipFallbackLogged": false,
+      "errors": []
+    }
+  },
+  "failClosed": [
+    {
+      "name": "managed_without_identity_file",
+      "stage": "startup",
+      "exitCode": 1,
+      "exitedNonZero": true,
+      "expectedMessageInLog": true,
+      "log": "logs/failclosed-managed_without_identity_file.log"
+    },
+    {
+      "name": "malformed_identity_json",
+      "stage": "startup",
+      "exitCode": 1,
+      "exitedNonZero": true,
+      "expectedMessageInLog": true,
+      "log": "logs/failclosed-malformed_identity_json.log"
+    },
+    {
+      "name": "per_launch_key_in_identity",
+      "stage": "startup",
+      "exitCode": 1,
+      "exitedNonZero": true,
+      "expectedMessageInLog": true,
+      "log": "logs/failclosed-per_launch_key_in_identity.log"
+    },
+    {
+      "name": "launch_prefs_mismatch",
+      "stage": "launch (first tab)",
+      "serverStarted": true,
+      "tabStatus": 500,
+      "tabError": "Internal server error",
+      "tabRefused": true,
+      "expectedMessageInLog": true,
+      "browserProcessesAfterRefusal": [],
+      "log": "logs/failclosed-launch_prefs_mismatch.log"
+    }
+  ]
+}

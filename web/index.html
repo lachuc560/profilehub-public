@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>ProfileHub</title>
+    <script>
+      // Apply the saved theme/density before first paint (UI prefs only).
+      try {
+        var t = JSON.parse(localStorage.getItem("profilehub.ui.theme") || "null");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var d = JSON.parse(localStorage.getItem("profilehub.ui.density") || "null");
+        if (d === "compact") document.documentElement.setAttribute("data-density", "compact");
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

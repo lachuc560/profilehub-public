@@ -1,0 +1,167 @@
+2026-10-10T05:55:09Z
+# before the fix: migrations 0001..0005 only, coordinator as reviewed in V6
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/loveminsu/Documents/MUSE VIDEOS/Facebook Reel/profilehub/backend/.venv/bin/python3
+rootdir: /Users/loveminsu/Documents/MUSE VIDEOS/Facebook Reel/profilehub/backend
+configfile: pyproject.toml
+plugins: platformdirs-4.12.4, anyio-4.15.1
+collecting ... collected 9 items / 1 deselected / 8 selected
+
+tests/test_migration_upgrade.py::test_a_legacy_runtime_that_was_granted_but_not_activated_stays_dirty[v4_to_head] FAILED [ 12%]
+tests/test_migration_upgrade.py::test_a_legacy_runtime_that_was_granted_but_not_activated_stays_dirty[v4_to_v5_to_head] FAILED [ 25%]
+tests/test_migration_upgrade.py::test_a_legacy_runtime_without_verifiable_history_stays_conservative[v4_to_head] FAILED [ 37%]
+tests/test_migration_upgrade.py::test_a_legacy_runtime_without_verifiable_history_stays_conservative[v4_to_v5_to_head] FAILED [ 50%]
+tests/test_migration_upgrade.py::test_a_v5_era_runtime_is_also_untracked_after_the_upgrade FAILED [ 62%]
+tests/test_migration_upgrade.py::test_a_legacy_runtime_with_a_journal_attestation_still_resolves FAILED [ 75%]
+tests/test_migration_upgrade.py::test_a_new_runtime_never_granted_is_still_never_started PASSED [ 87%]
+tests/test_migration_upgrade.py::test_a_new_runtime_that_was_granted_needs_positive_evidence PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_a_legacy_runtime_that_was_granted_but_not_activated_stays_dirty[v4_to_head] _
+
+store = <profilehub.coordinator.store.ObjectStore object at 0x10d296c90>
+tmp_path = PosixPath('/private/var/folders/1c/8rlv8yh553vfkzfjl37h6n680000gp/T/pytest-of-loveminsu/pytest-104/test_a_legacy_runtime_that_was0')
+path = 'v4_to_head'
+
+    @pytest.mark.parametrize("path", PATHS)
+    def test_a_legacy_runtime_that_was_granted_but_not_activated_stays_dirty(store, tmp_path, path):
+        """REVIEW_V6 §3, the reviewer's path: granted, browser may be up, not activated."""
+        first, *rest = PATHS[path]
+        L = Legacy(store, tmp_path, first)
+        pid = L.profile()
+        rid = L.old_runtime(pid, renewals=3)
+        for step in rest:
+            L.upgrade(step)
+>       assert stop(rid, observed_running=True) == "recovery_required"  # journal missing, container was seen RUNNING
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'ready' == 'recovery_required'
+E         
+E         - recovery_required
+E         + ready
+
+tests/test_migration_upgrade.py:146: AssertionError
+_ test_a_legacy_runtime_that_was_granted_but_not_activated_stays_dirty[v4_to_v5_to_head] _
+
+store = <profilehub.coordinator.store.ObjectStore object at 0x10d296c90>
+tmp_path = PosixPath('/private/var/folders/1c/8rlv8yh553vfkzfjl37h6n680000gp/T/pytest-of-loveminsu/pytest-104/test_a_legacy_runtime_that_was1')
+path = 'v4_to_v5_to_head'
+
+    @pytest.mark.parametrize("path", PATHS)
+    def test_a_legacy_runtime_that_was_granted_but_not_activated_stays_dirty(store, tmp_path, path):
+        """REVIEW_V6 §3, the reviewer's path: granted, browser may be up, not activated."""
+        first, *rest = PATHS[path]
+        L = Legacy(store, tmp_path, first)
+        pid = L.profile()
+        rid = L.old_runtime(pid, renewals=3)
+        for step in rest:
+            L.upgrade(step)
+>       assert stop(rid, observed_running=True) == "recovery_required"  # journal missing, container was seen RUNNING
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'ready' == 'recovery_required'
+E         
+E         - recovery_required
+E         + ready
+
+tests/test_migration_upgrade.py:146: AssertionError
+_ test_a_legacy_runtime_without_verifiable_history_stays_conservative[v4_to_head] _
+
+store = <profilehub.coordinator.store.ObjectStore object at 0x10d296c90>
+tmp_path = PosixPath('/private/var/folders/1c/8rlv8yh553vfkzfjl37h6n680000gp/T/pytest-of-loveminsu/pytest-104/test_a_legacy_runtime_without_0')
+path = 'v4_to_head'
+
+    @pytest.mark.parametrize("path", PATHS)
+    def test_a_legacy_runtime_without_verifiable_history_stays_conservative(store, tmp_path, path):
+        """No grant visible on the surviving lease, no journal, nothing observed:
+        still no positive evidence that it never ran (the lease is not history)."""
+        first, *rest = PATHS[path]
+        L = Legacy(store, tmp_path, first)
+        pid = L.profile()
+        rid = L.old_runtime(pid, renewals=0)
+        for step in rest:
+            L.upgrade(step)
+>       assert stop(rid) == "recovery_required"
+E       AssertionError: assert 'ready' == 'recovery_required'
+E         
+E         - recovery_required
+E         + ready
+
+tests/test_migration_upgrade.py:161: AssertionError
+_ test_a_legacy_runtime_without_verifiable_history_stays_conservative[v4_to_v5_to_head] _
+
+store = <profilehub.coordinator.store.ObjectStore object at 0x10d296c90>
+tmp_path = PosixPath('/private/var/folders/1c/8rlv8yh553vfkzfjl37h6n680000gp/T/pytest-of-loveminsu/pytest-104/test_a_legacy_runtime_without_1')
+path = 'v4_to_v5_to_head'
+
+    @pytest.mark.parametrize("path", PATHS)
+    def test_a_legacy_runtime_without_verifiable_history_stays_conservative(store, tmp_path, path):
+        """No grant visible on the surviving lease, no journal, nothing observed:
+        still no positive evidence that it never ran (the lease is not history)."""
+        first, *rest = PATHS[path]
+        L = Legacy(store, tmp_path, first)
+        pid = L.profile()
+        rid = L.old_runtime(pid, renewals=0)
+        for step in rest:
+            L.upgrade(step)
+>       assert stop(rid) == "recovery_required"
+E       AssertionError: assert 'ready' == 'recovery_required'
+E         
+E         - recovery_required
+E         + ready
+
+tests/test_migration_upgrade.py:161: AssertionError
+__________ test_a_v5_era_runtime_is_also_untracked_after_the_upgrade ___________
+
+store = <profilehub.coordinator.store.ObjectStore object at 0x10d296c90>
+tmp_path = PosixPath('/private/var/folders/1c/8rlv8yh553vfkzfjl37h6n680000gp/T/pytest-of-loveminsu/pytest-104/test_a_v5_era_runtime_is_also_0')
+
+    def test_a_v5_era_runtime_is_also_untracked_after_the_upgrade(store, tmp_path):
+        """Created while 0005 was live: the migration cannot tell whether an old
+        writer was still running, so it stays conservative too (REVIEW_V6 §3, quiesce)."""
+        L = Legacy(store, tmp_path, V5)
+        pid = L.profile()
+        rid = L.old_runtime(pid, renewals=0)  # first_granted_at NULL under V5
+        L.upgrade()
+>       assert stop(rid) == "recovery_required"
+E       AssertionError: assert 'ready' == 'recovery_required'
+E         
+E         - recovery_required
+E         + ready
+
+tests/test_migration_upgrade.py:172: AssertionError
+_______ test_a_legacy_runtime_with_a_journal_attestation_still_resolves ________
+
+store = <profilehub.coordinator.store.ObjectStore object at 0x10d296c90>
+tmp_path = PosixPath('/private/var/folders/1c/8rlv8yh553vfkzfjl37h6n680000gp/T/pytest-of-loveminsu/pytest-104/test_a_legacy_runtime_with_a_j0')
+
+    def test_a_legacy_runtime_with_a_journal_attestation_still_resolves(store, tmp_path):
+        """Positive evidence that does not depend on the new column: the agent's
+        journal entry says no start was attempted and nothing contradicts it."""
+        L = Legacy(store, tmp_path, V4)
+        pid = L.profile()
+        rid = L.old_runtime(pid, renewals=2)
+        L.upgrade()
+        assert stop(rid, journal_entry=True, never_created=True, never_started=True) == "ready"
+        v = verdict(rid)
+>       assert v["data_state"] == "never_started" and v["data_resolution"]["basis"] == "agent_journal"
+E       AssertionError: assert ('never_started' == 'never_started'
+E         
+E           never_started and 'never_granted' == 'agent_journal'
+E         
+E         - agent_journal
+E         + never_granted)
+
+tests/test_migration_upgrade.py:184: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/loveminsu/Documents/MUSE VIDEOS/Facebook Reel/profilehub/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_migration_upgrade.py::test_a_legacy_runtime_that_was_granted_but_not_activated_stays_dirty[v4_to_head]
+FAILED tests/test_migration_upgrade.py::test_a_legacy_runtime_that_was_granted_but_not_activated_stays_dirty[v4_to_v5_to_head]
+FAILED tests/test_migration_upgrade.py::test_a_legacy_runtime_without_verifiable_history_stays_conservative[v4_to_head]
+FAILED tests/test_migration_upgrade.py::test_a_legacy_runtime_without_verifiable_history_stays_conservative[v4_to_v5_to_head]
+FAILED tests/test_migration_upgrade.py::test_a_v5_era_runtime_is_also_untracked_after_the_upgrade
+FAILED tests/test_migration_upgrade.py::test_a_legacy_runtime_with_a_journal_attestation_still_resolves
+============= 6 failed, 2 passed, 1 deselected, 1 warning in 4.10s =============

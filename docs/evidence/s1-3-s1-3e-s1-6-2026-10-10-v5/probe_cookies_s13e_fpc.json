@@ -1,0 +1,32 @@
+{
+ "captured_at": "2026-10-10T15:31:35+0700",
+ "site_session": "S1.3E fingerprint_chromium, source 7f1bcb5e (the last suite run)",
+ "probe_requests": [
+  {
+   "at": 1791620932.451877,
+   "peer": "172.26.0.3",
+   "path": "/_egress",
+   "cookie_names": []
+  },
+  {
+   "at": 1791620973.0414221,
+   "peer": "172.26.0.3",
+   "path": "/_egress",
+   "cookie_names": []
+  },
+  {
+   "at": 1791621023.8139143,
+   "peer": "172.26.0.3",
+   "path": "/_egress",
+   "cookie_names": []
+  },
+  {
+   "at": 1791621060.7199948,
+   "peer": "172.26.0.3",
+   "path": "/_egress",
+   "cookie_names": []
+  }
+ ],
+ "probe_requests_with_cookies": 0,
+ "other_requests_with_cookies": 28
+}

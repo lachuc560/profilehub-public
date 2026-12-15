@@ -1,0 +1,552 @@
+{
+  "label": "DEV · TEST-SITE · real coordinator + S3 (SeaweedFS) + agent + runtime containers",
+  "engine": "fingerprint_chromium",
+  "build": "fingerprint_chromium@148.0.7778.215+a1",
+  "image": "ph-runtime-fpchromium:dev-amd64",
+  "image_id": "sha256:a5da1d7302d463e7b8dabda48935d633611ccf557f4230204553da6821a776ff",
+  "image_source_sha256": "918efd6e88c865ef8bf35e425cef32e5adf1a484f97a571196fe7f9c27e5e255",
+  "generated_at": "2026-10-10T09:41:24+0700",
+  "duration_s": 92.9,
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "parameters": {
+    "ttl_s": 30,
+    "margin_s": 8.0,
+    "renew_every_s": 10.0,
+    "store": "SeaweedFS S3 (DEV stand-in for R2), conditional create, read-back sha256"
+  },
+  "network": {
+    "phslice-site": {
+      "phslice-ext": "172.26.0.2"
+    },
+    "phslice-proxy": {
+      "phslice-ext": "172.26.0.3",
+      "phslice-int": "172.25.0.2"
+    }
+  },
+  "steps": [
+    {
+      "step": "r0_initial_empty_committed",
+      "ok": true,
+      "t": 12.9,
+      "rev": 0
+    },
+    {
+      "step": "runtime_a_started_from_r0",
+      "ok": true,
+      "t": 23.9,
+      "restore": {
+        "head": 0,
+        "full_rev": 0,
+        "full_format": "initial-empty/v1",
+        "overlay": false,
+        "unpacked": "empty profile (r0)"
+      }
+    },
+    {
+      "step": "overlay_checkpoint_r1",
+      "ok": true,
+      "t": 31.9,
+      "rev": 1
+    },
+    {
+      "step": "runtime_a_has_updates_and_deletion",
+      "ok": true,
+      "t": 36.6,
+      "dump": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_a": "2",
+          "ph_d": "2",
+          "ph_c": "1"
+        },
+        "indexedDB": {
+          "a": "2",
+          "c": "1",
+          "d": "2"
+        }
+      }
+    },
+    {
+      "step": "clean_close_full_r2_with_receipt",
+      "ok": true,
+      "t": 39.8,
+      "rev": 2,
+      "data_state": "final_committed",
+      "close": {
+        "reason": "requested",
+        "clean": true,
+        "browser_exited": true,
+        "leftover_processes": 0,
+        "killed_leftovers": 0,
+        "lock_files": [],
+        "detail": ""
+      },
+      "pack": {
+        "files": 141,
+        "bytes": 1016293,
+        "content_sha256": "edf701b6288fb30ac7ec2b9003c90b61bd015388aa05babbd35e9ebefd09d98e"
+      },
+      "receipt_keys": [
+        "boot_id",
+        "build",
+        "clean",
+        "closed_at",
+        "engine",
+        "fencing_token",
+        "identity_checksum",
+        "profile_id",
+        "reason",
+        "receipt_version",
+        "runtime_id"
+      ]
+    },
+    {
+      "step": "stop_proof_then_ready",
+      "ok": true,
+      "t": 39.9,
+      "state": "ready",
+      "withheld": null
+    },
+    {
+      "step": "tampered_object_refused",
+      "ok": true,
+      "t": 40.1,
+      "reason": "downloaded object does not match the committed digest"
+    },
+    {
+      "step": "identity_mismatch_refused",
+      "ok": true,
+      "t": 41.5,
+      "reason": "inner manifest build/identity differs from the profile"
+    },
+    {
+      "step": "runtime_b_started_from_full_r2_on_new_volume",
+      "ok": true,
+      "t": 49.9,
+      "restore": {
+        "head": 2,
+        "full_rev": 2,
+        "full_format": "chromium-user-data/v1",
+        "overlay": false,
+        "unpacked": {
+          "files": 141,
+          "bytes": 1016293,
+          "content_sha256": "edf701b6288fb30ac7ec2b9003c90b61bd015388aa05babbd35e9ebefd09d98e"
+        }
+      }
+    },
+    {
+      "step": "handoff_restored_updates_and_deletion",
+      "ok": true,
+      "t": 52.7,
+      "dump": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_a": "2",
+          "ph_d": "2",
+          "ph_c": "1"
+        },
+        "indexedDB": {
+          "a": "2",
+          "c": "1",
+          "d": "2"
+        }
+      }
+    },
+    {
+      "step": "overlay_checkpoint_r3_on_full_r2",
+      "ok": true,
+      "t": 58.2,
+      "rev": 3
+    },
+    {
+      "step": "crash_after_checkpoint_is_recovery_required",
+      "ok": true,
+      "t": 64.9,
+      "state": "recovery_required",
+      "withheld": null
+    },
+    {
+      "step": "no_start_while_unresolved",
+      "ok": true,
+      "t": 65.0,
+      "refused": "not_ready"
+    },
+    {
+      "step": "admin_accepts_head_r3",
+      "ok": true,
+      "t": 65.0,
+      "state": "ready"
+    },
+    {
+      "step": "runtime_c_started_from_full_plus_overlay",
+      "ok": true,
+      "t": 73.4,
+      "restore": {
+        "head": 3,
+        "full_rev": 2,
+        "full_format": "chromium-user-data/v1",
+        "overlay": true,
+        "unpacked": {
+          "files": 141,
+          "bytes": 1016293,
+          "content_sha256": "edf701b6288fb30ac7ec2b9003c90b61bd015388aa05babbd35e9ebefd09d98e"
+        },
+        "overlay_summary": {
+          "cookies": 3,
+          "origins": [
+            "http://phslice-site:8000"
+          ]
+        }
+      },
+      "overlay_applied": {
+        "cookies": 3,
+        "origins": [
+          "http://phslice-site:8000"
+        ],
+        "cleared": []
+      }
+    },
+    {
+      "step": "overlay_restored_exactly_the_checkpoint",
+      "ok": true,
+      "t": 76.2,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {
+          "ph_e": "3",
+          "ph_d": "2",
+          "ph_c": "3"
+        },
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        }
+      }
+    },
+    {
+      "step": "clean_close_full_r4",
+      "ok": true,
+      "t": 79.0,
+      "rev": 4,
+      "close": {
+        "reason": "requested",
+        "clean": true,
+        "browser_exited": true,
+        "leftover_processes": 0,
+        "killed_leftovers": 0,
+        "lock_files": [],
+        "detail": ""
+      },
+      "pack": {
+        "files": 169,
+        "bytes": 1039711,
+        "content_sha256": "00c1d287d541330bfbbc40b8d7634624455d2822f137b23480e4446056bf5c58"
+      },
+      "receipt_keys": [
+        "boot_id",
+        "build",
+        "clean",
+        "closed_at",
+        "engine",
+        "fencing_token",
+        "identity_checksum",
+        "profile_id",
+        "reason",
+        "receipt_version",
+        "runtime_id"
+      ]
+    },
+    {
+      "step": "ready_after_r4",
+      "ok": true,
+      "t": 79.1,
+      "state": "ready"
+    },
+    {
+      "step": "runtime_d_started_from_full_r4",
+      "ok": true,
+      "t": 86.7,
+      "restore": {
+        "head": 4,
+        "full_rev": 4,
+        "full_format": "chromium-user-data/v1",
+        "overlay": false,
+        "unpacked": {
+          "files": 169,
+          "bytes": 1039711,
+          "content_sha256": "00c1d287d541330bfbbc40b8d7634624455d2822f137b23480e4446056bf5c58"
+        }
+      }
+    },
+    {
+      "step": "full_r4_kept_the_overlay_state",
+      "ok": true,
+      "t": 89.5,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {
+          "ph_e": "3",
+          "ph_d": "2",
+          "ph_c": "3"
+        },
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        }
+      }
+    },
+    {
+      "step": "final_state_ready",
+      "ok": true,
+      "t": 92.5,
+      "rev": 5,
+      "state": "ready"
+    },
+    {
+      "step": "quarantine_empty",
+      "ok": true,
+      "t": 92.5
+    }
+  ],
+  "revisions": [
+    {
+      "rev": 0,
+      "kind": "initial",
+      "format": "initial-empty/v1",
+      "base_full_rev": null,
+      "size": 16,
+      "has_receipt": false,
+      "ciphertext_sha256": "c248e147e2e16bc94c6cf230391f02884122866d3301a348fd49491ff7a48dd5"
+    },
+    {
+      "rev": 1,
+      "kind": "checkpoint",
+      "format": "storage-state/v1",
+      "base_full_rev": 0,
+      "size": 916,
+      "has_receipt": false,
+      "ciphertext_sha256": "549f83d1edb8087e09da62a81aade07bafd466cc323889f250ad1c8fe09a43d8"
+    },
+    {
+      "rev": 2,
+      "kind": "close",
+      "format": "chromium-user-data/v1",
+      "base_full_rev": null,
+      "size": 1331216,
+      "has_receipt": true,
+      "ciphertext_sha256": "647ce8c9610557c0d2ec7c26d71f0ca94d8b5a90456f81cf8f365ad0aa4a9884"
+    },
+    {
+      "rev": 3,
+      "kind": "checkpoint",
+      "format": "storage-state/v1",
+      "base_full_rev": 2,
+      "size": 916,
+      "has_receipt": false,
+      "ciphertext_sha256": "c43f209105b6e893a7452cec864b8188ab6ba7cddcccfe8fc6248cc20423ac5f"
+    },
+    {
+      "rev": 4,
+      "kind": "close",
+      "format": "chromium-user-data/v1",
+      "base_full_rev": null,
+      "size": 1402896,
+      "has_receipt": true,
+      "ciphertext_sha256": "1043cd4fd4bc24390a73193462cc558c129fd1d49f2d72f2f81c06f152cc74d5"
+    },
+    {
+      "rev": 5,
+      "kind": "close",
+      "format": "chromium-user-data/v1",
+      "base_full_rev": null,
+      "size": 1413136,
+      "has_receipt": true,
+      "ciphertext_sha256": "46596dd0565868d2c9cee75371af7737a57b536791f9d68defe1828159b57dc3"
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "7da620a2-5365-4d81-aa88-d0dcf062e422",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 2,
+        "operation_id": "3456b181-2aed-4d58-bad5-503d2f2e581e"
+      }
+    },
+    {
+      "id": "31284f82-44a5-4ed7-a9cd-eeb52568a97e",
+      "state": "stopped",
+      "data_state": "accepted_loss",
+      "data_resolution": {
+        "by": "4b46d569-0a76-4d8d-a697-fb89547e62ed",
+        "head": 3,
+        "note": "S1.7: keep r3, lose changes after it"
+      }
+    },
+    {
+      "id": "654594f3-d494-4a63-bb0e-3044d6205735",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 4,
+        "operation_id": "d08b5b88-35c7-49bd-a17b-28156b217009"
+      }
+    },
+    {
+      "id": "162bedc7-5ca3-4131-a3fe-9bd07f5871e8",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 5,
+        "operation_id": "21e5f032-67af-49c1-a926-41e2dfefdd52"
+      }
+    }
+  ],
+  "dumps": {
+    "a_before_checkpoint": {
+      "cookies": {
+        "ph_a": "1",
+        "ph_b": "1",
+        "ph_c": "1"
+      },
+      "localStorage": {
+        "ph_a": "1",
+        "ph_b": "1",
+        "ph_c": "1"
+      },
+      "indexedDB": {
+        "a": "1",
+        "b": "1",
+        "c": "1"
+      }
+    },
+    "a_before_close": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_a": "2",
+        "ph_d": "2",
+        "ph_c": "1"
+      },
+      "indexedDB": {
+        "a": "2",
+        "c": "1",
+        "d": "2"
+      }
+    },
+    "b_after_restore": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_a": "2",
+        "ph_d": "2",
+        "ph_c": "1"
+      },
+      "indexedDB": {
+        "a": "2",
+        "c": "1",
+        "d": "2"
+      }
+    },
+    "b_at_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "3"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      }
+    },
+    "b_lost_after_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_e": "3",
+        "ph_f": "4",
+        "ph_c": "4"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "4",
+        "ph_f": "4"
+      },
+      "indexedDB": {
+        "c": "4",
+        "d": "2",
+        "e": "3",
+        "f": "4"
+      }
+    },
+    "c_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "3"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      }
+    },
+    "d_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "3"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      }
+    }
+  },
+  "quarantine_left": 0,
+  "quarantine_scan_errors": [],
+  "all_pass": true
+}

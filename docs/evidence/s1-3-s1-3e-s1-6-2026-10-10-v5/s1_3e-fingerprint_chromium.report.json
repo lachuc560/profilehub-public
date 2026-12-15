@@ -1,0 +1,1264 @@
+{
+  "label": "DEV · TEST-SITE · real coordinator + S3 (SeaweedFS) + agent + runtime containers",
+  "engine": "fingerprint_chromium",
+  "build": "fingerprint_chromium@148.0.7778.215+a1",
+  "image": "ph-runtime-fpchromium:dev-amd64",
+  "image_id": "sha256:9e7c2175fe150201a129575caf78370e3aff0c300952d9c05950bbb4b45ead40",
+  "image_source_sha256": "7f1bcb5e4645a50ee9d5ff0cf318cce1bbe23bd59bbf079d43ab3ba70f73af11",
+  "generated_at": "2026-10-10T15:31:10+0700",
+  "duration_s": 149.0,
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "parameters": {
+    "ttl_s": 30,
+    "margin_s": 8.0,
+    "renew_every_s": 10.0,
+    "store": "SeaweedFS S3 (DEV stand-in for R2), conditional create, read-back sha256"
+  },
+  "network": {
+    "phslice-site": {
+      "phslice-ext": "172.26.0.2"
+    },
+    "phslice-proxy": {
+      "phslice-ext": "172.26.0.3",
+      "phslice-int": "172.25.0.2"
+    }
+  },
+  "steps": [
+    {
+      "step": "r0_initial_empty_committed",
+      "ok": true,
+      "t": 3.9,
+      "rev": 0
+    },
+    {
+      "step": "runtime_a_started_from_r0",
+      "ok": true,
+      "t": 12.1,
+      "restore": {
+        "head": 0,
+        "full_rev": 0,
+        "full_format": "initial-empty/v1",
+        "overlay": false,
+        "unpacked": "empty profile (r0)"
+      },
+      "networks_at_started": [
+        "phs-isolated"
+      ],
+      "preflight": {
+        "ok": true,
+        "probe": "http://phslice-site:8000/_egress",
+        "scope": "dev_fixture",
+        "egress_in": [
+          "172.26.0.3"
+        ],
+        "egress_not_in": [],
+        "status": 200,
+        "egress_ip": "172.26.0.3",
+        "ms": 1024
+      }
+    },
+    {
+      "step": "overlay_checkpoint_r1",
+      "ok": true,
+      "t": 17.7,
+      "rev": 1
+    },
+    {
+      "step": "runtime_a_has_updates_deletion_extra_db_second_origin_and_sw",
+      "ok": true,
+      "t": 38.0,
+      "dump": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_a": "2",
+          "ph_d": "2",
+          "ph_c": "1"
+        },
+        "indexedDB": {
+          "a": "2",
+          "c": "1",
+          "d": "2"
+        },
+        "databases": [
+          "phkv",
+          "phold"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_o2": "1"
+        },
+        "indexedDB": {
+          "o2": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_loopback": {
+        "cookies": {},
+        "localStorage": {
+          "ph_lb": "1"
+        },
+        "indexedDB": {
+          "lb": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": 1
+      }
+    },
+    {
+      "step": "clean_close_full_r2_with_bound_receipt",
+      "ok": true,
+      "t": 40.9,
+      "rev": 2,
+      "data_state": "final_committed",
+      "close": {
+        "reason": "requested",
+        "clean": true,
+        "browser_exited": true,
+        "leftover_processes": 0,
+        "killed_leftovers": 0,
+        "lock_files": [],
+        "detail": "",
+        "startup_settled": true
+      },
+      "pack": {
+        "files": 161,
+        "bytes": 1032549,
+        "content_sha256": "e5644b84c56271df1ddbfb2af6534c3dbb8e330efda397ff481c7ba454466948"
+      },
+      "receipt_keys": [
+        "boot_id",
+        "build",
+        "clean",
+        "closed_at",
+        "engine",
+        "fencing_token",
+        "identity_checksum",
+        "profile_id",
+        "reason",
+        "receipt_version",
+        "runtime_id"
+      ]
+    },
+    {
+      "step": "stop_proof_then_ready",
+      "ok": true,
+      "t": 41.0,
+      "state": "ready",
+      "withheld": null
+    },
+    {
+      "step": "pack_refuses_another_runs_receipt",
+      "ok": true,
+      "t": 42.0,
+      "error": "clean-close receipt does not belong to this close: runtime_id differs"
+    },
+    {
+      "step": "tampered_object_refused",
+      "ok": true,
+      "t": 42.2,
+      "reason": "downloaded object does not match the committed digest"
+    },
+    {
+      "step": "identity_mismatch_refused",
+      "ok": true,
+      "t": 43.4,
+      "reason": "inner manifest identity differs from the profile"
+    },
+    {
+      "step": "runtime_b_started_from_full_r2_on_new_volume",
+      "ok": true,
+      "t": 52.7,
+      "restore": {
+        "head": 2,
+        "full_rev": 2,
+        "full_format": "chromium-user-data/v1",
+        "overlay": false,
+        "unpacked": {
+          "files": 161,
+          "bytes": 1032549,
+          "content_sha256": "e5644b84c56271df1ddbfb2af6534c3dbb8e330efda397ff481c7ba454466948"
+        }
+      }
+    },
+    {
+      "step": "handoff_restored_everything",
+      "ok": true,
+      "t": 62.6,
+      "dump": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_a": "2",
+          "ph_d": "2",
+          "ph_c": "1"
+        },
+        "indexedDB": {
+          "a": "2",
+          "c": "1",
+          "d": "2"
+        },
+        "databases": [
+          "phkv",
+          "phold"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_o2": "1"
+        },
+        "indexedDB": {
+          "o2": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_loopback": {
+        "cookies": {},
+        "localStorage": {
+          "ph_lb": "1"
+        },
+        "indexedDB": {
+          "lb": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": 1
+      }
+    },
+    {
+      "step": "overlay_checkpoint_r3_after_deleting_a_database_and_an_origin",
+      "ok": true,
+      "t": 78.4,
+      "rev": 3,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {
+          "ph_e": "3",
+          "ph_d": "2",
+          "ph_c": "3"
+        },
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {},
+        "indexedDB": {},
+        "databases": [],
+        "service_workers": -1
+      }
+    },
+    {
+      "step": "crash_after_checkpoint_is_recovery_required",
+      "ok": true,
+      "t": 88.7,
+      "state": "recovery_required",
+      "withheld": null
+    },
+    {
+      "step": "no_start_while_unresolved",
+      "ok": true,
+      "t": 88.7,
+      "refused": "not_ready"
+    },
+    {
+      "step": "admin_accepts_head_r3",
+      "ok": true,
+      "t": 88.7,
+      "state": "ready"
+    },
+    {
+      "step": "runtime_c_started_from_full_plus_overlay_behind_the_network_gate",
+      "ok": true,
+      "t": 103.5,
+      "restore": {
+        "head": 3,
+        "full_rev": 2,
+        "full_format": "chromium-user-data/v1",
+        "overlay": true,
+        "unpacked": {
+          "files": 161,
+          "bytes": 1032549,
+          "content_sha256": "e5644b84c56271df1ddbfb2af6534c3dbb8e330efda397ff481c7ba454466948"
+        },
+        "overlay_summary": {
+          "cookies": 3,
+          "origins": [
+            "http://phslice-site:8000",
+            "http://127.0.0.1:18765"
+          ]
+        }
+      },
+      "overlay_applied": {
+        "cookies": 3,
+        "origins": [
+          "http://127.0.0.1:18765",
+          "http://phslice-site:8000"
+        ],
+        "cleared": [],
+        "verified": true,
+        "service_worker_bypass": "cdp bypass",
+        "storage_reset": 3,
+        "apply_launch": "service_workers=block"
+      },
+      "networks_at_started": [
+        "phs-isolated"
+      ],
+      "site_requests_before_gate": [],
+      "site_requests_gate_to_ready": [
+        {
+          "path": "/_egress",
+          "peer": "172.26.0.3"
+        }
+      ],
+      "preflight": {
+        "ok": true,
+        "probe": "http://phslice-site:8000/_egress",
+        "scope": "dev_fixture",
+        "egress_in": [
+          "172.26.0.3"
+        ],
+        "egress_not_in": [],
+        "status": 200,
+        "egress_ip": "172.26.0.3",
+        "ms": 998
+      }
+    },
+    {
+      "step": "overlay_restored_exactly_the_checkpoint_including_deleted_database_and_origin",
+      "ok": true,
+      "t": 108.9,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {
+          "ph_e": "3",
+          "ph_d": "2",
+          "ph_c": "3"
+        },
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {},
+        "indexedDB": {},
+        "databases": [],
+        "service_workers": -1
+      }
+    },
+    {
+      "step": "service_worker_from_the_full_is_kept_and_its_origin_restored",
+      "ok": true,
+      "t": 113.3,
+      "dump_loopback": {
+        "cookies": {},
+        "localStorage": {
+          "ph_lb": "2"
+        },
+        "indexedDB": {
+          "lb": "2"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": 1
+      }
+    },
+    {
+      "step": "blocked_idb_helper_probe_fails_closed",
+      "ok": true,
+      "t": 123.2,
+      "origin": "http://phslice-site:8001",
+      "outcome": "rejected:delete phhold: blocked",
+      "database_still_present": true,
+      "cleanup": "dropdb-done"
+    },
+    {
+      "step": "sandbox_diagnostics_recorded",
+      "ok": true,
+      "t": 125.6,
+      "summary": {
+        "processes": 11,
+        "own_user_namespace": 7,
+        "extra_seccomp_filters": 0,
+        "no_new_privs": 11,
+        "zero_capabilities": 10,
+        "capabilities_in_own_user_namespace": 1,
+        "capabilities_in_runner_user_namespace": 0,
+        "apparmor": [
+          "unreadable:OSError:22"
+        ]
+      },
+      "runner": {
+        "status": {
+          "Name": "python",
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "CapPrm": "0000000000000000",
+          "CapEff": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1"
+        },
+        "ns": {
+          "user": "user:[4026531837]",
+          "pid": "pid:[4026534862]",
+          "net": "net:[4026534864]",
+          "mnt": "mnt:[4026534859]",
+          "ipc": "ipc:[4026534861]"
+        },
+        "apparmor": "unreadable:OSError:22"
+      },
+      "processes": [
+        {
+          "pid": 237,
+          "type": "main",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": null,
+          "own_user_namespace": false,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "args": [
+            "/opt/fpchromium/ungoogled-chromium-148.0.7778.215-1-x86_64_linux/chrome",
+            "--disable-field-trial-config",
+            "--disable-background-networking",
+            "--disable-breakpad",
+            "--disable-client-side-phishing-detection",
+            "--disable-component-update",
+            "--no-default-browser-check",
+            "--disable-dev-shm-usage",
+            "--disable-edgeupdater",
+            "--enable-features=CDPScreenshotNewSurface",
+            "--allow-pre-commit-input",
+            "--disable-hang-monitor",
+            "--disable-prompt-on-repost",
+            "--disable-updater-scheduler",
+            "--metrics-recording-only",
+            "--no-first-run",
+            "[redacted]",
+            "--use-mock-keychain",
+            "--no-service-autorun",
+            "--export-tagged-pdf",
+            "--disable-search-engine-choice-screen",
+            "--unsafely-disable-devtools-self-xss-warnings",
+            "--edge-skip-compat-layer-relaunch",
+            "--disable-infobars",
+            "--disable-search-engine-choice-screen",
+            "--enable-unsafe-swiftshader",
+            "--fingerprint=814266167",
+            "--fingerprint-platform=windows",
+            "--fingerprint-platform-version=19.0.0",
+            "--fingerprint-brand=Chrome",
+            "--fingerprint-hardware-concurrency=16",
+            "--timezone=America/New_York",
+            "--lang=en-US",
+            "--accept-lang=en-US,en",
+            "--proxy-server=http://127.0.0.1:39707",
+            "--no-first-run",
+            "--no-default-browser-check",
+            "--hide-crash-restore-bubble",
+            "[redacted]",
+            "--start-maximized",
+            "--user-data-dir=/run/ph/profile",
+            "--remote-debugging-pipe",
+            "about:blank"
+          ]
+        },
+        {
+          "pid": 243,
+          "type": "zygote",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": null,
+          "own_user_namespace": false,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "args": [
+            "/opt/fpchromium/ungoogled-chromium-148.0.7778.215-1-x86_64_linux/chrome",
+            "--type=zygote",
+            "--no-zygote-sandbox",
+            "--crashpad-handler-pid=0",
+            "--enable-crash-reporter=,",
+            "--user-data-dir=/run/ph/profile",
+            "--change-stack-guard-on-fork=enable"
+          ]
+        },
+        {
+          "pid": 245,
+          "type": "zygote",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/fpchromium/ungoogled-chromium-148.0.7778.215-1-x86_64_linux/chrome",
+            "--type=zygote",
+            "--crashpad-handler-pid=0",
+            "--enable-crash-reporter=,",
+            "--user-data-dir=/run/ph/profile",
+            "--change-stack-guard-on-fork=enable"
+          ]
+        },
+        {
+          "pid": 248,
+          "type": "zygote",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000200000",
+          "CapPrm": "0000000000200000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/fpchromium/ungoogled-chromium-148.0.7778.215-1-x86_64_linux/chrome",
+            "--type=zygote",
+            "--crashpad-handler-pid=0",
+            "--enable-crash-reporter=,",
+            "--user-data-dir=/run/ph/profile",
+            "--change-stack-guard-on-fork=enable"
+          ]
+        },
+        {
+          "pid": 273,
+          "type": "utility",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": null,
+          "own_user_namespace": false,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "args": [
+            "/proc/self/exe",
+            "--type=utility",
+            "--utility-sub-type=network.mojom.NetworkService",
+            "--lang=en-US",
+            "--service-sandbox-type=none",
+            "--disable-dev-shm-usage",
+            "--crashpad-handler-pid=0",
+            "--enable-crash-reporter=,",
+            "--user-data-dir=/run/ph/profile",
+            "--change-stack-guard-on-fork=enable",
+            "--shared-files=v8_context_snapshot_data:100",
+            "--metrics-shmem-handle=4,i,10370138222560953570,4081774517339754845,524288",
+            "--field-trial-handle=3,i,489970902439719972,15469753454185500377,262144",
+            "--enable-features=CDPScreenshotNewSurface",
+            "--variations-seed-version",
+            "--pseudonymization-salt-handle=7,i,4804879784932131829,5463395225575914572,4",
+            "--trace-process-track-uuid=3190708989122997041"
+          ]
+        },
+        {
+          "pid": 308,
+          "type": "zygote",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/fpchromium/ungoogled-chromium-148.0.7778.215-1-x86_64_linux/chrome",
+            "--type=zygote",
+            "--crashpad-handler-pid=0",
+            "--enable-crash-reporter=,",
+            "--user-data-dir=/run/ph/profile",
+            "--change-stack-guard-on-fork=enable"
+          ]
+        },
+        {
+          "pid": 326,
+          "type": "zygote",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/fpchromium/ungoogled-chromium-148.0.7778.215-1-x86_64_linux/chrome",
+            "--type=zygote",
+            "--crashpad-handler-pid=0",
+            "--enable-crash-reporter=,",
+            "--user-data-dir=/run/ph/profile",
+            "--change-stack-guard-on-fork=enable"
+          ]
+        },
+        {
+          "pid": 377,
+          "type": "zygote",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": null,
+          "own_user_namespace": false,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "args": [
+            "/opt/fpchromium/ungoogled-chromium-148.0.7778.215-1-x86_64_linux/chrome",
+            "--type=zygote",
+            "--no-zygote-sandbox",
+            "--crashpad-handler-pid=0",
+            "--enable-crash-reporter=,",
+            "--user-data-dir=/run/ph/profile",
+            "--change-stack-guard-on-fork=enable"
+          ]
+        },
+        {
+          "pid": 415,
+          "type": "zygote",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/fpchromium/ungoogled-chromium-148.0.7778.215-1-x86_64_linux/chrome",
+            "--type=zygote",
+            "--crashpad-handler-pid=0",
+            "--enable-crash-reporter=,",
+            "--user-data-dir=/run/ph/profile",
+            "--change-stack-guard-on-fork=enable"
+          ]
+        },
+        {
+          "pid": 484,
+          "type": "zygote",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/fpchromium/ungoogled-chromium-148.0.7778.215-1-x86_64_linux/chrome",
+            "--type=zygote",
+            "--crashpad-handler-pid=0",
+            "--enable-crash-reporter=,",
+            "--user-data-dir=/run/ph/profile",
+            "--change-stack-guard-on-fork=enable"
+          ]
+        },
+        {
+          "pid": 521,
+          "type": "zygote",
+          "apparmor": "unreadable:OSError:22",
+          "uid_map": "10001      10001          1",
+          "own_user_namespace": true,
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "NoNewPrivs": "1",
+          "Seccomp": "2",
+          "Seccomp_filters": "1",
+          "CapEff": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "args": [
+            "/opt/fpchromium/ungoogled-chromium-148.0.7778.215-1-x86_64_linux/chrome",
+            "--type=zygote",
+            "--crashpad-handler-pid=0",
+            "--enable-crash-reporter=,",
+            "--user-data-dir=/run/ph/profile",
+            "--change-stack-guard-on-fork=enable"
+          ]
+        }
+      ],
+      "chrome_sandbox_page": "Sandbox Status\nLayer 1 Sandbox\tNamespace\nPID namespaces\tYes\nNetwork namespaces\tYes\nSeccomp-BPF sandbox\tNo\nSeccomp-BPF sandbox supports TSYNC\tNo\nPtrace Protection with Yama LSM (Broker)\tNo\nPtrace Protection with Yama LSM (Non-broker)\tNo\n\nYou are NOT adequately sandboxed."
+    },
+    {
+      "step": "clean_close_full_r4",
+      "ok": true,
+      "t": 131.0,
+      "rev": 4,
+      "close": {
+        "reason": "requested",
+        "clean": true,
+        "browser_exited": true,
+        "leftover_processes": 0,
+        "killed_leftovers": 0,
+        "lock_files": [],
+        "detail": "",
+        "startup_settled": true
+      },
+      "pack": {
+        "files": 189,
+        "bytes": 1068043,
+        "content_sha256": "3fde2cbb3907e002a643747ff46ef968811d383c63dbb3b5c0133cd7fca15c8f"
+      },
+      "receipt_keys": [
+        "boot_id",
+        "build",
+        "clean",
+        "closed_at",
+        "engine",
+        "fencing_token",
+        "identity_checksum",
+        "profile_id",
+        "reason",
+        "receipt_version",
+        "runtime_id"
+      ]
+    },
+    {
+      "step": "ready_after_r4",
+      "ok": true,
+      "t": 131.2,
+      "state": "ready"
+    },
+    {
+      "step": "runtime_d_started_from_full_r4",
+      "ok": true,
+      "t": 140.4,
+      "restore": {
+        "head": 4,
+        "full_rev": 4,
+        "full_format": "chromium-user-data/v1",
+        "overlay": false,
+        "unpacked": {
+          "files": 189,
+          "bytes": 1068043,
+          "content_sha256": "3fde2cbb3907e002a643747ff46ef968811d383c63dbb3b5c0133cd7fca15c8f"
+        }
+      }
+    },
+    {
+      "step": "full_r4_kept_the_restored_checkpoint_state",
+      "ok": true,
+      "t": 145.8,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {
+          "ph_e": "3",
+          "ph_d": "2",
+          "ph_c": "3"
+        },
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {},
+        "indexedDB": {},
+        "databases": [],
+        "service_workers": -1
+      }
+    },
+    {
+      "step": "final_state_ready",
+      "ok": true,
+      "t": 148.7,
+      "rev": 5,
+      "state": "ready"
+    },
+    {
+      "step": "quarantine_empty",
+      "ok": true,
+      "t": 148.7
+    }
+  ],
+  "revisions": [
+    {
+      "rev": 0,
+      "kind": "initial",
+      "format": "initial-empty/v1",
+      "base_full_rev": null,
+      "size": 16,
+      "has_receipt": false,
+      "ciphertext_sha256": "bcf2c0a8cb97ef43e7ba9b13da16f9620a7b3eabf17227e70e5c07f50c515c00"
+    },
+    {
+      "rev": 1,
+      "kind": "checkpoint",
+      "format": "storage-state/v1",
+      "base_full_rev": 0,
+      "size": 916,
+      "has_receipt": false,
+      "ciphertext_sha256": "7b06ff78ca1818357e7210471a1190ed132132378a76d1031ddb86556b40844d"
+    },
+    {
+      "rev": 2,
+      "kind": "close",
+      "format": "chromium-user-data/v1",
+      "base_full_rev": null,
+      "size": 1392656,
+      "has_receipt": true,
+      "ciphertext_sha256": "035d13900deac56f8798cf505ce0ee29fa7d084c9a01a22b5d9cbedd746ec63c"
+    },
+    {
+      "rev": 3,
+      "kind": "checkpoint",
+      "format": "storage-state/v1",
+      "base_full_rev": 2,
+      "size": 1161,
+      "has_receipt": false,
+      "ciphertext_sha256": "386cd74f0ca2d914132630b8bfafac50d444ede09bbc2891d35852c97652abd9"
+    },
+    {
+      "rev": 4,
+      "kind": "close",
+      "format": "chromium-user-data/v1",
+      "base_full_rev": null,
+      "size": 1474576,
+      "has_receipt": true,
+      "ciphertext_sha256": "b13b01a46b247698cd2303bcc0e283b0e3fdd8519cdd0271e15537fb8cafdd56"
+    },
+    {
+      "rev": 5,
+      "kind": "close",
+      "format": "chromium-user-data/v1",
+      "base_full_rev": null,
+      "size": 1495056,
+      "has_receipt": true,
+      "ciphertext_sha256": "ddfbe4fba102d9c618548ded5168d46dd4fea20e2a0beb48af88e6f44d965675"
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "773ceb24-fb33-4e31-aa6a-93a4a1e6dffa",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 2,
+        "operation_id": "3cbb961e-53c9-4731-9967-6f912d81c3d1"
+      }
+    },
+    {
+      "id": "3c2dcb8e-1c63-4dc6-a774-d46e123c7702",
+      "state": "stopped",
+      "data_state": "accepted_loss",
+      "data_resolution": {
+        "by": "7daf95f5-8677-42ef-96c5-c75d02f8f9fe",
+        "head": 3,
+        "note": "S1.3E: keep r3, lose changes after it"
+      }
+    },
+    {
+      "id": "59552e6c-14a1-47f4-86ca-13b57758a44e",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 4,
+        "operation_id": "a9867831-13d8-42f4-8e49-152e01b491ef"
+      }
+    },
+    {
+      "id": "be8db810-d602-4025-abd0-4ee953633224",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 5,
+        "operation_id": "7211256c-6569-442e-8447-9165d3aea05c"
+      }
+    }
+  ],
+  "dumps": {
+    "a_before_checkpoint": {
+      "cookies": {
+        "ph_a": "1",
+        "ph_b": "1",
+        "ph_c": "1"
+      },
+      "localStorage": {
+        "ph_a": "1",
+        "ph_b": "1",
+        "ph_c": "1"
+      },
+      "indexedDB": {
+        "a": "1",
+        "b": "1",
+        "c": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "a_before_close": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_a": "2",
+        "ph_d": "2",
+        "ph_c": "1"
+      },
+      "indexedDB": {
+        "a": "2",
+        "c": "1",
+        "d": "2"
+      },
+      "databases": [
+        "phkv",
+        "phold"
+      ],
+      "service_workers": -1
+    },
+    "a2_before_close": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_o2": "1"
+      },
+      "indexedDB": {
+        "o2": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "alb_before_close": {
+      "cookies": {},
+      "localStorage": {
+        "ph_lb": "1"
+      },
+      "indexedDB": {
+        "lb": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": 1
+    },
+    "b_after_restore": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_a": "2",
+        "ph_d": "2",
+        "ph_c": "1"
+      },
+      "indexedDB": {
+        "a": "2",
+        "c": "1",
+        "d": "2"
+      },
+      "databases": [
+        "phkv",
+        "phold"
+      ],
+      "service_workers": -1
+    },
+    "b2_after_restore": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_o2": "1"
+      },
+      "indexedDB": {
+        "o2": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "blb_after_restore": {
+      "cookies": {},
+      "localStorage": {
+        "ph_lb": "1"
+      },
+      "indexedDB": {
+        "lb": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": 1
+    },
+    "b_at_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "3"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "b2_at_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {},
+      "databases": [],
+      "service_workers": -1
+    },
+    "b_lost_after_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_e": "3",
+        "ph_f": "4",
+        "ph_c": "4"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "4",
+        "ph_f": "4"
+      },
+      "indexedDB": {
+        "c": "4",
+        "d": "2",
+        "e": "3",
+        "f": "4"
+      },
+      "databases": [
+        "phkv",
+        "phlost"
+      ],
+      "service_workers": -1
+    },
+    "c_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "3"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "c2_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {},
+      "databases": [],
+      "service_workers": -1
+    },
+    "clb_after_restore": {
+      "cookies": {},
+      "localStorage": {
+        "ph_lb": "2"
+      },
+      "indexedDB": {
+        "lb": "2"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": 1
+    },
+    "c_before_close": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "3"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "d_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "3"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "d2_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {},
+      "databases": [],
+      "service_workers": -1
+    }
+  },
+  "quarantine_left": 0,
+  "quarantine_scan_errors": [],
+  "all_pass": true
+}

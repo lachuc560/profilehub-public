@@ -1,0 +1,32 @@
+# S1b: tiêu chí nghiệm thu worker native (theo REVIEW_V6 §6, bổ sung REVIEW_V7 §3–4; REVIEW_V8 chấp nhận contract probe)
+
+Bảng dưới là acceptance của S1b. Mỗi gate chấm **riêng từng engine, build và worker class**. Kết quả DEV trên Mac (arm64 native và amd64 giả lập) chỉ là bằng chứng DEV, không thay cho gate nào ở đây. `all_pass` của một bộ test không ghi đè kết quả sandbox. Mock/spike không gộp với production thành một con số pass.
+
+Mọi gói kết quả S1b phải ghi:
+- lệnh đã chạy, timestamp, môi trường (OS/kernel/arch, worker class);
+- image id + `ph.source_sha256` + source manifest;
+- expected / actual, raw output;
+- **mục chưa chạy** và lý do.
+
+## Gate và trạng thái (10/10/2026, sau REVIEW_V7)
+
+| Gate | Evidence tối thiểu | Điều kiện đạt | Đã có / còn chờ |
+| --- | --- | --- | --- |
+| **Build/source và worker class** | Build sạch từ source + lock đã định danh; build log, source manifest/digest, image digest, executable/version/hash của engine, OS/kernel/arch, cấu hình security | Hai engine chạy native x86_64 đúng worker class; mapping input → image → report nhất quán. Không đòi image hash y hệt một lần build trước (chưa có reproducible build byte-for-byte) | Có: `runtime/build.sh` ghim archive bằng SHA-256 (`runtime/engines.lock`), label `ph.source_sha256` + `ph.target`, `runtime/source_digest.py` tính lại được từ gói. **Chờ:** VPS x86_64, build lại từ môi trường sạch |
+| **Fencing / clock / restart thật** | S1.6 trên Linux: CLOCK_BOOTTIME + boot ID ở agent; coordinator/DB restart, agent SIGSTOP/SIGKILL, reboot và suspend/resume thật nơi hạ tầng hỗ trợ | Không có hai runtime vận hành cùng profile; deadline quá hạn không hồi sinh; Docker UNKNOWN không thành death proof; stop proof không tự Ready khi dữ liệu chưa resolve. Có timeline + packet/site log, ghi sai số đo và grace của watchdog. Shim không được gọi là suspend thật | Có (DEV): S1.6 22 kịch bản, hai engine. **Chờ:** VPS; thêm kịch bản coordinator/DB restart, reboot VM, suspend thật |
+| **Session/handoff từng engine** | S1.3E native: full-only và full+overlay sang worker/volume mới; deletion, receipt sai, object sai, identity/build sai; guard trong worker sản phẩm | Ready/recovery đúng trạng thái; dữ liệu đúng hợp đồng checkpoint/full (ADR-003 bảng mất dữ liệu); restore lỗi thì không start, không READY | Có (DEV): S1.3E 26 bước, hai engine; guard trong `agent/restore.py`, `runtime/snapshot.py`. **Chờ:** chạy native; nối worker sản phẩm thay spike adapter mà vẫn giữ restore guard, expected receipt, close barrier, network/READY |
+| **Proxy và egress** | Hai proxy thật trong `~/.secrets/profilehub.env`; probe HTTPS qua cùng browser; quan sát egress; thử proxy sai auth, mất kết nối, thiếu probe; **redirect trên probe HTTPS thật (REVIEW_V7 §3):** HTTPS 302 → HTTPS cùng host, HTTPS 302 → HTTP (listener HTTP phải ghi 0 request), HTTPS → HTTP → HTTPS; danh sách lối ra trực tiếp của worker đủ IPv4 **và** IPv6 cho `egress_ip_not_in`; đo trước gate và đường egress ngoài proxy | Proxy/probe lỗi thì không READY, không fallback đi thẳng; mọi redirect của probe đều fail và đích redirect không nhận request; chỉ traffic đúng policy. HTTP 200 trên TEST-SITE không phải bằng chứng egress production. `egress_ip_not_in` một mình chỉ chứng minh IP không nằm trong danh sách trực tiếp, không xác nhận đúng nhà cung cấp proxy | **Có (code):** preflight bắt buộc ở runner (`runtime/preflight.py`). Production chỉ HTTPS, bắt buộc egress kỳ vọng (`egress_ip_in` / `egress_ip_not_in`). Thiếu probe thì từ chối trước khi có browser. DEV fixture HTTP chỉ nhận khi `PH_DEPLOYMENT=dev`. Probe gọi bằng `fetch` với `redirect: "manual"`, không bao giờ đi theo redirect (V7-01). Có test thiếu probe/sai cấu hình/proxy hỏng/egress sai/redirect (pytest) và 6 kịch bản S1.6 browser thật (3 ca cũ + 3 ca redirect qua HTTP fixture). **Chờ:** proxy thật, endpoint probe HTTPS (domain Cloudflare), ba ca redirect trên HTTPS thật (DEV không có TLS tin cậy mà không tắt kiểm chứng chỉ), đo egress ngoài proxy trên VPS |
+| **Sandbox / AppArmor** | Theo §5: per-process role + raw command line, UID/GID, CapEff, NoNewPrivs, seccomp mode/filter count, namespace so với runner, uid_map, AppArmor effective + log, `chrome://sandbox`, launch flags thật | Đạt riêng từng engine/build/worker. Chromium có seccomp-BPF của browser hiệu lực, không còn cảnh báo "inadequately sandboxed". AppArmor phải chứng minh profile hiệu lực + log; `not_present` hay `unreadable:*` là **thiếu dữ liệu, không phải PASS**. Role từ argv (vd `zygote` sau fork) phải đối chiếu với trang sandbox của browser, không chỉ tên. Không giảm isolation để pass (cấm `--no-sandbox`, privileged, SYS_ADMIN, tắt AppArmor toàn host) | **Có (code):** `/ph/sandbox` thu đủ các trường trên, tách capability trong user namespace riêng với capability trong namespace của runner. DEV: Camoufox có bằng chứng tốt; fingerprint-chromium giả lập **FAIL**. **Chờ:** đo native x86_64 + AppArmor Ubuntu 24.04. Chromium native vẫn thiếu seccomp-BPF thì engine/build/worker đó giữ experimental |
+| **Object store production** | Nếu dùng R2: conditional PUT, retry trùng, digest đọc lại, lỗi auth/mạng, resume operation đang chờ | Lỗi HEAD không thành NotFound; không ghi đè object bất biến; không commit/Ready trước verify; retry giữ operation/artifact đã bound | Có (DEV): SeaweedFS (`test_store.py`, `test_coordinator.py`). **Chờ:** bucket R2 |
+| **Migration V6-01** | Regression nâng Postgres thật (§3) + migration mới | Lịch sử chưa biết không thành never-granted; runtime mới chưa grant vẫn xử lý đúng | **Closed (REVIEW_V7):** migration `0006_review_v6.sql`, `tests/test_migration_upgrade.py` (9 ca, Postgres thật, trước sửa 6 fail, sau sửa 9 pass), audit `python -m profilehub.cli audit-grant-history` |
+
+## Cần anh chuẩn bị (chưa có thì các phép đo tương ứng ghi Pending)
+
+1. VPS x86_64 Ubuntu 24.04 (worker class đích), có quyền root để cài Docker + AppArmor.
+2. Hai proxy thật, ghi vào `~/.secrets/profilehub.env` (mode 600), không gửi qua chat.
+3. Domain trên Cloudflare cho endpoint probe HTTPS (`https://probe.<domain>/ip` trả **trực tiếp** 2xx `{"ip": "<địa chỉ thấy được>"}`, không redirect, có `Access-Control-Allow-Origin: *`). Bản ghi để DNS-only; nếu đi qua proxy của Cloudflare thì probe phải đọc `CF-Connecting-IP`, không lấy địa chỉ TCP.
+4. Bucket R2 + key, cũng ghi vào file secret.
+
+## Không thuộc điều kiện M2
+
+GC thật, backup/restore M6, UI RPO theo từng loại dữ liệu (cần API phân biệt checkpoint với full) và remote UX nằm ở milestone đã giao. M2 đã được phép tiếp tục, không xin mở lại.

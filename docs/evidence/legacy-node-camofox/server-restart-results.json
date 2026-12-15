@@ -1,0 +1,158 @@
+{
+  "results": [
+    {
+      "run": 1,
+      "health": {
+        "ok": true,
+        "browserConnected": false,
+        "browserRunning": false
+      },
+      "noAuthStatus": 401,
+      "navUA": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+      "navAcceptLang": "en-US,en;q=0.9",
+      "A": {
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "httpUAfetch": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "acceptLang": "en-US,en;q=0.9",
+        "platform": "MacIntel",
+        "oscpu": "Intel Mac OS X 10.15",
+        "hc": 10,
+        "lang": "en-US",
+        "langs": "en-US,en",
+        "tz": "Asia/Ho_Chi_Minh",
+        "tzOffset": -420,
+        "screen": "1728x1117x1728x1041x30",
+        "dpr": 1,
+        "inner": "1728x1026",
+        "outer": "1728x1079",
+        "touch": 0,
+        "histLen": 4,
+        "webglVendor": "Apple",
+        "webglRenderer": "Apple M1, or similar",
+        "canvasHash": "50b9a626",
+        "audioSum": "not_measured_xray",
+        "cookie": "",
+        "ls": null
+      },
+      "B": {
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "httpUAfetch": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "acceptLang": "en-US,en;q=0.9",
+        "platform": "MacIntel",
+        "oscpu": "Intel Mac OS X 10.15",
+        "hc": 10,
+        "lang": "en-US",
+        "langs": "en-US,en",
+        "tz": "Asia/Ho_Chi_Minh",
+        "tzOffset": -420,
+        "screen": "1728x1117x1728x1041x30",
+        "dpr": 1,
+        "inner": "1728x1026",
+        "outer": "1728x1079",
+        "touch": 0,
+        "histLen": 4,
+        "webglVendor": "Apple",
+        "webglRenderer": "Apple M1, or similar",
+        "canvasHash": "e0a169a4",
+        "audioSum": "not_measured_xray",
+        "cookie": "",
+        "ls": null
+      },
+      "rss": {
+        "nodeMb": 177,
+        "browserTreeMb": 1286,
+        "procs": 8
+      }
+    },
+    {
+      "run": 2,
+      "health": {
+        "ok": true,
+        "browserConnected": false,
+        "browserRunning": false
+      },
+      "noAuthStatus": 401,
+      "navUA": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+      "navAcceptLang": "en-US,en;q=0.9",
+      "A": {
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "httpUAfetch": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "acceptLang": "en-US,en;q=0.9",
+        "platform": "MacIntel",
+        "oscpu": "Intel Mac OS X 10.15",
+        "hc": 14,
+        "lang": "en-US",
+        "langs": "en-US,en",
+        "tz": "Asia/Ho_Chi_Minh",
+        "tzOffset": -420,
+        "screen": "1728x1117x1728x1084x30",
+        "dpr": 1,
+        "inner": "1728x1031",
+        "outer": "1728x1084",
+        "touch": 0,
+        "histLen": 5,
+        "webglVendor": "Apple",
+        "webglRenderer": "Apple M1, or similar",
+        "canvasHash": "52c393d2",
+        "audioSum": "not_measured_xray",
+        "cookie": "probe=A",
+        "ls": "A"
+      },
+      "rss": {
+        "nodeMb": 244,
+        "browserTreeMb": 1066,
+        "procs": 7
+      }
+    },
+    {
+      "run": 3,
+      "health": {
+        "ok": true,
+        "browserConnected": false,
+        "browserRunning": false
+      },
+      "noAuthStatus": 401,
+      "navUA": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+      "navAcceptLang": "en-US,en;q=0.9",
+      "A": {
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "httpUAfetch": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:152.0) Gecko/20100101 Firefox/152.0",
+        "acceptLang": "en-US,en;q=0.9",
+        "platform": "MacIntel",
+        "oscpu": "Intel Mac OS X 10.15",
+        "hc": 10,
+        "lang": "en-US",
+        "langs": "en-US,en",
+        "tz": "Asia/Ho_Chi_Minh",
+        "tzOffset": -420,
+        "screen": "1512x982x1512x949x30",
+        "dpr": 1,
+        "inner": "1512x896",
+        "outer": "1512x949",
+        "touch": 0,
+        "histLen": 3,
+        "webglVendor": "Apple",
+        "webglRenderer": "Apple M1, or similar",
+        "canvasHash": "ba6ec8c7",
+        "audioSum": "not_measured_xray",
+        "cookie": "probe=A",
+        "ls": "A"
+      },
+      "rss": {
+        "nodeMb": 216,
+        "browserTreeMb": 1064,
+        "procs": 7
+      }
+    }
+  ],
+  "persistedProfiles": [
+    {
+      "dir": "559aead08264d5795d3909718cdd05ab",
+      "mode": "644"
+    },
+    {
+      "dir": "df7e70e5021544f4834bbee64a9e3789",
+      "mode": "644"
+    }
+  ]
+}

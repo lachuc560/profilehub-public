@@ -1,0 +1,16 @@
+**/node_modules
+**/.venv
+**/.venv-*
+**/__pycache__
+**/*.pyc
+.git
+vendor/foxprofile-upstream
+vendor/camofox-browser/.git
+spikes/**/out
+web/dist/
+.dev/
+data/
+secrets/
+build/
+*.zip
+.DS_Store

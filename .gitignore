@@ -1,0 +1,34 @@
+node_modules/
+spikes/**/out/
+spikes/**/out-*/
+spikes/m2_e2e/dev-stack/
+spikes/**/dev-stack/
+.ruff_cache/
+.agent-scratch/
+*.zip
+.DS_Store
+.dev/
+.venv*/
+**/__pycache__/
+# pinned upstream checkouts (diff only; re-clone at the commits in docs/REUSE_MAP.md)
+vendor/foxprofile-upstream/
+vendor/camofox-browser/
+web/node_modules/
+web/dist/
+
+# 387 MB engine archive: kept in the internal artifact store, not in git
+vendor/shardx/engine/
+vendor/shardx/downloads/
+
+build/
+*.key
+*.pem
+*.dump
+*.sql.gz
+.env
+.env.*
+!.env.example
+deploy/secrets/
+deploy/.env
+/data/
+/secrets/

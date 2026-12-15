@@ -1,0 +1,2685 @@
+{
+  "label": "DEV · TEST-SITE · real coordinator (Postgres) + real runtime containers + real agent processes",
+  "generated_at": "2026-10-10T15:19:39+0700",
+  "duration_s": 366.0,
+  "parameters": {
+    "ttl_s": 12,
+    "margin_s": 4.0,
+    "renew_every_s": 3.0,
+    "heartbeat_ms": 250,
+    "agent_clock": "monotonic (macOS host, DEV only)",
+    "runner_clock": "CLOCK_BOOTTIME (Docker VM), absolute grant deadlines",
+    "clock_map": {
+      "offset_s": -194951.082,
+      "rtt_s": 0.053,
+      "rule": "lower bound of the host->VM offset: runner deadlines err early"
+    },
+    "container_flags": "--cap-drop=ALL --read-only no-new-privileges seccomp=browser-userns internal network"
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "docker_boot_id": "1e9b1cea-97fb-4949-8f84-0ac3218c7054",
+    "site_clock_offset_s": -0.001
+  },
+  "image": "ph-runtime-camoufox:dev-arm64",
+  "image_id": "sha256:514f18c86b9531ce4d04dd9a4d0b63f7050b795ac02642257ae1247abfe588f0",
+  "image_source_sha256": "7f1bcb5e4645a50ee9d5ff0cf318cce1bbe23bd59bbf079d43ab3ba70f73af11",
+  "network": {
+    "phslice-site": {
+      "phslice-ext": "172.26.0.2"
+    },
+    "phslice-proxy": {
+      "phslice-ext": "172.26.0.3",
+      "phslice-int": "172.25.0.2"
+    }
+  },
+  "scenarios": {
+    "normal_renew_and_stop": {
+      "renewals": 7,
+      "grants_pushed": 7,
+      "state_after_stop": "recovery_required",
+      "withheld": null,
+      "pings": 62,
+      "pings_after_stop": 0,
+      "container_absent": true,
+      "networks_at_started": [
+        "phs-isolated"
+      ],
+      "preflight": {
+        "ok": true,
+        "probe": "http://phslice-site:8000/_egress",
+        "scope": "dev_fixture",
+        "egress_in": [
+          "172.26.0.3"
+        ],
+        "egress_not_in": [],
+        "status": 200,
+        "egress_ip": "172.26.0.3",
+        "ms": 370
+      },
+      "sandbox": {
+        "summary": {
+          "processes": 7,
+          "own_user_namespace": 5,
+          "extra_seccomp_filters": 5,
+          "no_new_privs": 7,
+          "zero_capabilities": 7,
+          "capabilities_in_own_user_namespace": 0,
+          "capabilities_in_runner_user_namespace": 0,
+          "apparmor": [
+            "unreadable:OSError:22"
+          ]
+        },
+        "runner": {
+          "status": {
+            "Name": "python",
+            "Uid": "10001\t10001\t10001\t10001",
+            "Gid": "10001\t10001\t10001\t10001",
+            "CapPrm": "0000000000000000",
+            "CapEff": "0000000000000000",
+            "CapBnd": "0000000000000000",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Seccomp_filters": "1"
+          },
+          "ns": {
+            "user": "user:[4026531837]",
+            "pid": "pid:[4026534862]",
+            "net": "net:[4026534864]",
+            "mnt": "mnt:[4026534859]",
+            "ipc": "ipc:[4026534861]"
+          },
+          "apparmor": "unreadable:OSError:22"
+        },
+        "processes": [
+          {
+            "pid": 48,
+            "type": "main",
+            "apparmor": "unreadable:OSError:22",
+            "uid_map": null,
+            "own_user_namespace": false,
+            "Uid": "10001\t10001\t10001\t10001",
+            "Gid": "10001\t10001\t10001\t10001",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Seccomp_filters": "1",
+            "CapEff": "0000000000000000",
+            "CapPrm": "0000000000000000",
+            "CapBnd": "0000000000000000",
+            "args": [
+              "/opt/camoufox/camoufox-bin",
+              "-no-remote",
+              "-wait-for-browser",
+              "-foreground",
+              "-profile",
+              "/run/ph/profile",
+              "-juggler-pipe",
+              "about:blank"
+            ]
+          },
+          {
+            "pid": 168,
+            "type": "contentproc:forkserver",
+            "apparmor": "unreadable:OSError:22",
+            "uid_map": null,
+            "own_user_namespace": false,
+            "Uid": "10001\t10001\t10001\t10001",
+            "Gid": "10001\t10001\t10001\t10001",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Seccomp_filters": "1",
+            "CapEff": "0000000000000000",
+            "CapPrm": "0000000000000000",
+            "CapBnd": "0000000000000000",
+            "args": [
+              "/opt/camoufox/camoufox-bin",
+              "-contentproc",
+              "-ipcHandle",
+              "0",
+              "-signalPipe",
+              "1",
+              "-initialChannelId",
+              "{44d4f9b3-2681-4644-92b4-508d1c79ada5}",
+              "-parentPid",
+              "48",
+              "-greomni",
+              "/opt/camoufox/omni.ja",
+              "-appomni",
+              "/opt/camoufox/browser/omni.ja",
+              "-appDir",
+              "/opt/camoufox/browser",
+              "1",
+              "forkserver"
+            ]
+          },
+          {
+            "pid": 172,
+            "type": "contentproc:socket",
+            "apparmor": "unreadable:OSError:22",
+            "uid_map": "10001      10001          1",
+            "own_user_namespace": true,
+            "Uid": "10001\t10001\t10001\t10001",
+            "Gid": "10001\t10001\t10001\t10001",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Seccomp_filters": "2",
+            "CapEff": "0000000000000000",
+            "CapPrm": "0000000000000000",
+            "CapBnd": "000001ffffffffff",
+            "args": [
+              "/opt/camoufox/camoufox-bin",
+              "-contentproc",
+              "-parentBuildID",
+              "20261006020743",
+              "-prefsHandle",
+              "0:27346",
+              "-prefMapHandle",
+              "1:296641",
+              "-sandboxReporter",
+              "2",
+              "-chrootClient",
+              "3",
+              "-ipcHandle",
+              "4",
+              "-initialChannelId",
+              "{0d72d710-c780-4d05-b51a-66ba6f315d04}",
+              "-parentPid",
+              "48",
+              "-appDir",
+              "/opt/camoufox/browser",
+              "2",
+              "socket"
+            ]
+          },
+          {
+            "pid": 185,
+            "type": "contentproc:tab",
+            "apparmor": "unreadable:OSError:22",
+            "uid_map": "10001      10001          1",
+            "own_user_namespace": true,
+            "Uid": "10001\t10001\t10001\t10001",
+            "Gid": "10001\t10001\t10001\t10001",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Seccomp_filters": "2",
+            "CapEff": "0000000000000000",
+            "CapPrm": "0000000000000000",
+            "CapBnd": "000001ffffffffff",
+            "args": [
+              "/opt/camoufox/camoufox-bin",
+              "-contentproc",
+              "-isForBrowser",
+              "-prefsHandle",
+              "0:27605",
+              "-prefMapHandle",
+              "1:296641",
+              "-jsInitHandle",
+              "2:162620",
+              "-parentBuildID",
+              "20261006020743",
+              "-sandboxReporter",
+              "3",
+              "-chrootClient",
+              "4",
+              "-ipcHandle",
+              "5",
+              "-initialChannelId",
+              "{4695ad20-687b-45a0-b364-cdd1ff6874b1}",
+              "-parentPid",
+              "48",
+              "-greomni",
+              "/opt/camoufox/omni.ja",
+              "-appomni",
+              "/opt/camoufox/browser/omni.ja",
+              "-appDir",
+              "/opt/camoufox/browser",
+              "3",
+              "tab"
+            ]
+          },
+          {
+            "pid": 194,
+            "type": "contentproc:rdd",
+            "apparmor": "unreadable:OSError:22",
+            "uid_map": "10001      10001          1",
+            "own_user_namespace": true,
+            "Uid": "10001\t10001\t10001\t10001",
+            "Gid": "10001\t10001\t10001\t10001",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Seccomp_filters": "2",
+            "CapEff": "0000000000000000",
+            "CapPrm": "0000000000000000",
+            "CapBnd": "000001ffffffffff",
+            "args": [
+              "/opt/camoufox/camoufox-bin",
+              "-contentproc",
+              "-parentBuildID",
+              "20261006020743",
+              "-prefsHandle",
+              "0:27650",
+              "-prefMapHandle",
+              "1:296641",
+              "-sandboxReporter",
+              "2",
+              "-chrootClient",
+              "3",
+              "-ipcHandle",
+              "4",
+              "-initialChannelId",
+              "{110e5732-b9c8-461f-bcd9-017b703bfbd3}",
+              "-parentPid",
+              "48",
+              "-appDir",
+              "/opt/camoufox/browser",
+              "4",
+              "rdd"
+            ]
+          },
+          {
+            "pid": 237,
+            "type": "contentproc:tab",
+            "apparmor": "unreadable:OSError:22",
+            "uid_map": "10001      10001          1",
+            "own_user_namespace": true,
+            "Uid": "10001\t10001\t10001\t10001",
+            "Gid": "10001\t10001\t10001\t10001",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Seccomp_filters": "2",
+            "CapEff": "0000000000000000",
+            "CapPrm": "0000000000000000",
+            "CapBnd": "000001ffffffffff",
+            "args": [
+              "/opt/camoufox/camoufox-bin",
+              "-contentproc",
+              "-isForBrowser",
+              "-prefsHandle",
+              "0:26785",
+              "-prefMapHandle",
+              "1:296641",
+              "-jsInitHandle",
+              "2:162620",
+              "-parentBuildID",
+              "20261006020743",
+              "-sandboxReporter",
+              "3",
+              "-chrootClient",
+              "4",
+              "-ipcHandle",
+              "5",
+              "-initialChannelId",
+              "{e66a7ec0-76c9-4d32-89f7-4bc4539a6dc2}",
+              "-parentPid",
+              "48",
+              "-greomni",
+              "/opt/camoufox/omni.ja",
+              "-appomni",
+              "/opt/camoufox/browser/omni.ja",
+              "-appDir",
+              "/opt/camoufox/browser",
+              "5",
+              "tab"
+            ]
+          },
+          {
+            "pid": 277,
+            "type": "contentproc:utility",
+            "apparmor": "unreadable:OSError:22",
+            "uid_map": "10001      10001          1",
+            "own_user_namespace": true,
+            "Uid": "10001\t10001\t10001\t10001",
+            "Gid": "10001\t10001\t10001\t10001",
+            "NoNewPrivs": "1",
+            "Seccomp": "2",
+            "Seccomp_filters": "2",
+            "CapEff": "0000000000000000",
+            "CapPrm": "0000000000000000",
+            "CapBnd": "000001ffffffffff",
+            "args": [
+              "/opt/camoufox/camoufox-bin",
+              "-contentproc",
+              "-parentBuildID",
+              "20261006020743",
+              "-sandboxingKind",
+              "0",
+              "-prefsHandle",
+              "0:30590",
+              "-prefMapHandle",
+              "1:296641",
+              "-sandboxReporter",
+              "2",
+              "-chrootClient",
+              "3",
+              "-ipcHandle",
+              "4",
+              "-initialChannelId",
+              "{9cbd494d-62e4-416c-a778-ec624e3a0478}",
+              "-parentPid",
+              "48",
+              "-appDir",
+              "/opt/camoufox/browser",
+              "6",
+              "utility"
+            ]
+          }
+        ],
+        "chrome_sandbox_page": null
+      },
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620019.484753,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620020.017974,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64496.634
+        },
+        {
+          "t": 1791620022.5769532,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620023.057139,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 64499.729
+        },
+        {
+          "t": 1791620023.150939,
+          "event": "started",
+          "deadline_in": 7.32
+        },
+        {
+          "t": 1791620025.621752,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620026.1095412,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 64502.773
+        },
+        {
+          "t": 1791620028.6360488,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620029.115146,
+          "event": "grant_pushed",
+          "seq": 5,
+          "worker_deadline": 64505.789
+        },
+        {
+          "t": 1791620031.6463418,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620032.123452,
+          "event": "grant_pushed",
+          "seq": 6,
+          "worker_deadline": 64508.796
+        },
+        {
+          "t": 1791620034.652682,
+          "event": "renewed",
+          "seq": 7,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620035.1374788,
+          "event": "grant_pushed",
+          "seq": 7,
+          "worker_deadline": 64511.804
+        },
+        {
+          "t": 1791620037.668545,
+          "event": "renewed",
+          "seq": 8,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620038.143929,
+          "event": "grant_pushed",
+          "seq": 8,
+          "worker_deadline": 64514.821
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620018.328628,
+          "event": "create_called",
+          "name": "ph-rt-b28a24e7-812b-4d73-ae2e-df3180379626"
+        },
+        {
+          "t": 1791620018.4321432,
+          "event": "container_created",
+          "name": "ph-rt-b28a24e7-812b-4d73-ae2e-df3180379626"
+        },
+        {
+          "t": 1791620018.4536152,
+          "event": "start_called",
+          "name": "ph-rt-b28a24e7-812b-4d73-ae2e-df3180379626",
+          "grant_deadline": 64495.577
+        },
+        {
+          "t": 1791620020.017951,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64496.634
+        },
+        {
+          "t": 1791620021.692437,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620022.297302,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620022.64199,
+          "event": "runner_ready",
+          "grant_remaining_s": 4.72,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 370
+          }
+        },
+        {
+          "t": 1791620023.0571258,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 64499.729
+        },
+        {
+          "t": 1791620023.150916,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620026.1095219,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 64502.773
+        },
+        {
+          "t": 1791620029.115136,
+          "event": "grant_pushed",
+          "seq": 5,
+          "deadline": 64505.789
+        },
+        {
+          "t": 1791620032.123431,
+          "event": "grant_pushed",
+          "seq": 6,
+          "deadline": 64508.796
+        },
+        {
+          "t": 1791620035.1374578,
+          "event": "grant_pushed",
+          "seq": 7,
+          "deadline": 64511.804
+        },
+        {
+          "t": 1791620038.143911,
+          "event": "grant_pushed",
+          "seq": 8,
+          "deadline": 64514.821
+        }
+      ]
+    },
+    "partition_requests_lost": {
+      "cut_at": 1791620052.111514,
+      "fenced_after_cut_s": 5.98,
+      "last_ping_after_fence_s": -0.37,
+      "second_acquire_during_outage": "lease_held",
+      "state_during_outage": "recovery_required",
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620043.913028,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620044.40698,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64521.068
+        },
+        {
+          "t": 1791620046.9248471,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620047.084724,
+          "event": "started",
+          "deadline_in": 7.73
+        },
+        {
+          "t": 1791620047.3883069,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 64524.079
+        },
+        {
+          "t": 1791620049.954944,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620050.437333,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 64527.111
+        },
+        {
+          "t": 1791620052.970038,
+          "event": "renew_lost",
+          "seq": 5
+        },
+        {
+          "t": 1791620055.992797,
+          "event": "renew_lost",
+          "seq": 6
+        },
+        {
+          "t": 1791620058.0873861,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "killed",
+          "late_by_s": 0.242
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620042.7409768,
+          "event": "create_called",
+          "name": "ph-rt-b2636791-e3c2-422f-8997-20773ab0bff0"
+        },
+        {
+          "t": 1791620042.844984,
+          "event": "container_created",
+          "name": "ph-rt-b2636791-e3c2-422f-8997-20773ab0bff0"
+        },
+        {
+          "t": 1791620042.865669,
+          "event": "start_called",
+          "name": "ph-rt-b2636791-e3c2-422f-8997-20773ab0bff0",
+          "grant_deadline": 64519.995
+        },
+        {
+          "t": 1791620044.40695,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64521.068
+        },
+        {
+          "t": 1791620045.697778,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620046.266211,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620046.582958,
+          "event": "runner_ready",
+          "grant_remaining_s": 5.21,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 340
+          }
+        },
+        {
+          "t": 1791620047.084687,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620047.3882968,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 64524.079
+        },
+        {
+          "t": 1791620050.437314,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 64527.111
+        }
+      ]
+    },
+    "agent_frozen_shim": {
+      "runner_deadman_fired": true,
+      "last_ping_after_runner_deadline_s": 0.04,
+      "second_acquire_during_freeze": "lease_held",
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620072.196254,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620072.682529,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64549.353
+        },
+        {
+          "t": 1791620075.206167,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620075.514258,
+          "event": "started",
+          "deadline_in": 7.58
+        },
+        {
+          "t": 1791620075.678883,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 64552.36
+        },
+        {
+          "t": 1791620078.2103438,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620078.680165,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 64555.367
+        },
+        {
+          "t": 1791620099.1241422,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "not_running",
+          "late_by_s": 13.022
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620071.041625,
+          "event": "create_called",
+          "name": "ph-rt-ca1131bf-fb65-4097-8a52-e971b47fa8df"
+        },
+        {
+          "t": 1791620071.1618822,
+          "event": "container_created",
+          "name": "ph-rt-ca1131bf-fb65-4097-8a52-e971b47fa8df"
+        },
+        {
+          "t": 1791620071.184114,
+          "event": "start_called",
+          "name": "ph-rt-ca1131bf-fb65-4097-8a52-e971b47fa8df",
+          "grant_deadline": 64548.295
+        },
+        {
+          "t": 1791620072.682507,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64549.353
+        },
+        {
+          "t": 1791620074.091726,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620074.685571,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620075.000663,
+          "event": "runner_ready",
+          "grant_remaining_s": 5.08,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 342
+          }
+        },
+        {
+          "t": 1791620075.514139,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620075.678865,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 64552.36
+        },
+        {
+          "t": 1791620078.680143,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 64555.367
+        }
+      ]
+    },
+    "agent_sigstop_real": {
+      "stopped_at": 1791620110.172619,
+      "runner_deadman_fired": true,
+      "last_ping_after_runner_deadline_s": 0.02,
+      "second_acquire_while_stopped": "lease_held",
+      "state_while_stopped": "recovery_required",
+      "old_agent_fenced_after_sigcont": "deadline_passed",
+      "reconcile": {
+        "killed_previous_agent_group": false,
+        "removed": [
+          "ph-rt-14094a57-c45e-441d-a1a2-9ce1c0b48dc3"
+        ],
+        "proofs": {
+          "14094a57-c45e-441d-a1a2-9ce1c0b48dc3": "recovery_required"
+        },
+        "withheld": {}
+      },
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [],
+      "backend_events": []
+    },
+    "agent_sigkill_then_reconcile": {
+      "killed_at": 1791620140.437792,
+      "runner_deadman_fired": true,
+      "last_ping_after_runner_deadline_s": 0.06,
+      "second_acquire_before_reconcile": "lease_held",
+      "reconcile": {
+        "killed_previous_agent_group": false,
+        "removed": [
+          "ph-rt-ecd07f73-cb56-4f8d-bc36-ce0902df97d7"
+        ],
+        "proofs": {
+          "ecd07f73-cb56-4f8d-bc36-ce0902df97d7": "recovery_required"
+        },
+        "withheld": {}
+      },
+      "state_after_reconcile": "recovery_required",
+      "state_after_admin_accept": "ready",
+      "new_runtime_pings": 15,
+      "gap_between_runtimes_s": 13.68,
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620156.98479,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620157.444999,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64634.138
+        },
+        {
+          "t": 1791620160.093342,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620160.11469,
+          "event": "started",
+          "deadline_in": 7.87
+        },
+        {
+          "t": 1791620160.572522,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 64637.246
+        },
+        {
+          "t": 1791620163.124914,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791620163.570229,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 64640.285
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620155.817228,
+          "event": "create_called",
+          "name": "ph-rt-502c674e-c3ea-4aed-b074-addbc7da0057"
+        },
+        {
+          "t": 1791620155.922695,
+          "event": "container_created",
+          "name": "ph-rt-502c674e-c3ea-4aed-b074-addbc7da0057"
+        },
+        {
+          "t": 1791620155.957039,
+          "event": "start_called",
+          "name": "ph-rt-502c674e-c3ea-4aed-b074-addbc7da0057",
+          "grant_deadline": 64633.068
+        },
+        {
+          "t": 1791620157.4449768,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64634.138
+        },
+        {
+          "t": 1791620158.699538,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620159.271343,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620159.600707,
+          "event": "runner_ready",
+          "grant_remaining_s": 5.26,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 350
+          }
+        },
+        {
+          "t": 1791620160.114654,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620160.572511,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 64637.246
+        },
+        {
+          "t": 1791620163.570217,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 64640.285
+        }
+      ]
+    },
+    "ack_lost": {
+      "fault_at": 1791620175.3775308,
+      "fenced_after_fault_s": 6.12,
+      "last_ping_after_fence_s": -0.29,
+      "coordinator_lease_meanwhile": {
+        "state": "active",
+        "renew_sequence": 6
+      },
+      "late_acks_ignored": 0,
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620167.231725,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620167.694533,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64644.382
+        },
+        {
+          "t": 1791620170.3289511,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791620170.361849,
+          "event": "started",
+          "deadline_in": 7.86
+        },
+        {
+          "t": 1791620170.805511,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 64647.485
+        },
+        {
+          "t": 1791620173.344874,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620173.822687,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 64650.496
+        },
+        {
+          "t": 1791620176.3449469,
+          "event": "renew_lost",
+          "seq": 5
+        },
+        {
+          "t": 1791620179.361633,
+          "event": "renew_lost",
+          "seq": 6
+        },
+        {
+          "t": 1791620181.496119,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "killed",
+          "late_by_s": 0.26
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620166.047366,
+          "event": "create_called",
+          "name": "ph-rt-43891fe9-1724-4632-838a-e4c92f412cd5"
+        },
+        {
+          "t": 1791620166.1486368,
+          "event": "container_created",
+          "name": "ph-rt-43891fe9-1724-4632-838a-e4c92f412cd5"
+        },
+        {
+          "t": 1791620166.169013,
+          "event": "start_called",
+          "name": "ph-rt-43891fe9-1724-4632-838a-e4c92f412cd5",
+          "grant_deadline": 64643.297
+        },
+        {
+          "t": 1791620167.694508,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64644.382
+        },
+        {
+          "t": 1791620168.9530082,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620169.525889,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620169.841608,
+          "event": "runner_ready",
+          "grant_remaining_s": 5.27,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 340
+          }
+        },
+        {
+          "t": 1791620170.361802,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620170.8054929,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 64647.485
+        },
+        {
+          "t": 1791620173.822674,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 64650.496
+        }
+      ]
+    },
+    "ack_delayed_past_deadline": {
+      "fault_at": 1791620201.604147,
+      "fenced_after_fault_s": 6.05,
+      "last_ping_after_fence_s": -0.42,
+      "coordinator_lease_meanwhile": {
+        "state": "expired",
+        "renew_sequence": 5
+      },
+      "late_acks_ignored": 0,
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620193.412707,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620193.882381,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64670.564
+        },
+        {
+          "t": 1791620196.416574,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620196.5794911,
+          "event": "started",
+          "deadline_in": 7.73
+        },
+        {
+          "t": 1791620196.896511,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 64673.567
+        },
+        {
+          "t": 1791620199.5125198,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620200.0044641,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 64676.667
+        },
+        {
+          "t": 1791620207.6508422,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "killed",
+          "late_by_s": 0.245
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620192.240006,
+          "event": "create_called",
+          "name": "ph-rt-bee69051-8e01-4daf-9891-d62af6600c43"
+        },
+        {
+          "t": 1791620192.343435,
+          "event": "container_created",
+          "name": "ph-rt-bee69051-8e01-4daf-9891-d62af6600c43"
+        },
+        {
+          "t": 1791620192.364296,
+          "event": "start_called",
+          "name": "ph-rt-bee69051-8e01-4daf-9891-d62af6600c43",
+          "grant_deadline": 64669.491
+        },
+        {
+          "t": 1791620193.88231,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64670.564
+        },
+        {
+          "t": 1791620195.144193,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620195.713862,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620196.0557241,
+          "event": "runner_ready",
+          "grant_remaining_s": 5.24,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 362
+          }
+        },
+        {
+          "t": 1791620196.579463,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620196.89649,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 64673.567
+        },
+        {
+          "t": 1791620200.004444,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 64676.667
+        }
+      ]
+    },
+    "container_paused_past_ttl": {
+      "paused_s": 16.0,
+      "runner_deadman_fired": true,
+      "agent_fenced_while_paused": "runner_grant_lapsed",
+      "pings_after_unpause": 0,
+      "last_ping_after_unpause_s": null,
+      "runner_deadline_before_pause_s": 6.37,
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620219.612648,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620220.0758479,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64696.764
+        },
+        {
+          "t": 1791620222.715004,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620222.740361,
+          "event": "started",
+          "deadline_in": 7.87
+        },
+        {
+          "t": 1791620223.1813939,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 64699.868
+        },
+        {
+          "t": 1791620225.723362,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620226.215136,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 64702.874
+        },
+        {
+          "t": 1791620228.72904,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620228.762153,
+          "event": "grant_push_failed",
+          "seq": 5,
+          "worker_deadline": 64705.879
+        },
+        {
+          "t": 1791620231.752741,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620231.7838988,
+          "event": "grant_push_failed",
+          "seq": 6,
+          "worker_deadline": 64708.906
+        },
+        {
+          "t": 1791620233.862943,
+          "event": "fenced",
+          "reason": "runner_grant_lapsed",
+          "kill": "killed",
+          "late_by_s": 0.249
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620218.459042,
+          "event": "create_called",
+          "name": "ph-rt-7d3e0262-11a3-4436-b41c-45f368a0528b"
+        },
+        {
+          "t": 1791620218.5656111,
+          "event": "container_created",
+          "name": "ph-rt-7d3e0262-11a3-4436-b41c-45f368a0528b"
+        },
+        {
+          "t": 1791620218.5869582,
+          "event": "start_called",
+          "name": "ph-rt-7d3e0262-11a3-4436-b41c-45f368a0528b",
+          "grant_deadline": 64695.708
+        },
+        {
+          "t": 1791620220.075837,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64696.764
+        },
+        {
+          "t": 1791620221.34707,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620221.928292,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620222.2490969,
+          "event": "runner_ready",
+          "grant_remaining_s": 5.24,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 342
+          }
+        },
+        {
+          "t": 1791620222.740312,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620223.181385,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 64699.868
+        },
+        {
+          "t": 1791620226.215112,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 64702.874
+        },
+        {
+          "t": 1791620228.762143,
+          "event": "grant_refused",
+          "seq": 5,
+          "deadline": 64705.879
+        },
+        {
+          "t": 1791620231.783892,
+          "event": "grant_refused",
+          "seq": 6,
+          "deadline": 64708.906
+        }
+      ]
+    },
+    "host_suspend_shim_and_pause": {
+      "second_acquire_while_suspended": "lease_held",
+      "state_while_suspended": "recovery_required",
+      "pings_after_resume": 0,
+      "last_ping_after_resume_s": null,
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620251.364851,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620251.828504,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64728.518
+        },
+        {
+          "t": 1791620254.375051,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620254.528075,
+          "event": "started",
+          "deadline_in": 7.74
+        },
+        {
+          "t": 1791620254.842747,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 64731.529
+        },
+        {
+          "t": 1791620257.470442,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620257.952199,
+          "event": "grant_pushed",
+          "seq": 4,
+          "worker_deadline": 64734.626
+        },
+        {
+          "t": 1791620274.818174,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "not_running",
+          "late_by_s": 9.456
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620250.201622,
+          "event": "create_called",
+          "name": "ph-rt-0107e426-299e-4ef1-b46d-b987fe9cc14c"
+        },
+        {
+          "t": 1791620250.310678,
+          "event": "container_created",
+          "name": "ph-rt-0107e426-299e-4ef1-b46d-b987fe9cc14c"
+        },
+        {
+          "t": 1791620250.3322,
+          "event": "start_called",
+          "name": "ph-rt-0107e426-299e-4ef1-b46d-b987fe9cc14c",
+          "grant_deadline": 64727.452
+        },
+        {
+          "t": 1791620251.828483,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64728.518
+        },
+        {
+          "t": 1791620253.126834,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620253.689782,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620254.019084,
+          "event": "runner_ready",
+          "grant_remaining_s": 5.23,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 350
+          }
+        },
+        {
+          "t": 1791620254.5280461,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620254.842728,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 64731.529
+        },
+        {
+          "t": 1791620257.952188,
+          "event": "grant_pushed",
+          "seq": 4,
+          "deadline": 64734.626
+        }
+      ]
+    },
+    "slow_start_longer_than_ttl": {
+      "start_delay_s": 14,
+      "renewals_during_start": 6,
+      "fenced": null,
+      "pings": 24,
+      "state_after_stop": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620281.696364,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620284.720969,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620287.832337,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620290.849403,
+          "event": "renewed",
+          "seq": 5,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620293.860736,
+          "event": "renewed",
+          "seq": 6,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620296.9644,
+          "event": "renewed",
+          "seq": 7,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620297.4401479,
+          "event": "grant_pushed",
+          "seq": 7,
+          "worker_deadline": 64774.116
+        },
+        {
+          "t": 1791620298.865112,
+          "event": "started",
+          "deadline_in": 5.99
+        },
+        {
+          "t": 1791620299.970549,
+          "event": "renewed",
+          "seq": 8,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620300.448631,
+          "event": "grant_pushed",
+          "seq": 8,
+          "worker_deadline": 64777.123
+        },
+        {
+          "t": 1791620303.008254,
+          "event": "renewed",
+          "seq": 9,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620303.482131,
+          "event": "grant_pushed",
+          "seq": 9,
+          "worker_deadline": 64780.157
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620280.51405,
+          "event": "create_called",
+          "name": "ph-rt-6274a249-df36-4821-9aab-7406b33087f0"
+        },
+        {
+          "t": 1791620294.51585,
+          "event": "slow_start_delay",
+          "s": 14
+        },
+        {
+          "t": 1791620294.64064,
+          "event": "container_created",
+          "name": "ph-rt-6274a249-df36-4821-9aab-7406b33087f0"
+        },
+        {
+          "t": 1791620294.66077,
+          "event": "start_called",
+          "name": "ph-rt-6274a249-df36-4821-9aab-7406b33087f0",
+          "grant_deadline": 64771.014
+        },
+        {
+          "t": 1791620297.440127,
+          "event": "grant_pushed",
+          "seq": 7,
+          "deadline": 64774.116
+        },
+        {
+          "t": 1791620297.469502,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620298.0420868,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620298.3579872,
+          "event": "runner_ready",
+          "grant_remaining_s": 6.49,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 340
+          }
+        },
+        {
+          "t": 1791620298.8650749,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620300.44862,
+          "event": "grant_pushed",
+          "seq": 8,
+          "deadline": 64777.123
+        },
+        {
+          "t": 1791620303.4821088,
+          "event": "grant_pushed",
+          "seq": 9,
+          "deadline": 64780.157
+        }
+      ]
+    },
+    "slow_start_with_partition": {
+      "fenced": "deadline_passed",
+      "container_started": false,
+      "pings": 0,
+      "evidence": {
+        "never_created": false,
+        "never_started": true
+      },
+      "state_after_proof": "ready",
+      "pass": true,
+      "final_state": "ready",
+      "agent_events": [
+        {
+          "t": 1791620308.10559,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620311.133945,
+          "event": "renew_lost",
+          "seq": 3
+        },
+        {
+          "t": 1791620314.153507,
+          "event": "renew_lost",
+          "seq": 4
+        },
+        {
+          "t": 1791620316.118329,
+          "event": "fenced",
+          "reason": "deadline_passed",
+          "kill": "absent",
+          "late_by_s": 0.123
+        },
+        {
+          "t": 1791620321.0899,
+          "event": "removed_before_start",
+          "reason": "deadline_passed",
+          "outcome": "removed"
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620306.918505,
+          "event": "create_called",
+          "name": "ph-rt-6a6e6262-b1e3-4d1b-94d1-619a3b6586db"
+        },
+        {
+          "t": 1791620320.918298,
+          "event": "slow_start_delay",
+          "s": 14
+        },
+        {
+          "t": 1791620321.048704,
+          "event": "container_created",
+          "name": "ph-rt-6a6e6262-b1e3-4d1b-94d1-619a3b6586db"
+        }
+      ]
+    },
+    "stop_during_create": {
+      "stop_waited_for_create_s": 5.23,
+      "proof_after_create_settled": true,
+      "container_started": false,
+      "pings": 0,
+      "container_absent": true,
+      "evidence": {
+        "never_created": false,
+        "never_started": true,
+        "remove_outcome": "removed"
+      },
+      "state_after_proof": "ready",
+      "pass": true,
+      "final_state": "ready",
+      "agent_events": [
+        {
+          "t": 1791620331.067873,
+          "event": "not_started",
+          "reason": "revoked"
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620324.9518158,
+          "event": "create_called",
+          "name": "ph-rt-374ed6fd-1809-4076-9e7f-22bc9f56341c"
+        },
+        {
+          "t": 1791620330.955619,
+          "event": "slow_start_delay",
+          "s": 6.0
+        },
+        {
+          "t": 1791620331.066852,
+          "event": "container_created",
+          "name": "ph-rt-374ed6fd-1809-4076-9e7f-22bc9f56341c"
+        }
+      ]
+    },
+    "stop_during_browser_start": {
+      "ready_before_stop": false,
+      "pings": 0,
+      "pings_after_proof": 0,
+      "container_absent": true,
+      "start_cli_exited": true,
+      "evidence": {
+        "never_created": false,
+        "never_started": false,
+        "remove_outcome": "removed"
+      },
+      "agent_events": [
+        {
+          "t": 1791620333.776999,
+          "event": "start_interrupted",
+          "reason": "revoked"
+        }
+      ],
+      "state_after_proof": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "backend_events": [
+        {
+          "t": 1791620332.0266109,
+          "event": "create_called",
+          "name": "ph-rt-9f50cfcd-02d7-4bc7-8152-869e7ae32108"
+        },
+        {
+          "t": 1791620332.127863,
+          "event": "container_created",
+          "name": "ph-rt-9f50cfcd-02d7-4bc7-8152-869e7ae32108"
+        },
+        {
+          "t": 1791620332.1488798,
+          "event": "start_called",
+          "name": "ph-rt-9f50cfcd-02d7-4bc7-8152-869e7ae32108",
+          "grant_deadline": 64809.281
+        },
+        {
+          "t": 1791620333.7769651,
+          "event": "start_exited",
+          "code": 137
+        }
+      ]
+    },
+    "duplicate_start": {
+      "same_handle": true,
+      "containers": 1,
+      "state_after_stop": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620338.783793,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620339.264301,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64815.931
+        },
+        {
+          "t": 1791620341.787324,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620341.960612,
+          "event": "started",
+          "deadline_in": 7.72
+        },
+        {
+          "t": 1791620341.974572,
+          "event": "duplicate_start_ignored"
+        },
+        {
+          "t": 1791620342.265248,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 64818.939
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620337.609353,
+          "event": "create_called",
+          "name": "ph-rt-479f3de1-becc-4212-9467-413168787e96"
+        },
+        {
+          "t": 1791620337.7129369,
+          "event": "container_created",
+          "name": "ph-rt-479f3de1-becc-4212-9467-413168787e96"
+        },
+        {
+          "t": 1791620337.73332,
+          "event": "start_called",
+          "name": "ph-rt-479f3de1-becc-4212-9467-413168787e96",
+          "grant_deadline": 64814.859
+        },
+        {
+          "t": 1791620339.264277,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64815.931
+        },
+        {
+          "t": 1791620340.536404,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620341.100471,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620341.436467,
+          "event": "runner_ready",
+          "grant_remaining_s": 5.22,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 354
+          }
+        },
+        {
+          "t": 1791620341.9605892,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620342.2652302,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 64818.939
+        }
+      ]
+    },
+    "start_after_stop_proof": {
+      "state_after_proof": "ready",
+      "start_refused": [
+        "revoked"
+      ],
+      "containers_created": 0,
+      "fresh_acquire_after_proof": "GRANTED",
+      "pass": true,
+      "final_state": "starting",
+      "agent_events": [
+        {
+          "t": 1791620344.065227,
+          "event": "start_refused",
+          "reason": "revoked"
+        }
+      ],
+      "backend_events": []
+    },
+    "docker_unavailable_no_proof": {
+      "first_stop_withheld": "docker_unknown",
+      "runtime_unconfirmed_meanwhile": true,
+      "second_acquire_meanwhile": "lease_held",
+      "second_stop_state": "recovery_required",
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620346.078424,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620346.5562098,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64823.233
+        },
+        {
+          "t": 1791620349.098589,
+          "event": "renewed",
+          "seq": 3,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620349.252453,
+          "event": "started",
+          "deadline_in": 7.73
+        },
+        {
+          "t": 1791620349.563078,
+          "event": "grant_pushed",
+          "seq": 3,
+          "worker_deadline": 64826.249
+        },
+        {
+          "t": 1791620352.120194,
+          "event": "renewed",
+          "seq": 4,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620352.375205,
+          "event": "grant_push_failed",
+          "seq": 4,
+          "worker_deadline": 64829.276
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620344.903056,
+          "event": "create_called",
+          "name": "ph-rt-c1ca4b50-b42e-42c7-99cd-a99f0e959c36"
+        },
+        {
+          "t": 1791620345.007196,
+          "event": "container_created",
+          "name": "ph-rt-c1ca4b50-b42e-42c7-99cd-a99f0e959c36"
+        },
+        {
+          "t": 1791620345.0280871,
+          "event": "start_called",
+          "name": "ph-rt-c1ca4b50-b42e-42c7-99cd-a99f0e959c36",
+          "grant_deadline": 64822.155
+        },
+        {
+          "t": 1791620346.556185,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64823.233
+        },
+        {
+          "t": 1791620347.835526,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620348.4122891,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620348.741667,
+          "event": "runner_ready",
+          "grant_remaining_s": 5.22,
+          "overlay": null,
+          "preflight": {
+            "ok": true,
+            "probe": "http://phslice-site:8000/_egress",
+            "scope": "dev_fixture",
+            "egress_in": [
+              "172.26.0.3"
+            ],
+            "egress_not_in": [],
+            "status": 200,
+            "egress_ip": "172.26.0.3",
+            "ms": 347
+          }
+        },
+        {
+          "t": 1791620349.252413,
+          "event": "heartbeat_opened"
+        },
+        {
+          "t": 1791620349.563068,
+          "event": "grant_pushed",
+          "seq": 3,
+          "deadline": 64826.249
+        },
+        {
+          "t": 1791620352.375196,
+          "event": "grant_refused",
+          "seq": 4,
+          "deadline": 64829.276
+        }
+      ]
+    },
+    "preflight_missing_refused": {
+      "launch_failed": "preflight_required",
+      "preflight": null,
+      "browser_started": false,
+      "ready": false,
+      "agent_saw": [
+        "start_failed",
+        "fenced"
+      ],
+      "egress_probes_at_site": 0,
+      "probe_hits": {},
+      "proxy_auth_rejections": 0,
+      "heartbeats": 0,
+      "state_after_stop": "recovery_required",
+      "container_absent": true,
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620354.005301,
+          "event": "start_failed",
+          "deadline_in": 7.28
+        },
+        {
+          "t": 1791620354.10994,
+          "event": "fenced",
+          "reason": "start_failed",
+          "kill": "killed",
+          "late_by_s": null
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620353.301163,
+          "event": "create_called",
+          "name": "ph-rt-61c8428c-d426-4d74-bad7-fe2bd463274a"
+        },
+        {
+          "t": 1791620353.4026072,
+          "event": "container_created",
+          "name": "ph-rt-61c8428c-d426-4d74-bad7-fe2bd463274a"
+        },
+        {
+          "t": 1791620353.4238431,
+          "event": "start_called",
+          "name": "ph-rt-61c8428c-d426-4d74-bad7-fe2bd463274a",
+          "grant_deadline": 64830.549
+        },
+        {
+          "t": 1791620354.005213,
+          "event": "start_failed",
+          "tag": "LAUNCH_FAILED",
+          "payload": {
+            "code": "preflight_required",
+            "message": "a managed launch needs a proxy preflight probe"
+          }
+        }
+      ]
+    },
+    "preflight_wrong_egress_never_ready": {
+      "launch_failed": "proxy_preflight_failed",
+      "preflight": {
+        "status": 200,
+        "egress_ip": "172.26.0.3",
+        "reason": "egress_unexpected",
+        "ms": 341
+      },
+      "browser_started": true,
+      "ready": false,
+      "agent_saw": [
+        "start_failed",
+        "fenced"
+      ],
+      "egress_probes_at_site": 1,
+      "probe_hits": {
+        "/_egress": 1
+      },
+      "proxy_auth_rejections": 1,
+      "heartbeats": 0,
+      "state_after_stop": "recovery_required",
+      "container_absent": true,
+      "pass": true,
+      "proxy_exit_actual": [
+        "172.26.0.3"
+      ],
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620356.191815,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791620356.660395,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64833.342
+        },
+        {
+          "t": 1791620358.766027,
+          "event": "start_failed",
+          "deadline_in": 5.32
+        },
+        {
+          "t": 1791620358.917301,
+          "event": "fenced",
+          "reason": "start_failed",
+          "kill": "killed",
+          "late_by_s": null
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620355.022658,
+          "event": "create_called",
+          "name": "ph-rt-25b120bd-2dcf-4bef-8fef-9cce99b533cc"
+        },
+        {
+          "t": 1791620355.122536,
+          "event": "container_created",
+          "name": "ph-rt-25b120bd-2dcf-4bef-8fef-9cce99b533cc"
+        },
+        {
+          "t": 1791620355.144139,
+          "event": "start_called",
+          "name": "ph-rt-25b120bd-2dcf-4bef-8fef-9cce99b533cc",
+          "grant_deadline": 64832.268
+        },
+        {
+          "t": 1791620356.660363,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64833.342
+        },
+        {
+          "t": 1791620357.881519,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620358.453486,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620358.765989,
+          "event": "start_failed",
+          "tag": "LAUNCH_FAILED",
+          "payload": {
+            "code": "proxy_preflight_failed",
+            "message": "{\"status\": 200, \"egress_ip\": \"172.26.0.3\", \"reason\": \"egress_unexpected\", \"ms\": 341}"
+          }
+        }
+      ]
+    },
+    "preflight_proxy_auth_fails_never_ready": {
+      "launch_failed": "proxy_preflight_failed",
+      "preflight": {
+        "reason": "probe_error",
+        "error": "NetworkError when attempting to fetch resource.",
+        "ms": 339
+      },
+      "browser_started": true,
+      "ready": false,
+      "agent_saw": [
+        "start_failed",
+        "fenced"
+      ],
+      "egress_probes_at_site": 0,
+      "probe_hits": {},
+      "proxy_auth_rejections": 2,
+      "heartbeats": 0,
+      "state_after_stop": "recovery_required",
+      "container_absent": true,
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620360.945517,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620361.402496,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64838.098
+        },
+        {
+          "t": 1791620363.611947,
+          "event": "start_failed",
+          "deadline_in": 5.23
+        },
+        {
+          "t": 1791620363.760323,
+          "event": "fenced",
+          "reason": "start_failed",
+          "kill": "killed",
+          "late_by_s": null
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620359.78899,
+          "event": "create_called",
+          "name": "ph-rt-dffbb1c6-d48d-437d-a11d-43967490751a"
+        },
+        {
+          "t": 1791620359.893173,
+          "event": "container_created",
+          "name": "ph-rt-dffbb1c6-d48d-437d-a11d-43967490751a"
+        },
+        {
+          "t": 1791620359.915499,
+          "event": "start_called",
+          "name": "ph-rt-dffbb1c6-d48d-437d-a11d-43967490751a",
+          "grant_deadline": 64837.037
+        },
+        {
+          "t": 1791620361.402484,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64838.098
+        },
+        {
+          "t": 1791620362.712058,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620363.2995698,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620363.611905,
+          "event": "start_failed",
+          "tag": "LAUNCH_FAILED",
+          "payload": {
+            "code": "proxy_preflight_failed",
+            "message": "{\"reason\": \"probe_error\", \"error\": \"NetworkError when attempting to fetch resource.\", \"ms\": 339}"
+          }
+        }
+      ]
+    },
+    "preflight_redirect_same_host_refused": {
+      "launch_failed": "proxy_preflight_failed",
+      "preflight": {
+        "reason": "probe_redirect",
+        "status": 0,
+        "responses": [
+          [
+            "http://phslice-site:8000/_egress_redirect_same",
+            407
+          ],
+          [
+            "http://phslice-site:8000/_egress_redirect_same",
+            302
+          ]
+        ],
+        "ms": 344
+      },
+      "browser_started": true,
+      "ready": false,
+      "agent_saw": [
+        "start_failed",
+        "fenced"
+      ],
+      "egress_probes_at_site": 0,
+      "probe_hits": {
+        "/_egress_redirect_same": 1
+      },
+      "proxy_auth_rejections": 1,
+      "heartbeats": 0,
+      "state_after_stop": "recovery_required",
+      "container_absent": true,
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620365.903609,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620366.377276,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64843.06
+        },
+        {
+          "t": 1791620368.55175,
+          "event": "start_failed",
+          "deadline_in": 5.25
+        },
+        {
+          "t": 1791620368.698132,
+          "event": "fenced",
+          "reason": "start_failed",
+          "kill": "killed",
+          "late_by_s": null
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620364.7177758,
+          "event": "create_called",
+          "name": "ph-rt-d975a4e1-4ada-4387-82bd-6fb488fef083"
+        },
+        {
+          "t": 1791620364.821223,
+          "event": "container_created",
+          "name": "ph-rt-d975a4e1-4ada-4387-82bd-6fb488fef083"
+        },
+        {
+          "t": 1791620364.8431518,
+          "event": "start_called",
+          "name": "ph-rt-d975a4e1-4ada-4387-82bd-6fb488fef083",
+          "grant_deadline": 64841.97
+        },
+        {
+          "t": 1791620366.377267,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64843.06
+        },
+        {
+          "t": 1791620367.645717,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620368.239077,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620368.551722,
+          "event": "start_failed",
+          "tag": "LAUNCH_FAILED",
+          "payload": {
+            "code": "proxy_preflight_failed",
+            "message": "{\"reason\": \"probe_redirect\", \"status\": 0, \"responses\": [[\"http://phslice-site:8000/_egress_redirect_same\", 407], [\"http://phslice-site:8000/_egress_redirect_same\", 302]], \"ms\": 344}"
+          }
+        }
+      ]
+    },
+    "preflight_redirect_other_origin_refused": {
+      "launch_failed": "proxy_preflight_failed",
+      "preflight": {
+        "reason": "probe_redirect",
+        "status": 0,
+        "responses": [
+          [
+            "http://phslice-site:8000/_egress_redirect_other",
+            407
+          ],
+          [
+            "http://phslice-site:8000/_egress_redirect_other",
+            302
+          ]
+        ],
+        "ms": 364
+      },
+      "browser_started": true,
+      "ready": false,
+      "agent_saw": [
+        "start_failed",
+        "fenced"
+      ],
+      "egress_probes_at_site": 0,
+      "probe_hits": {
+        "/_egress_redirect_other": 1
+      },
+      "proxy_auth_rejections": 1,
+      "heartbeats": 0,
+      "state_after_stop": "recovery_required",
+      "container_absent": true,
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620370.766881,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.89
+        },
+        {
+          "t": 1791620371.274716,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64847.914
+        },
+        {
+          "t": 1791620373.572924,
+          "event": "start_failed",
+          "deadline_in": 5.08
+        },
+        {
+          "t": 1791620373.741612,
+          "event": "fenced",
+          "reason": "start_failed",
+          "kill": "killed",
+          "late_by_s": null
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620369.5943308,
+          "event": "create_called",
+          "name": "ph-rt-788a684a-96c3-4294-b5cf-f342fb8f55b3"
+        },
+        {
+          "t": 1791620369.7039008,
+          "event": "container_created",
+          "name": "ph-rt-788a684a-96c3-4294-b5cf-f342fb8f55b3"
+        },
+        {
+          "t": 1791620369.7263649,
+          "event": "start_called",
+          "name": "ph-rt-788a684a-96c3-4294-b5cf-f342fb8f55b3",
+          "grant_deadline": 64846.841
+        },
+        {
+          "t": 1791620371.274705,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64847.914
+        },
+        {
+          "t": 1791620372.653367,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620373.241984,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620373.5728729,
+          "event": "start_failed",
+          "tag": "LAUNCH_FAILED",
+          "payload": {
+            "code": "proxy_preflight_failed",
+            "message": "{\"reason\": \"probe_redirect\", \"status\": 0, \"responses\": [[\"http://phslice-site:8000/_egress_redirect_other\", 407], [\"http://phslice-site:8000/_egress_redirect_other\", 302]], \"ms\": 364}"
+          }
+        }
+      ]
+    },
+    "preflight_redirect_chain_refused": {
+      "launch_failed": "proxy_preflight_failed",
+      "preflight": {
+        "reason": "probe_redirect",
+        "status": 0,
+        "responses": [
+          [
+            "http://phslice-site:8000/_egress_redirect_chain",
+            407
+          ],
+          [
+            "http://phslice-site:8000/_egress_redirect_chain",
+            302
+          ]
+        ],
+        "ms": 343
+      },
+      "browser_started": true,
+      "ready": false,
+      "agent_saw": [
+        "start_failed",
+        "fenced"
+      ],
+      "egress_probes_at_site": 0,
+      "probe_hits": {
+        "/_egress_redirect_chain": 1
+      },
+      "proxy_auth_rejections": 1,
+      "heartbeats": 0,
+      "state_after_stop": "recovery_required",
+      "container_absent": true,
+      "pass": true,
+      "final_state": "recovery_required",
+      "agent_events": [
+        {
+          "t": 1791620375.8279219,
+          "event": "renewed",
+          "seq": 2,
+          "deadline_in": 7.9
+        },
+        {
+          "t": 1791620376.333929,
+          "event": "grant_pushed",
+          "seq": 2,
+          "worker_deadline": 64852.983
+        },
+        {
+          "t": 1791620378.5697558,
+          "event": "start_failed",
+          "deadline_in": 5.15
+        },
+        {
+          "t": 1791620378.7259068,
+          "event": "fenced",
+          "reason": "start_failed",
+          "kill": "killed",
+          "late_by_s": null
+        }
+      ],
+      "backend_events": [
+        {
+          "t": 1791620374.653615,
+          "event": "create_called",
+          "name": "ph-rt-c8380a08-9f8a-42cc-9771-17d2451c4614"
+        },
+        {
+          "t": 1791620374.772906,
+          "event": "container_created",
+          "name": "ph-rt-c8380a08-9f8a-42cc-9771-17d2451c4614"
+        },
+        {
+          "t": 1791620374.793472,
+          "event": "start_called",
+          "name": "ph-rt-c8380a08-9f8a-42cc-9771-17d2451c4614",
+          "grant_deadline": 64851.903
+        },
+        {
+          "t": 1791620376.333916,
+          "event": "grant_pushed",
+          "seq": 2,
+          "deadline": 64852.983
+        },
+        {
+          "t": 1791620377.674449,
+          "event": "runner_started",
+          "overlay": null,
+          "networks_at_started": [
+            "phs-isolated"
+          ]
+        },
+        {
+          "t": 1791620378.251918,
+          "event": "network_attached",
+          "status": 200
+        },
+        {
+          "t": 1791620378.5697138,
+          "event": "start_failed",
+          "tag": "LAUNCH_FAILED",
+          "payload": {
+            "code": "proxy_preflight_failed",
+            "message": "{\"reason\": \"probe_redirect\", \"status\": 0, \"responses\": [[\"http://phslice-site:8000/_egress_redirect_chain\", 407], [\"http://phslice-site:8000/_egress_redirect_chain\", 302]], \"ms\": 343}"
+          }
+        }
+      ]
+    }
+  },
+  "tick_errors": [],
+  "all_pass": true
+}

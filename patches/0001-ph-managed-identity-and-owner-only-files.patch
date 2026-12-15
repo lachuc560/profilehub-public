@@ -1,0 +1,397 @@
+diff --git a/lib/browser-identity.js b/lib/browser-identity.js
+index ab3ecf8..229c6dc 100644
+--- a/lib/browser-identity.js
++++ b/lib/browser-identity.js
+@@ -1,4 +1,7 @@
+-export function contextIdentityOptions({ hasProxy, directIdentity }) {
++import { hasPinnedGeolocation } from './identity-file.js';
++
++export function contextIdentityOptions({ hasProxy, directIdentity, managedIdentity = null }) {
++  if (managedIdentity) return hasPinnedGeolocation(managedIdentity) ? { permissions: ['geolocation'] } : {};
+   if (hasProxy) return { permissions: ['geolocation'] };
+   return directIdentity ? { ...directIdentity } : {};
+ }
+diff --git a/lib/config.js b/lib/config.js
+index d085aa2..210c64d 100644
+--- a/lib/config.js
++++ b/lib/config.js
+@@ -161,6 +161,8 @@ function loadConfig({ configPath = CONFIG_PATH } = {}) {
+     disableDefaultAddons: process.env.CAMOFOX_DISABLE_DEFAULT_ADDONS === '1' || process.env.CAMOFOX_DISABLE_DEFAULT_ADDONS === 'true',
+     interactiveMode,
+     directIdentity,
++    managed: process.env.CAMOFOX_MANAGED === '1' || process.env.CAMOFOX_MANAGED === 'true',
++    identityFile: (process.env.CAMOFOX_IDENTITY_FILE || '').trim(),
+     proxy: {
+       strategy: inferProxyStrategy(process.env.PROXY_STRATEGY || ''),
+       protocol: normalizeProxyProtocol(process.env.PROXY_PROTOCOL),
+@@ -200,6 +202,8 @@ function loadConfig({ configPath = CONFIG_PATH } = {}) {
+       CAMOFOX_INTERACTIVE: process.env.CAMOFOX_INTERACTIVE,
+       CAMOFOX_LOCALE: process.env.CAMOFOX_LOCALE,
+       CAMOFOX_TIMEZONE: process.env.CAMOFOX_TIMEZONE,
++      CAMOFOX_MANAGED: process.env.CAMOFOX_MANAGED,
++      CAMOFOX_IDENTITY_FILE: process.env.CAMOFOX_IDENTITY_FILE,
+       NAVIGATE_TIMEOUT_MS: process.env.NAVIGATE_TIMEOUT_MS,
+       CAMOUFOX_EXECUTABLE: process.env.CAMOUFOX_EXECUTABLE,
+       CAMOUFOX_EXECUTABLE_PATH: process.env.CAMOUFOX_EXECUTABLE_PATH,
+diff --git a/lib/identity-file.js b/lib/identity-file.js
+new file mode 100644
+index 0000000..e830957
+--- /dev/null
++++ b/lib/identity-file.js
+@@ -0,0 +1,99 @@
++import crypto from 'node:crypto';
++import { readFileSync } from 'node:fs';
++
++const TARGET_OS = new Set(['windows', 'macos', 'linux']);
++const PER_LAUNCH_KEY = /^(addons$|webrtc:)/;
++
++function isPlainObject(value) {
++  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
++}
++
++function canonicalize(value) {
++  if (Array.isArray(value)) return value.map(canonicalize);
++  if (isPlainObject(value)) {
++    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonicalize(value[key])]));
++  }
++  return value;
++}
++
++export function identityChecksum(identity) {
++  return crypto.createHash('sha256').update(JSON.stringify(canonicalize(identity))).digest('hex');
++}
++
++export function validateIdentity(identity) {
++  if (!isPlainObject(identity)) throw new Error('identity must be a JSON object');
++  if (!TARGET_OS.has(identity.target_os)) {
++    throw new Error('identity.target_os must be windows, macos, or linux');
++  }
++  const config = identity.camou_config;
++  if (!isPlainObject(config) || Object.keys(config).length === 0) {
++    throw new Error('identity.camou_config must be a non-empty object');
++  }
++  if (typeof config['navigator.userAgent'] !== 'string' || !config['navigator.userAgent']) {
++    throw new Error('identity.camou_config must pin navigator.userAgent');
++  }
++  const perLaunchKeys = Object.keys(config).filter((key) => PER_LAUNCH_KEY.test(key));
++  if (perLaunchKeys.length > 0) {
++    throw new Error(`identity.camou_config must not contain per-launch keys: ${perLaunchKeys.join(', ')}`);
++  }
++  const pair = identity.webgl_pair;
++  if (!Array.isArray(pair) || pair.length !== 2 || !pair.every((part) => typeof part === 'string' && part)) {
++    throw new Error('identity.webgl_pair must be [vendor, renderer]');
++  }
++  if (identity.launch_prefs !== undefined && !isPlainObject(identity.launch_prefs)) {
++    throw new Error('identity.launch_prefs must be an object');
++  }
++  if (identity.locale !== undefined) {
++    if (typeof identity.locale !== 'string' || !identity.locale) {
++      throw new Error('identity.locale must be a BCP 47 locale');
++    }
++    try {
++      Intl.getCanonicalLocales(identity.locale);
++    } catch {
++      throw new Error('identity.locale must be a BCP 47 locale');
++    }
++  }
++  return identity;
++}
++
++export function loadIdentityFile(path) {
++  let parsed;
++  try {
++    parsed = JSON.parse(readFileSync(path, 'utf8'));
++  } catch (err) {
++    throw new Error(`cannot read identity file: ${err.message}`);
++  }
++  validateIdentity(parsed);
++  return Object.freeze({ ...parsed, checksum: identityChecksum(parsed) });
++}
++
++export function resolveManagedIdentity({ managed, identityFile }) {
++  if (!managed) return null;
++  if (!identityFile) throw new Error('CAMOFOX_MANAGED requires CAMOFOX_IDENTITY_FILE');
++  return loadIdentityFile(identityFile);
++}
++
++export function identityLaunchOptions(identity) {
++  return {
++    os: identity.target_os,
++    config: structuredClone(identity.camou_config),
++    webgl_config: [...identity.webgl_pair],
++    locale: identity.locale,
++    geoip: false,
++    block_webrtc: true,
++    i_know_what_im_doing: true,
++  };
++}
++
++export function hasPinnedGeolocation(identity) {
++  return Object.keys(identity.camou_config).some((key) => key.startsWith('geolocation:'));
++}
++
++export function assertLaunchPrefs(identity, firefoxUserPrefs = {}) {
++  const mismatched = Object.entries(identity.launch_prefs || {})
++    .filter(([key, value]) => firefoxUserPrefs[key] !== value)
++    .map(([key]) => key);
++  if (mismatched.length > 0) {
++    throw new Error(`launch prefs differ from pinned identity: ${mismatched.join(', ')}`);
++  }
++}
+diff --git a/lib/persistence.js b/lib/persistence.js
+index c8c6ffc..25262c3 100644
+--- a/lib/persistence.js
++++ b/lib/persistence.js
+@@ -60,9 +60,9 @@ async function persistStorageState({
+   const tmpMetaPath = `${metaPath}${suffix}`;
+ 
+   try {
+-    await fs.mkdir(userDir, { recursive: true });
++    await fs.mkdir(userDir, { recursive: true, mode: 0o700 });
+     if (storageState) {
+-      await fs.writeFile(tmpStoragePath, JSON.stringify(storageState, null, 2));
++      await fs.writeFile(tmpStoragePath, JSON.stringify(storageState, null, 2), { mode: 0o600 });
+     } else {
+       await context.storageState(indexedDB ? { path: tmpStoragePath, indexedDB: true } : { path: tmpStoragePath });
+     }
+@@ -77,7 +77,8 @@ async function persistStorageState({
+         },
+         null,
+         2
+-      )
++      ),
++      { mode: 0o600 }
+     );
+     await fs.rename(tmpMetaPath, metaPath);
+     return { persisted: true, userDir, storageStatePath, metaPath };
+diff --git a/server.js b/server.js
+index 4a737ca..24a42a8 100644
+--- a/server.js
++++ b/server.js
+@@ -10,6 +10,7 @@ import { getSearchFallbacks } from './lib/search-fallbacks.js';
+ import { hasGoogleOrganicResults } from './lib/google-serp.js';
+ import { loadConfig } from './lib/config.js';
+ import { contextIdentityOptions, launchLocale } from './lib/browser-identity.js';
++import { resolveManagedIdentity, identityLaunchOptions, assertLaunchPrefs } from './lib/identity-file.js';
+ import { normalizePlaywrightProxy, createProxyPool, buildProxyUrl } from './lib/proxy.js';
+ import { createFlyHelpers } from './lib/fly.js';
+ import { createPluginEvents, loadPlugins, typeEventPayload } from './lib/plugins.js';
+@@ -65,6 +66,7 @@ import {
+ } from './lib/browser-errors.js';
+ 
+ const CONFIG = loadConfig();
++const MANAGED_IDENTITY = resolveManagedIdentity(CONFIG);
+ 
+ // --- Crash reporter (opt-in, anonymized GitHub issues) ---
+ import { readFileSync } from 'fs';
+@@ -912,6 +914,7 @@ async function probeGoogleSearch(candidateBrowser) {
+       ...contextIdentityOptions({
+         hasProxy: !!proxyPool,
+         directIdentity: CONFIG.directIdentity,
++        managedIdentity: MANAGED_IDENTITY,
+       }),
+     });
+     const page = await context.newPage();
+@@ -1149,11 +1152,13 @@ async function launchBrowserInstance() {
+     }
+ 
+     const useVirtualDisplay = !!vdDisplay;
++    const managedLaunch = MANAGED_IDENTITY ? identityLaunchOptions(MANAGED_IDENTITY) : null;
+     log('info', 'launching camoufox', {
+       hostOS,
+       attempt,
+       maxAttempts,
+-      geoip: !!launchProxy,
++      geoip: managedLaunch ? false : !!launchProxy,
++      managedIdentity: MANAGED_IDENTITY ? MANAGED_IDENTITY.checksum.slice(0, 12) : null,
+       proxyMode: proxyPool?.mode || null,
+       proxyServer: launchProxy?.server || null,
+       proxySession: launchProxy?.sessionId || null,
+@@ -1179,11 +1184,13 @@ async function launchBrowserInstance() {
+         locale: launchLocale({ hasProxy: !!proxyPool, directIdentity: CONFIG.directIdentity }),
+         virtual_display: vdDisplay,
+         exclude_addons: CONFIG.disableDefaultAddons ? ['UBO'] : undefined,
++        ...managedLaunch,
+       }, {
+         attempt,
+         proxyServer: launchProxy?.server || null,
+         proxySession: launchProxy?.sessionId || null,
+       });
++      if (MANAGED_IDENTITY) assertLaunchPrefs(MANAGED_IDENTITY, options.firefoxUserPrefs);
+       options.proxy = normalizePlaywrightProxy(options.proxy);
+       // Playwright's launcher defaults handleSIGTERM/SIGINT/SIGHUP to true,
+       // registering its own process signal handlers that send Browser.close
+@@ -1395,6 +1402,7 @@ async function getSession(userId, { trace = false } = {}) {
+         ...contextIdentityOptions({
+           hasProxy: !!proxyPool,
+           directIdentity: CONFIG.directIdentity,
++          managedIdentity: MANAGED_IDENTITY,
+         }),
+       };
+       let sessionProxy = null;
+diff --git a/tests/unit/identityFile.test.js b/tests/unit/identityFile.test.js
+new file mode 100644
+index 0000000..f24afeb
+--- /dev/null
++++ b/tests/unit/identityFile.test.js
+@@ -0,0 +1,112 @@
++import { describe, expect, test } from '@jest/globals';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import {
++  assertLaunchPrefs,
++  identityChecksum,
++  identityLaunchOptions,
++  loadIdentityFile,
++  resolveManagedIdentity,
++  validateIdentity,
++} from '../../lib/identity-file.js';
++import { contextIdentityOptions } from '../../lib/browser-identity.js';
++
++function sampleIdentity(overrides = {}) {
++  return {
++    target_os: 'windows',
++    camou_config: {
++      'navigator.userAgent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0',
++      'navigator.hardwareConcurrency': 8,
++      'screen.width': 1920,
++      'screen.height': 1080,
++      timezone: 'America/New_York',
++      'canvas:seed': 12345,
++    },
++    webgl_pair: ['Google Inc. (NVIDIA)', 'ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 Direct3D11 vs_5_0 ps_5_0)'],
++    launch_prefs: { 'webgl.enable-webgl2': true, 'webgl.force-enabled': true },
++    locale: 'en-US',
++    ...overrides,
++  };
++}
++
++function writeTemp(contents) {
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'identity-test-'));
++  const file = path.join(dir, 'identity.json');
++  fs.writeFileSync(file, contents);
++  return file;
++}
++
++describe('managed identity file', () => {
++  test('managed mode without an identity file fails closed', () => {
++    expect(() => resolveManagedIdentity({ managed: true, identityFile: '' })).toThrow(/requires CAMOFOX_IDENTITY_FILE/);
++  });
++
++  test('managed mode with a missing identity file fails closed', () => {
++    expect(() => resolveManagedIdentity({ managed: true, identityFile: '/nonexistent/identity.json' })).toThrow(/cannot read identity file/);
++  });
++
++  test('managed mode with malformed JSON fails closed', () => {
++    const file = writeTemp('{ not json');
++    expect(() => resolveManagedIdentity({ managed: true, identityFile: file })).toThrow(/cannot read identity file/);
++  });
++
++  test('unmanaged mode keeps upstream behavior', () => {
++    expect(resolveManagedIdentity({ managed: false, identityFile: '' })).toBeNull();
++  });
++
++  test('loads a valid identity and attaches a stable checksum', () => {
++    const identity = sampleIdentity();
++    const loaded = loadIdentityFile(writeTemp(JSON.stringify(identity)));
++    expect(loaded.checksum).toBe(identityChecksum(identity));
++    expect(Object.isFrozen(loaded)).toBe(true);
++  });
++
++  test('checksum ignores key order', () => {
++    const a = sampleIdentity();
++    const b = JSON.parse(JSON.stringify(a));
++    b.camou_config = Object.fromEntries(Object.entries(a.camou_config).reverse());
++    expect(identityChecksum(a)).toBe(identityChecksum(b));
++  });
++
++  test.each([
++    ['unknown target os', { target_os: 'android' }, /target_os/],
++    ['missing user agent', { camou_config: { 'screen.width': 1 } }, /navigator.userAgent/],
++    ['per-launch addons key', { camou_config: { 'navigator.userAgent': 'x', addons: [] } }, /per-launch keys: addons/],
++    ['per-launch webrtc key', { camou_config: { 'navigator.userAgent': 'x', 'webrtc:ipv4': '1.2.3.4' } }, /per-launch keys: webrtc:ipv4/],
++    ['bad webgl pair', { webgl_pair: ['only-vendor'] }, /webgl_pair/],
++    ['bad locale', { locale: 'not a locale!!' }, /BCP 47/],
++  ])('rejects %s', (_name, overrides, message) => {
++    expect(() => validateIdentity(sampleIdentity(overrides))).toThrow(message);
++  });
++
++  test('launch options pin config, disable geoip, and block WebRTC', () => {
++    const identity = sampleIdentity();
++    const options = identityLaunchOptions(identity);
++    expect(options).toMatchObject({
++      os: 'windows',
++      webgl_config: identity.webgl_pair,
++      locale: 'en-US',
++      geoip: false,
++      block_webrtc: true,
++      i_know_what_im_doing: true,
++    });
++    options.config['navigator.hardwareConcurrency'] = 99;
++    expect(identity.camou_config['navigator.hardwareConcurrency']).toBe(8);
++  });
++
++  test('launch prefs must match the pinned identity', () => {
++    const identity = sampleIdentity();
++    expect(() => assertLaunchPrefs(identity, { 'webgl.enable-webgl2': true, 'webgl.force-enabled': true })).not.toThrow();
++    expect(() => assertLaunchPrefs(identity, { 'webgl.enable-webgl2': false, 'webgl.force-enabled': true })).toThrow(/webgl.enable-webgl2/);
++  });
++
++  test('managed contexts ignore direct identity env and only grant geolocation when pinned', () => {
++    const directIdentity = { locale: 'en-AU', timezoneId: 'Australia/Sydney' };
++    expect(contextIdentityOptions({ hasProxy: false, directIdentity, managedIdentity: sampleIdentity() })).toEqual({});
++    const withGeo = sampleIdentity({
++      camou_config: { ...sampleIdentity().camou_config, 'geolocation:latitude': 40.7, 'geolocation:longitude': -74 },
++    });
++    expect(contextIdentityOptions({ hasProxy: true, directIdentity, managedIdentity: withGeo })).toEqual({ permissions: ['geolocation'] });
++  });
++});
+diff --git a/tests/unit/persistenceFileModes.test.js b/tests/unit/persistenceFileModes.test.js
+new file mode 100644
+index 0000000..65c83a9
+--- /dev/null
++++ b/tests/unit/persistenceFileModes.test.js
+@@ -0,0 +1,42 @@
++import { describe, expect, test } from '@jest/globals';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { persistStorageState } from '../../lib/persistence.js';
++
++const isPosix = process.platform !== 'win32';
++
++function mode(file) {
++  return fs.statSync(file).mode & 0o777;
++}
++
++describe('persisted storage state file modes', () => {
++  (isPosix ? test : test.skip)('provided storage state is written owner-only, including replacements', async () => {
++    const previous = process.umask(0o022);
++    try {
++      const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'persist-modes-'));
++      const first = await persistStorageState({
++        profileDir,
++        userId: 'profile-1',
++        storageState: { cookies: [], origins: [] },
++        logger: null,
++      });
++      expect(first.persisted).toBe(true);
++      expect(mode(first.userDir)).toBe(0o700);
++      expect(mode(first.storageStatePath)).toBe(0o600);
++      expect(mode(first.metaPath)).toBe(0o600);
++
++      const second = await persistStorageState({
++        profileDir,
++        userId: 'profile-1',
++        storageState: { cookies: [{ name: 'a', value: 'b', domain: 'example.test', path: '/' }], origins: [] },
++        logger: null,
++      });
++      expect(second.persisted).toBe(true);
++      expect(mode(second.storageStatePath)).toBe(0o600);
++      expect(mode(second.metaPath)).toBe(0o600);
++    } finally {
++      process.umask(previous);
++    }
++  });
++});

@@ -1,0 +1,899 @@
+{
+  "label": "DEV · TEST-SITE · real coordinator + S3 (SeaweedFS) + agent + runtime containers",
+  "engine": "fingerprint_chromium",
+  "build": "fingerprint_chromium@148.0.7778.215+a1",
+  "image": "ph-runtime-fpchromium:dev-amd64",
+  "image_id": "sha256:c3b69a742babd2d317ab96edff5a0c5288d2f1d81943a0f647e1cbbcd1b52360",
+  "image_source_sha256": "05f51b0aef1760a32e0f4ad264c49d69e752102d27203d04fbf164866fa6a841",
+  "generated_at": "2026-10-10T11:28:38+0700",
+  "duration_s": 220.1,
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "parameters": {
+    "ttl_s": 30,
+    "margin_s": 8.0,
+    "renew_every_s": 10.0,
+    "store": "SeaweedFS S3 (DEV stand-in for R2), conditional create, read-back sha256"
+  },
+  "network": {
+    "phslice-site": {
+      "phslice-ext": "172.26.0.2"
+    },
+    "phslice-proxy": {
+      "phslice-ext": "172.26.0.3",
+      "phslice-int": "172.25.0.2"
+    }
+  },
+  "steps": [
+    {
+      "step": "r0_initial_empty_committed",
+      "ok": true,
+      "t": 10.7,
+      "rev": 0
+    },
+    {
+      "step": "runtime_a_started_from_r0",
+      "ok": true,
+      "t": 20.6,
+      "restore": {
+        "head": 0,
+        "full_rev": 0,
+        "full_format": "initial-empty/v1",
+        "overlay": false,
+        "unpacked": "empty profile (r0)"
+      },
+      "networks_at_started": [
+        "phs-isolated"
+      ],
+      "preflight": {
+        "ok": true,
+        "status": 200,
+        "ms": 553
+      }
+    },
+    {
+      "step": "overlay_checkpoint_r1",
+      "ok": true,
+      "t": 26.6,
+      "rev": 1
+    },
+    {
+      "step": "runtime_a_has_updates_deletion_extra_db_second_origin_and_sw",
+      "ok": true,
+      "t": 47.8,
+      "dump": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_a": "2",
+          "ph_d": "2",
+          "ph_c": "1"
+        },
+        "indexedDB": {
+          "a": "2",
+          "c": "1",
+          "d": "2"
+        },
+        "databases": [
+          "phkv",
+          "phold"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_o2": "1"
+        },
+        "indexedDB": {
+          "o2": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_loopback": {
+        "cookies": {},
+        "localStorage": {
+          "ph_lb": "1"
+        },
+        "indexedDB": {
+          "lb": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": 1
+      }
+    },
+    {
+      "step": "clean_close_full_r2_with_bound_receipt",
+      "ok": true,
+      "t": 50.7,
+      "rev": 2,
+      "data_state": "final_committed",
+      "close": {
+        "reason": "requested",
+        "clean": true,
+        "browser_exited": true,
+        "leftover_processes": 0,
+        "killed_leftovers": 0,
+        "lock_files": [],
+        "detail": "",
+        "startup_settled": true
+      },
+      "pack": {
+        "files": 161,
+        "bytes": 1032459,
+        "content_sha256": "28487fd0a3ff656511495d542037b3b43a9015b65766729aa5ba8c9e138eb12c"
+      },
+      "receipt_keys": [
+        "boot_id",
+        "build",
+        "clean",
+        "closed_at",
+        "engine",
+        "fencing_token",
+        "identity_checksum",
+        "profile_id",
+        "reason",
+        "receipt_version",
+        "runtime_id"
+      ]
+    },
+    {
+      "step": "stop_proof_then_ready",
+      "ok": true,
+      "t": 50.9,
+      "state": "ready",
+      "withheld": null
+    },
+    {
+      "step": "pack_refuses_another_runs_receipt",
+      "ok": true,
+      "t": 52.0,
+      "error": "clean-close receipt does not belong to this close: runtime_id differs"
+    },
+    {
+      "step": "tampered_object_refused",
+      "ok": true,
+      "t": 52.1,
+      "reason": "downloaded object does not match the committed digest"
+    },
+    {
+      "step": "identity_mismatch_refused",
+      "ok": true,
+      "t": 53.4,
+      "reason": "inner manifest identity differs from the profile"
+    },
+    {
+      "step": "runtime_b_started_from_full_r2_on_new_volume",
+      "ok": true,
+      "t": 63.5,
+      "restore": {
+        "head": 2,
+        "full_rev": 2,
+        "full_format": "chromium-user-data/v1",
+        "overlay": false,
+        "unpacked": {
+          "files": 161,
+          "bytes": 1032459,
+          "content_sha256": "28487fd0a3ff656511495d542037b3b43a9015b65766729aa5ba8c9e138eb12c"
+        }
+      }
+    },
+    {
+      "step": "handoff_restored_everything",
+      "ok": true,
+      "t": 74.3,
+      "dump": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_a": "2",
+          "ph_d": "2",
+          "ph_c": "1"
+        },
+        "indexedDB": {
+          "a": "2",
+          "c": "1",
+          "d": "2"
+        },
+        "databases": [
+          "phkv",
+          "phold"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_c": "1",
+          "ph_a": "2",
+          "ph_d": "2"
+        },
+        "localStorage": {
+          "ph_o2": "1"
+        },
+        "indexedDB": {
+          "o2": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_loopback": {
+        "cookies": {},
+        "localStorage": {
+          "ph_lb": "1"
+        },
+        "indexedDB": {
+          "lb": "1"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": 1
+      }
+    },
+    {
+      "step": "overlay_checkpoint_r3_after_deleting_a_database_and_an_origin",
+      "ok": true,
+      "t": 91.3,
+      "rev": 3,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {
+          "ph_e": "3",
+          "ph_d": "2",
+          "ph_c": "3"
+        },
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {},
+        "indexedDB": {},
+        "databases": [],
+        "service_workers": -1
+      }
+    },
+    {
+      "step": "crash_after_checkpoint_is_recovery_required",
+      "ok": true,
+      "t": 103.4,
+      "state": "recovery_required",
+      "withheld": null
+    },
+    {
+      "step": "no_start_while_unresolved",
+      "ok": true,
+      "t": 103.4,
+      "refused": "not_ready"
+    },
+    {
+      "step": "admin_accepts_head_r3",
+      "ok": true,
+      "t": 103.5,
+      "state": "ready"
+    },
+    {
+      "step": "runtime_c_started_from_full_plus_overlay_behind_the_network_gate",
+      "ok": true,
+      "t": 126.3,
+      "restore": {
+        "head": 3,
+        "full_rev": 2,
+        "full_format": "chromium-user-data/v1",
+        "overlay": true,
+        "unpacked": {
+          "files": 161,
+          "bytes": 1032459,
+          "content_sha256": "28487fd0a3ff656511495d542037b3b43a9015b65766729aa5ba8c9e138eb12c"
+        },
+        "overlay_summary": {
+          "cookies": 3,
+          "origins": [
+            "http://phslice-site:8000",
+            "http://127.0.0.1:18765"
+          ]
+        }
+      },
+      "overlay_applied": {
+        "cookies": 3,
+        "origins": [
+          "http://127.0.0.1:18765",
+          "http://phslice-site:8000"
+        ],
+        "cleared": [],
+        "verified": true,
+        "service_worker_bypass": "cdp bypass",
+        "storage_reset": 3,
+        "apply_launch": "service_workers=block"
+      },
+      "networks_at_started": [
+        "phs-isolated"
+      ],
+      "site_requests_before_gate": [],
+      "preflight": {
+        "ok": true,
+        "status": 200,
+        "ms": 549
+      }
+    },
+    {
+      "step": "overlay_restored_exactly_the_checkpoint_including_deleted_database_and_origin",
+      "ok": true,
+      "t": 134.2,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {
+          "ph_e": "3",
+          "ph_d": "2",
+          "ph_c": "3"
+        },
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {},
+        "indexedDB": {},
+        "databases": [],
+        "service_workers": -1
+      }
+    },
+    {
+      "step": "service_worker_from_the_full_is_kept_and_its_origin_restored",
+      "ok": true,
+      "t": 140.4,
+      "dump_loopback": {
+        "cookies": {},
+        "localStorage": {
+          "ph_lb": "2"
+        },
+        "indexedDB": {
+          "lb": "2"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": 1
+      }
+    },
+    {
+      "step": "blocked_idb_deletion_fails_closed",
+      "ok": true,
+      "t": 153.5,
+      "outcome": "rejected:delete phhold: blocked",
+      "database_still_present": true
+    },
+    {
+      "step": "sandbox_diagnostics_recorded",
+      "ok": true,
+      "t": 159.4,
+      "summary": {
+        "processes": 12,
+        "own_user_namespace": 8,
+        "extra_seccomp_filters": 0,
+        "no_new_privs": 12,
+        "zero_capabilities": 11
+      },
+      "chrome_sandbox_page": "Sandbox Status\nLayer 1 Sandbox\tNamespace\nPID namespaces\tYes\nNetwork namespaces\tYes\nSeccomp-BPF sandbox\tNo\nSeccomp-BPF sandbox supports TSYNC\tNo\nPtrace Protection with Yama LSM (Broker)\tNo\nPtrace Protection with Yama LSM (Non-broker)\tNo\n\nYou are NOT adequately sandboxed."
+    },
+    {
+      "step": "clean_close_full_r4",
+      "ok": true,
+      "t": 170.2,
+      "rev": 4,
+      "close": {
+        "reason": "requested",
+        "clean": true,
+        "browser_exited": true,
+        "leftover_processes": 0,
+        "killed_leftovers": 0,
+        "lock_files": [],
+        "detail": "",
+        "startup_settled": true
+      },
+      "pack": {
+        "files": 184,
+        "bytes": 1066608,
+        "content_sha256": "651deccdc775790412ca97e80518fd298c8b73a2d3d0f7332d36b7b7d04a2da9"
+      },
+      "receipt_keys": [
+        "boot_id",
+        "build",
+        "clean",
+        "closed_at",
+        "engine",
+        "fencing_token",
+        "identity_checksum",
+        "profile_id",
+        "reason",
+        "receipt_version",
+        "runtime_id"
+      ]
+    },
+    {
+      "step": "ready_after_r4",
+      "ok": true,
+      "t": 170.6,
+      "state": "ready"
+    },
+    {
+      "step": "runtime_d_started_from_full_r4",
+      "ok": true,
+      "t": 192.1,
+      "restore": {
+        "head": 4,
+        "full_rev": 4,
+        "full_format": "chromium-user-data/v1",
+        "overlay": false,
+        "unpacked": {
+          "files": 184,
+          "bytes": 1066608,
+          "content_sha256": "651deccdc775790412ca97e80518fd298c8b73a2d3d0f7332d36b7b7d04a2da9"
+        }
+      }
+    },
+    {
+      "step": "full_r4_kept_the_overlay_state",
+      "ok": true,
+      "t": 207.9,
+      "dump": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {},
+        "indexedDB": {
+          "c": "3",
+          "d": "2",
+          "e": "3"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      },
+      "dump_origin2": {
+        "cookies": {
+          "ph_d": "2",
+          "ph_c": "3",
+          "ph_e": "3"
+        },
+        "localStorage": {},
+        "indexedDB": {},
+        "databases": [],
+        "service_workers": -1
+      }
+    },
+    {
+      "step": "final_state_ready",
+      "ok": true,
+      "t": 219.3,
+      "rev": 5,
+      "state": "ready"
+    },
+    {
+      "step": "quarantine_empty",
+      "ok": true,
+      "t": 219.3
+    }
+  ],
+  "revisions": [
+    {
+      "rev": 0,
+      "kind": "initial",
+      "format": "initial-empty/v1",
+      "base_full_rev": null,
+      "size": 16,
+      "has_receipt": false,
+      "ciphertext_sha256": "a360bfa8cc30d8ef66d59bfed166ea9837770a6fbb0fa0c5ec3f98dac15cde0a"
+    },
+    {
+      "rev": 1,
+      "kind": "checkpoint",
+      "format": "storage-state/v1",
+      "base_full_rev": 0,
+      "size": 916,
+      "has_receipt": false,
+      "ciphertext_sha256": "d2572776de011eff8ae30330c2548baa5e22770f4ab773039f57f98df2a42e2a"
+    },
+    {
+      "rev": 2,
+      "kind": "close",
+      "format": "chromium-user-data/v1",
+      "base_full_rev": null,
+      "size": 1392656,
+      "has_receipt": true,
+      "ciphertext_sha256": "daf779a61703d57498e3c37001b5bfae77c844a7c806709daa32875e6563916f"
+    },
+    {
+      "rev": 3,
+      "kind": "checkpoint",
+      "format": "storage-state/v1",
+      "base_full_rev": 2,
+      "size": 1161,
+      "has_receipt": false,
+      "ciphertext_sha256": "0768f31a2f70fc8915e37be8c67cd502f72d0b40e439675db85ef6b6fddb798d"
+    },
+    {
+      "rev": 4,
+      "kind": "close",
+      "format": "chromium-user-data/v1",
+      "base_full_rev": null,
+      "size": 1464336,
+      "has_receipt": true,
+      "ciphertext_sha256": "c0cb6f67f2f62e88aca36df49b5ae68a1f591242d9e2b5c984e42feb2a4d1d31"
+    },
+    {
+      "rev": 5,
+      "kind": "close",
+      "format": "chromium-user-data/v1",
+      "base_full_rev": null,
+      "size": 1484816,
+      "has_receipt": true,
+      "ciphertext_sha256": "d1a39b2001b93621308a71311aa28c0f8bb22937138f38a94977f689bf8c22a3"
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "ef074723-8093-4ab9-889d-be7273344e9f",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 2,
+        "operation_id": "2d3b2bc3-514f-4dcf-9718-53ec9698b5ea"
+      }
+    },
+    {
+      "id": "7ff77611-d003-4449-82de-82edc8170aa9",
+      "state": "stopped",
+      "data_state": "accepted_loss",
+      "data_resolution": {
+        "by": "c71e8bf7-ee2a-4099-9743-e18d8537f2c3",
+        "head": 3,
+        "note": "S1.3E: keep r3, lose changes after it"
+      }
+    },
+    {
+      "id": "47371f22-680c-4b53-8d95-426ae8f126ef",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 4,
+        "operation_id": "e23e7a9b-c77b-4288-8091-31d7ec6ea3c4"
+      }
+    },
+    {
+      "id": "8dcdd229-4a8d-4d76-ab9b-1f282499bc01",
+      "state": "stopped",
+      "data_state": "final_committed",
+      "data_resolution": {
+        "rev": 5,
+        "operation_id": "ef8b3b5e-0c7c-4317-bee0-e6b768f0621f"
+      }
+    }
+  ],
+  "dumps": {
+    "a_before_checkpoint": {
+      "cookies": {
+        "ph_a": "1",
+        "ph_b": "1",
+        "ph_c": "1"
+      },
+      "localStorage": {
+        "ph_a": "1",
+        "ph_b": "1",
+        "ph_c": "1"
+      },
+      "indexedDB": {
+        "a": "1",
+        "b": "1",
+        "c": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "a_before_close": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_a": "2",
+        "ph_d": "2",
+        "ph_c": "1"
+      },
+      "indexedDB": {
+        "a": "2",
+        "c": "1",
+        "d": "2"
+      },
+      "databases": [
+        "phkv",
+        "phold"
+      ],
+      "service_workers": -1
+    },
+    "a2_before_close": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_o2": "1"
+      },
+      "indexedDB": {
+        "o2": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "alb_before_close": {
+      "cookies": {},
+      "localStorage": {
+        "ph_lb": "1"
+      },
+      "indexedDB": {
+        "lb": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": 1
+    },
+    "b_after_restore": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_a": "2",
+        "ph_d": "2",
+        "ph_c": "1"
+      },
+      "indexedDB": {
+        "a": "2",
+        "c": "1",
+        "d": "2"
+      },
+      "databases": [
+        "phkv",
+        "phold"
+      ],
+      "service_workers": -1
+    },
+    "b2_after_restore": {
+      "cookies": {
+        "ph_c": "1",
+        "ph_a": "2",
+        "ph_d": "2"
+      },
+      "localStorage": {
+        "ph_o2": "1"
+      },
+      "indexedDB": {
+        "o2": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "blb_after_restore": {
+      "cookies": {},
+      "localStorage": {
+        "ph_lb": "1"
+      },
+      "indexedDB": {
+        "lb": "1"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": 1
+    },
+    "b_at_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "3"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "b2_at_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {},
+      "databases": [],
+      "service_workers": -1
+    },
+    "b_lost_after_checkpoint": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_e": "3",
+        "ph_f": "4",
+        "ph_c": "4"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "4",
+        "ph_f": "4"
+      },
+      "indexedDB": {
+        "c": "4",
+        "d": "2",
+        "e": "3",
+        "f": "4"
+      },
+      "databases": [
+        "phkv",
+        "phlost"
+      ],
+      "service_workers": -1
+    },
+    "c_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {
+        "ph_e": "3",
+        "ph_d": "2",
+        "ph_c": "3"
+      },
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "c2_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {},
+      "databases": [],
+      "service_workers": -1
+    },
+    "clb_after_restore": {
+      "cookies": {},
+      "localStorage": {
+        "ph_lb": "2"
+      },
+      "indexedDB": {
+        "lb": "2"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": 1
+    },
+    "c_before_close": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "d_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {
+        "c": "3",
+        "d": "2",
+        "e": "3"
+      },
+      "databases": [
+        "phkv"
+      ],
+      "service_workers": -1
+    },
+    "d2_after_restore": {
+      "cookies": {
+        "ph_d": "2",
+        "ph_c": "3",
+        "ph_e": "3"
+      },
+      "localStorage": {},
+      "indexedDB": {},
+      "databases": [],
+      "service_workers": -1
+    }
+  },
+  "quarantine_left": 0,
+  "quarantine_scan_errors": [],
+  "all_pass": true
+}

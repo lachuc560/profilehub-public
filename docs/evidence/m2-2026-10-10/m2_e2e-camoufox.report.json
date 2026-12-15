@@ -1,0 +1,222 @@
+{
+  "label": "DEV · TEST-SITE · M2 product path: operator API -> placement -> worker API (HTTP) -> worker daemon -> runtime container",
+  "engine": "camoufox",
+  "generated_at": "2026-10-10T19:56:01+0700",
+  "duration_s": 72.9,
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "source_sha256": "007f3d5ef9e2db9706d4fb635e0ad4137c71d2c5ce5671fb24d4d7bfd628de0b",
+  "image_ids": {
+    "camoufox": "sha256:514f18c86b9531ce4d04dd9a4d0b63f7050b795ac02642257ae1247abfe588f0",
+    "fingerprint_chromium": "sha256:9e7c2175fe150201a129575caf78370e3aff0c300952d9c05950bbb4b45ead40"
+  },
+  "steps": [
+    {
+      "step": "worker_process_has_no_coordinator_secrets",
+      "ok": true,
+      "t": 2.9
+    },
+    {
+      "step": "staff_logged_in",
+      "ok": true,
+      "t": 3.6
+    },
+    {
+      "step": "profile_created_waiting_for_worker",
+      "ok": true,
+      "t": 3.7
+    },
+    {
+      "step": "worker_generated_identity_and_r0_ready",
+      "ok": true,
+      "t": 8.8,
+      "state": {
+        "lifecycle_state": "ready",
+        "head_session_rev": 0
+      },
+      "identity_checksum": "0caa7a33660af2375363cdf5ccf65e43b95e43fb2f698dee9ca18e468f540e13"
+    },
+    {
+      "step": "worker_online_through_its_token",
+      "ok": true,
+      "t": 8.9,
+      "meta": {
+        "runtime_available": true,
+        "free_slots": 2
+      }
+    },
+    {
+      "step": "first_open_running",
+      "ok": true,
+      "t": 14.9,
+      "open": {
+        "profile_id": "0ec4366e-6e2a-4141-b5bf-b710955d1c3d",
+        "state": "starting",
+        "queued": null,
+        "runtime": {
+          "id": "80b44be5-a867-446d-be5e-e74504c578ee",
+          "worker_id": "w-m2",
+          "state": "starting",
+          "started_at": "2026-10-10T12:54:57.796702Z",
+          "lease": "starting",
+          "closing_requested": false,
+          "holder": {
+            "id": "5b297cbd-d900-4184-99a5-cbeda3ad50c9",
+            "name": "M2 Staff"
+          }
+        }
+      },
+      "status": {
+        "profile_id": "0ec4366e-6e2a-4141-b5bf-b710955d1c3d",
+        "state": "running",
+        "queued": null,
+        "runtime": {
+          "id": "80b44be5-a867-446d-be5e-e74504c578ee",
+          "worker_id": "w-m2",
+          "state": "running",
+          "started_at": "2026-10-10T12:54:57.796702Z",
+          "lease": "active",
+          "closing_requested": false,
+          "holder": {
+            "id": "5b297cbd-d900-4184-99a5-cbeda3ad50c9",
+            "name": "M2 Staff"
+          }
+        }
+      }
+    },
+    {
+      "step": "holder_and_my_runtimes",
+      "ok": true,
+      "t": 15.0,
+      "holder": {
+        "id": "5b297cbd-d900-4184-99a5-cbeda3ad50c9",
+        "name": "M2 Staff"
+      },
+      "quota": {
+        "limit": 5,
+        "used": 1,
+        "live": 1,
+        "queued": 0
+      },
+      "free_slots": 1
+    },
+    {
+      "step": "browsed_test_site_only_through_the_proxy",
+      "ok": true,
+      "t": 16.0,
+      "requests": 1,
+      "peers": [
+        "172.26.0.3"
+      ]
+    },
+    {
+      "step": "periodic_checkpoint_committed",
+      "ok": true,
+      "t": 40.2,
+      "head": 1
+    },
+    {
+      "step": "close_committed_full_with_receipt_and_ready",
+      "ok": true,
+      "t": 44.4,
+      "closing": {
+        "id": "80b44be5-a867-446d-be5e-e74504c578ee",
+        "worker_id": "w-m2",
+        "state": "running",
+        "started_at": "2026-10-10T12:54:57.796702Z",
+        "lease": "active",
+        "closing_requested": true,
+        "holder": {
+          "id": "5b297cbd-d900-4184-99a5-cbeda3ad50c9",
+          "name": "M2 Staff"
+        }
+      },
+      "state": {
+        "lifecycle_state": "ready",
+        "head_session_rev": 2
+      },
+      "snapshot": {
+        "format": "camoufox-profile/v1",
+        "receipt": true
+      },
+      "container_gone": true,
+      "volume_gone": true
+    },
+    {
+      "step": "reopen_running",
+      "ok": true,
+      "t": 50.5,
+      "open": {
+        "profile_id": "0ec4366e-6e2a-4141-b5bf-b710955d1c3d",
+        "state": "starting",
+        "queued": null,
+        "runtime": {
+          "id": "36ae395f-0e2b-4fa6-b365-27d0a779175f",
+          "worker_id": "w-m2",
+          "state": "starting",
+          "started_at": "2026-10-10T12:55:33.323997Z",
+          "lease": "starting",
+          "closing_requested": false,
+          "holder": {
+            "id": "5b297cbd-d900-4184-99a5-cbeda3ad50c9",
+            "name": "M2 Staff"
+          }
+        }
+      },
+      "status": {
+        "profile_id": "0ec4366e-6e2a-4141-b5bf-b710955d1c3d",
+        "state": "running",
+        "queued": null,
+        "runtime": {
+          "id": "36ae395f-0e2b-4fa6-b365-27d0a779175f",
+          "worker_id": "w-m2",
+          "state": "running",
+          "started_at": "2026-10-10T12:55:33.323997Z",
+          "lease": "active",
+          "closing_requested": false,
+          "holder": {
+            "id": "5b297cbd-d900-4184-99a5-cbeda3ad50c9",
+            "name": "M2 Staff"
+          }
+        }
+      }
+    },
+    {
+      "step": "reopen_restored_the_data",
+      "ok": true,
+      "t": 52.0,
+      "dump": {
+        "cookies": {
+          "ph_a": "1",
+          "ph_b": "2"
+        },
+        "localStorage": {
+          "ph_a": "1",
+          "ph_b": "2"
+        },
+        "indexedDB": {
+          "a": "1",
+          "b": "2"
+        },
+        "databases": [
+          "phkv"
+        ],
+        "service_workers": -1
+      }
+    },
+    {
+      "step": "second_close_ready",
+      "ok": true,
+      "t": 56.0,
+      "state": {
+        "lifecycle_state": "ready",
+        "head_session_rev": 3
+      }
+    },
+    {
+      "step": "no_secret_in_logs",
+      "ok": true,
+      "t": 56.0
+    }
+  ],
+  "all_pass": true
+}
